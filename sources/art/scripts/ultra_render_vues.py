@@ -15,7 +15,7 @@ def vues(slug):
             'yuba': ((P.YUBA[0], P.YUBA[1], 2), (120, 34), 20, 45, 5),
             # plans « cinéma » (Ultra seulement)
             'cine_alubarna': ((ax - 2, ay + 1, 7.5), (150, 9), 34, 50, 4),
-            'cine_sandora': ((-2.2, 10, 1.4), (105, 7), 17, 35, 2.8),
+            'cine_sandora': ((-1.0, 6, 1.2), (60, 11), 24, 40, 5.6),
             'cine_cote': ((P.NANOHANA[0] + 3, P.NANOHANA[1] + 3, 1.2), (40, 12), 30, 40, 4),
         }
     raise KeyError(slug)

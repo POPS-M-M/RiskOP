@@ -326,7 +326,7 @@ def cycles_ultra(samples=256, w=1600, h=1000, transparent=False):
 
 
 # ------------------------------------------------------------------ mer : océan, fond, écume côtière
-def build_sea(coast_r, ext=150.0, seabed_fn=None, seed=7, shore_r=None):
+def build_sea(coast_r, ext=150.0, seabed_fn=None, seed=7, shore_r=None, start=.97, z0=-.15):
     """coast_r(theta_jeu) → rayon de la côte (unités). Repère Blender. Crée UL_Mer (océan animé figé), UL_Fond, UL_Ecume."""
     sc = bpy.context.scene
     col = bpy.data.collections.get('UL_MER') or bpy.data.collections.new('UL_MER')
@@ -347,9 +347,9 @@ def build_sea(coast_r, ext=150.0, seabed_fn=None, seed=7, shore_r=None):
     for j in range(NR):
         t = j / (NR - 1); ring = []
         for i in range(NA):
-            th = i / NA * 2 * math.pi; r0 = coast_r(th) * .97
+            th = i / NA * 2 * math.pi; r0 = coast_r(th) * start
             r = r0 + (t ** 1.6) * (ext - r0)
-            z = seabed_fn(r - r0, th) if seabed_fn else -(min(8.0, .15 + 7.8 * (1 - math.exp(-(r - r0) / 9.0))))
+            z = seabed_fn(r - r0, th) if seabed_fn else z0 - (8.0 + z0) * (1 - math.exp(-(r - r0) / 9.0))
             ring.append(bm.verts.new(C.g2b(math.cos(th) * r, math.sin(th) * r, z)))
         rings.append(ring)
     for j in range(NR - 1):

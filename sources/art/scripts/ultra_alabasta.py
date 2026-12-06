@@ -101,8 +101,9 @@ grid = {}
 for j in range(n):
     for i in range(n):
         x = -ext + i * step; y = -ext + j * step; r, th, q = P.pol(x, y)
-        if q > 1.12: continue
+        if q > 1.32: continue
         h = zg(x, y); z_ = P.zone(x, y)
+        if q > 1.0: h = min(h, -.05 - 1.3 * P.ss(1, 1.1, q) - 4.0 * max(0.0, q - 1.08))   # talus sous-marin continu (raccord au fond)
         s, hb, rr, pv, wet = masks(x, y, h, z_)
         if s > .5 and not near_building(x, y, .6) and not P.piste_at(x, y): h += micro(x, y, z_, s)
         v = bm.verts.new(G(x, y, h)); grid[(i, j)] = v
@@ -137,7 +138,7 @@ def shore_r(th):
     r = P.coast_r(th) * .8
     while r < P.coast_r(th) * 1.15 and zg(math.cos(th) * r, math.sin(th) * r) > .05: r += .05
     return r
-U.build_sea(lambda th: P.coast_r(th), ext=170.0, shore_r=shore_r)
+U.build_sea(lambda th: P.coast_r(th), ext=170.0, shore_r=shore_r, start=1.25, z0=-2.0)
 
 # ------------------------------------------------------------------ 4. dispersion
 AC = U._asset_coll()
@@ -149,8 +150,8 @@ m_sec = U._asset_mat('UL_m_sec', H('#9c8358'), .3, .85)
 m_roseau = U._asset_mat('UL_m_roseau', H('#7d9a44'), .25, .65, sss=.12)
 cailloux = [U.asset_rock('UL_a_caillou_%d' % k, m_caillou, AC, 10 + k, 1.0, .55, 1, .4) for k in range(4)]
 rocs = [U.asset_rock('UL_a_roc_%d' % k, m_roc, AC, 40 + k, 1.0, .62, 3, .34) for k in range(4)]
-touffes = [U.asset_tuft('UL_a_touffe_%d' % k, m_herbe, AC, 70 + k, 14, .26, .1) for k in range(3)]
-roseaux = [U.asset_tuft('UL_a_roseau_%d' % k, m_roseau, AC, 90 + k, 16, .7, .07, .18, .014) for k in range(2)]
+touffes = [U.asset_tuft('UL_a_touffe_%d' % k, m_herbe, AC, 70 + k, 16, .12, .07, .3, .01) for k in range(3)]
+roseaux = [U.asset_tuft('UL_a_roseau_%d' % k, m_roseau, AC, 90 + k, 16, .4, .06, .18, .01) for k in range(2)]
 secs = [U.asset_shrub('UL_a_sec_%d' % k, m_sec, AC, 110 + k, .2) for k in range(3)]
 
 
@@ -188,7 +189,7 @@ while len(pts_s) < 2200:                                      # buissons secs
     if P.dcoast(x, y) > .93 or not free_ground(x, y, DES + ('rive',)): continue
     pts_s.append((x, -y, zg(x, y) - .03, rnd.uniform(0, 6.28), rnd.uniform(.35, .8), rnd.randrange(3)))
 tries = 0
-while len(pts_t) < 30000 and tries < 600000:                  # herbe des rives, oasis, champs, tombeau
+while len(pts_t) < 60000 and tries < 1200000:                  # herbe des rives, oasis, champs, tombeau
     tries += 1; x, y = rnd.uniform(-34, 34), rnd.uniform(-36, 36)
     z_ = free_ground(x, y, ('rive', 'oasis', 'tombeau'), 1.4)
     if not z_: continue
