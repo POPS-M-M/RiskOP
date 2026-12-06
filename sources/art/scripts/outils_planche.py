@@ -42,11 +42,12 @@ def tableau(slug, cap, prev, nom, bat, tris):
     R = json.load(open(os.path.join(cap, 'iles.json'), encoding='utf-8'))['iles']
     for row in T['tableau']:
         k = row[0]
+        if k.startswith('lod0') and k not in new: row[1] = row[1] + [new['lod0 · triangles / fichier / gzip']]; continue
         if k in new: row[1] = row[1] + [new[k]]; continue
-        vals = []
-        for n in T['colonnes']:
+        vals = []; anc = row[1]
+        for i, n in enumerate(T['colonnes']):
             v = R.get(n)
-            if not v: vals.append('—'); continue
+            if not v: vals.append(anc[i] if i < len(anc) else '—'); continue     # île non remesurée : valeur de la planche précédente
             G = v['g3']; c = {x['lod']: x['ms'] for x in v['cuisson']}
             if k.startswith('Mémoire graphique'): vals.append('%.2f Mo' % (sum(x['octets'] for x in G.values()) / 1e6))
             elif k.startswith('Sommets indexés'): vals.append(str(sum(x['sommets'] for x in G.values() if x['st'] == 'pret')))

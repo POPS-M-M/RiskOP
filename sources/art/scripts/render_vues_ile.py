@@ -170,6 +170,71 @@ def vues(slug):
             'avancee': ((20, 7, 4), (-30, 14), 34, 45),
             'palais': ((P.PALAIS[0], P.PALAIS[1], 3), (120, 22), 24, 45),
         }
+    if slug == 'sabaody':
+        import sb_plan as P
+        g = lambda n: P.grove(n)
+        return {
+            'generale': ((0, 0, 4), (100, 40), 120, 45),
+            'parc': ((g(33)[1] + 2, g(33)[2] + 1, 5), (10, 28), 30, 45),
+            'groves': ((g(44)[1], g(44)[2] - 2, 9), (90, 12), 60, 45),
+            'encheres': ((g(1)[1], g(1)[2] + 1.5, 3), (180, 32), 24, 45),
+            'port': ((g(55)[1] + 2, g(55)[2] + 2, 2), (60, 32), 26, 45),
+            'marine': ((g(66)[1], g(66)[2], 3), (120, 34), 24, 45),
+        }
+    if slug == 'kamabakka':
+        import km_plan as P
+        return {
+            'generale': ((0, 0, 3), (100, 42), 115, 45),
+            'palais': ((P.PALAIS[0], P.PALAIS[1] + 1, 7), (95, 26), 30, 45),
+            'village': ((P.VILLAGE[0], P.VILLAGE[1], 2), (100, 34), 26, 45),
+            'theatre': ((P.THEATRE[0], P.THEATRE[1], 2), (80, 32), 20, 45),
+            'lagon': ((P.LAGON[0], P.LAGON[1], 2), (40, 30), 24, 45),
+            'base': ((P.BASE[0], P.BASE[1], 2), (130, 34), 20, 45),
+        }
+    if slug == 'nouveau_marineford':
+        import nm_plan as P
+        fx, fy = P.FORT
+        return {
+            'generale': ((0, -2, 5), (100, 40), 130, 45),
+            'qg': ((fx, fy, 9), (90, 18), 48, 45),
+            'arche': ((fx + 8, fy, 7), (30, 20), 32, 45),
+            'entree': ((fx, fy - 8, 3), (-90, 22), 30, 45),
+            'ville': ((0, 8, 1), (100, 34), 30, 45),
+            'port': (P.at_coast(P.PORT_A, .85) + (1,), (80, 30), 26, 45),
+        }
+    if slug == 'enies_lobby':
+        import el_plan as P
+        return {
+            'generale': ((0, 0, 1), (100, 44), 115, 45),
+            'justice': ((P.JUSTICE[0], P.JUSTICE[1], 4), (95, 26), 26, 45),
+            'tribunal': ((P.TRIBUNAL[0] + 5, P.TRIBUNAL[1] - 1, 4), (80, 22), 30, 45),
+            'vide': ((-14, 10, -2), (130, 30), 26, 45),
+            'portes': ((P.PORTES_J[0], P.PORTES_J[1], 6), (60, 14), 34, 45),
+            'entree': ((0, 17, 2), (90, 26), 26, 45),
+        }
+    if slug == 'dressrosa':
+        import dr_plan as P
+        px, py = P.PLATEAU[:2]
+        return {
+            'generale': ((0, 0, 3), (100, 40), 135, 45),
+            'plateau': ((px, py, 9), (95, 20), 40, 45),
+            'palais': ((px, py, 13), (110, 32), 22, 45),
+            'colisee': ((P.COLISEE[0], P.COLISEE[1], 3), (120, 32), 26, 45),
+            'fleurs': ((P.FLEURS[0], P.FLEURS[1], 3), (160, 30), 22, 45),
+            'ville': ((5, 17, 1), (80, 30), 24, 45),
+            'carta': ((P.CARTA[0], P.CARTA[1], 2), (20, 32), 24, 45),
+        }
+    if slug == 'skypiea':
+        import sk_plan as P
+        jx, jy = P.JACK
+        return {
+            'generale': ((0, -2, 6), (100, 36), 140, 45),
+            'haricot': ((jx, jy, 16), (90, 10), 60, 45),
+            'cloche': ((jx + 2.6, jy - 2.6, 31), (100, 20), 22, 45),
+            'shandora': ((jx, jy + 2, 3), (110, 30), 22, 45),
+            'anges': ((P.ANGES[0], P.ANGES[1], 2), (80, 34), 24, 45),
+            'shandia': ((P.SHANDIA[0], P.SHANDIA[1], 2), (120, 34), 18, 45),
+        }
     raise KeyError(slug)
 
 
