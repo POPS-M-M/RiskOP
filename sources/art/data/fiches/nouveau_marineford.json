@@ -1,0 +1,147 @@
+{
+ "nom": "Nouveau Marineford",
+ "numero": "20",
+ "prefixe": "nm",
+ "voisine": "Marineford (ancien QG de la Marine)",
+ "canon": [
+  "[C] Nouveau quartier général de la Marine, dans le Nouveau Monde, à l'emplacement de l'ancienne base G-1, très près de la Red Line ; nettement plus grand que l'ancien QG (One Piece Wiki, « Marine Headquarters » ; réapparition au chap. 700).",
+  "[C] Forteresse circulaire à trois étages sous le bâtiment principal, avec plus de canons que l'ancienne ; arches immenses qui montent le long des flancs jusqu'au sommet, chacune portant un petit bâtiment (même source).",
+  "[C] Bâtiment principal au sommet de la forteresse, entre les deux arches : tour de style pagode comme l'ancien QG ; entrée très proche de la côte ; air rempli de bulles, comme à Sabaody (même source).",
+  "[C] Rien d'autre de l'île n'a été montré hors du QG (même source).",
+  "[I] Forteresse au nord avec son entrée face à la mer ; ville de casernes et de bureaux le long d'une avenue, champ de manœuvre, port militaire au sud, chantier naval au niveau 4 ; couleurs blanc et bleu.",
+  "Exclus : personnages, emblème et inscriptions de la Marine, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Forteresse circulaire blanche à trois étages hérissée de canons",
+  "Deux arches immenses montant jusqu'au sommet, petit bâtiment sur chacune",
+  "Tour-pagode du QG entre les arches",
+  "Bulles dans l'air autour du QG",
+  "Ville militaire blanche et bleue, avenue vers le port"
+ ],
+ "palette": [
+  [
+   "Murs",
+   [
+    "#f2f2ee",
+    "#dcdcd6",
+    "#c8c4b8"
+   ]
+  ],
+  [
+   "Bleu Marine",
+   [
+    "#3a62a8",
+    "#2a4a88",
+    "#34465e"
+   ]
+  ],
+  [
+   "Canons",
+   [
+    "#3a3a40",
+    "#5a5a60",
+    "#6a6a72"
+   ]
+  ],
+  [
+   "Lande",
+   [
+    "#7aa05a",
+    "#8aac64",
+    "#4f8e3e"
+   ]
+  ],
+  [
+   "Roche",
+   [
+    "#8a8680",
+    "#a09a90",
+    "#b8b2a8"
+   ]
+  ],
+  [
+   "Bulles",
+   [
+    "#c8f0ff",
+    "#e8faff",
+    "#a0e0f8"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "qg",
+   "forteresse, arches et pagode (vue du sud)"
+  ],
+  [
+   "arche",
+   "arche est et son bâtiment (vue de l'est)"
+  ],
+  [
+   "entree",
+   "entrée face à la mer (vue du nord)"
+  ],
+  [
+   "avenue",
+   "avenue et casernes (vue du sud)"
+  ],
+  [
+   "manoeuvre",
+   "champ de manœuvre (vue de l'est)"
+  ],
+  [
+   "port",
+   "port militaire (vue du sud)"
+  ],
+  [
+   "chantier",
+   "chantier naval (niveau 4, vue de l'ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et son QG"
+  ],
+  [
+   "qg",
+   "forteresse à trois étages, arches, pagode"
+  ],
+  [
+   "arche",
+   "arche est"
+  ],
+  [
+   "entree",
+   "entrée et quai nord"
+  ],
+  [
+   "ville",
+   "ville militaire"
+  ],
+  [
+   "port",
+   "port militaire"
+  ]
+ ],
+ "niveaux": [
+  "forteresse, centre de la ville, ports",
+  "+ quartiers de casernes de part et d'autre de l'avenue",
+  "+ bâtiments isolés sur la lande",
+  "+ chantier naval"
+ ],
+ "differences": [
+  "Relief : île ovale, socle rocheux de la forteresse au nord, lande verte ; Marineford : baie en croissant devant la place Oris, montagnes aux coins.",
+  "Architecture : forteresse ronde à trois étages, arches, casernes à toits plats ; Marineford : grand bâtiment carré du QG, ville de maisons.",
+  "Monuments propres : forteresse à trois étages, deux arches et leurs bâtiments, tour-pagode, champ de manœuvre, chantier naval.",
+  "Bulles de Sabaody autour du QG (2.5D) ; anneaux clairs en 3D."
+ ],
+ "limites": [
+  "Forteresse à trois étages, arches et pagode suivent la description du wiki ; proportions, couleurs et créneaux sont [I].",
+  "Ville militaire, champ de manœuvre et chantier naval sont interprétés [I].",
+  "Bulles transparentes seulement en 2.5D ; anneaux clairs en 3D."
+ ],
+ "sources": [
+  "One Piece Wiki, « Marine Headquarters » : https://onepiece.fandom.com/wiki/Marine_Headquarters (consultée le 06/12/2026)"
+ ]
+}

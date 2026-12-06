@@ -75,6 +75,68 @@ def vues(slug):
             'port': (P.at_coast(P.PORT_A, .85) + (1,), (120, 30), 28, 45),
             'flotte': (P.at_coast(math.radians(-40), 1.1) + (1,), (-60, 24), 40, 45),
         }
+    if slug == 'royaume_de_sorbet':
+        import so_plan as P
+        return {
+            'generale': ((0, 0, 4), (100, 40), 130, 45),
+            'capitale': (P.CAPITALE[:2] + (2,), (100, 36), 30, 45),
+            'palais': (P.PALAIS[:2] + (7,), (80, 26), 26, 45),
+            'eglise': (P.EGLISE + (4,), (60, 28), 18, 45),
+            'campagne': ((-12, 8, 2), (140, 34), 34, 45),
+            'port': (P.at_coast(P.PORT_A, .85) + (1,), (60, 30), 26, 45),
+        }
+    if slug == 'lulusia':
+        import lu_plan as P
+        cx, cy = P.COLLINE[:2]
+        return {
+            'generale': ((0, 0, 4), (100, 40), 130, 45),
+            'capitale': ((cx, cy, 4), (100, 32), 44, 45),
+            'palais': ((cx, cy, 9), (70, 24), 22, 45),
+            'escalier': ((cx - 8, cy, 3), (180, 22), 22, 45),
+            'campagne': ((-12, -2, 2), (150, 34), 36, 45),
+            'port': (P.at_coast(P.PORT_A, .85) + (1,), (-80, 30), 26, 45),
+        }
+    if slug == 'amazon_lily':
+        import al_plan_amazon as P
+        vx, vy = P.VILLAGE; cx, cy = vx + math.cos(P.CHATEAU_A) * (P.RI_ - .6), vy + math.sin(P.CHATEAU_A) * (P.RI_ - .6)
+        return {
+            'generale': ((0, 0, 4), (100, 40), 130, 45),
+            'village': ((vx, vy, 3), (100, 50), 46, 45),
+            'chateau': ((cx, cy, 6), (90, 18), 26, 45),
+            'arene': (P.ARENE[:2] + (2,), (70, 40), 20, 45),
+            'jungle': ((14, 2, 3), (100, 30), 36, 45),
+            'port': (P.at_coast(P.PORTE_A, .85) + (2,), (180, 26), 30, 45),
+        }
+    if slug == 'ile_de_sphinx':
+        import sp_plan as P
+        return {
+            'generale': ((0, 0, 4), (100, 40), 125, 45),
+            'cascade': (P.BASSIN[:2] + (4,), (90, 18), 26, 45),
+            'village': (P.VILLAGE[:2] + (2,), (80, 34), 28, 45),
+            'ruines': (P.RUINES[:2] + (1,), (40, 34), 24, 45),
+            'plateau': ((-8, -14, 9), (120, 30), 36, 45),
+            'phare': (P.at_coast(P.PHARE_A, .9) + (9,), (150, 24), 20, 45),
+        }
+    if slug == 'thriller_bark':
+        import th_plan as P
+        return {
+            'generale': ((0, 0, 5), (100, 40), 130, 45),
+            'mat': (P.MAT + (11,), (110, 22), 48, 45),
+            'manoir': (P.MANOIR + (4,), (95, 24), 34, 45),
+            'porte': (P.at_coast(P.PORTE_A, .9) + (3,), (115, 22), 28, 45),
+            'cimetiere': (P.CIMETIERE[:2] + (1,), (60, 38), 24, 45),
+            'foret': ((-16, -8, 2), (130, 26), 30, 45),
+        }
+    if slug == 'ile_de_winner':
+        import wi_plan as P
+        return {
+            'generale': ((0, 0, 4), (100, 40), 125, 45),
+            'montagne': (P.MONT[:2] + (8,), (70, 26), 40, 45),
+            'coupe': (P.MONT[:2] + (10,), (100, 55), 26, 45),
+            'sommet': (P.SOMMET + (4,), (160, 24), 24, 45),
+            'village': (P.VILLAGE[:2] + (2,), (90, 36), 26, 45),
+            'phare': (P.at_coast(P.PHARE_A, .9) + (3,), (-20, 26), 20, 45),
+        }
     if slug == 'loguetown':
         import lg_plan as P
         return {  # nom : (cible x, y, z du jeu), (azimut depuis la cible en degrés du jeu, élévation), distance, focale
