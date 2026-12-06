@@ -107,6 +107,76 @@ def vues(slug):
             'jungle': ((14, 2, 3), (100, 30), 36, 45),
             'port': (P.at_coast(P.PORTE_A, .85) + (2,), (180, 26), 30, 45),
         }
+    if slug == 'weatheria':
+        import we_plan as P
+        return {
+            'generale': ((0, 0, 4), (100, 40), 120, 45),
+            'centre': (P.CENTRE + (6,), (100, 24), 24, 45),
+            'jardin': (P.JARDIN[:2] + (4,), (90, 40), 16, 45),
+            'village': (P.VILLAGE[:2] + (4,), (90, 34), 26, 45),
+            'quai': (P.at_coast(P.QUAI_A, .95) + (3,), (60, 24), 22, 45),
+            'nuages': ((-20, 12, 2), (130, 18), 30, 45),
+        }
+    if slug == 'flevance':
+        import fl_plan as P
+        return {
+            'generale': ((0, 0, 3), (100, 40), 125, 45),
+            'ville': (P.VILLE[:2] + (2,), (90, 34), 30, 45),
+            'hopital': (P.HOPITAL + (2,), (90, 28), 16, 45),
+            'palais': (P.PALAIS[:2] + (6,), (60, 26), 24, 45),
+            'mines': (P.COLLINE[:2] + (5,), (130, 30), 30, 45),
+            'port': (P.at_coast(P.PORT_A, .9) + (1,), (120, 30), 22, 45),
+        }
+    if slug == 'little_garden':
+        import lgd_plan as P
+        return {
+            'generale': ((0, 0, 4), (100, 40), 125, 45),
+            'volcan': (P.VOLCAN[:2] + (9,), (100, 26), 32, 45),
+            'monts': (P.MONTS[0][:2] + (9,), (60, 20), 40, 45),
+            'duel': (P.DUEL[:2] + (2,), (90, 34), 26, 45),
+            'camp': (P.CAMPS[1] + (2,), (150, 52), 24, 45),
+            'cire': (P.CIRE + (2,), (80, 28), 16, 45),
+        }
+    if slug == 'jaya':
+        import jy_plan as P
+        return {
+            'generale': ((0, 0, 3), (100, 40), 125, 45),
+            'mock_town': (P.MOCK[:2] + (2,), (100, 34), 30, 45),
+            'cricket': (P.at_coast(P.CRICKET_A, .86) + (3,), (-12, 18), 22, 45),
+            'baie': ((8, -14, 0), (-90, 40), 40, 45),
+            'south_grave': (P.SOUTH_GRAVE[:2] + (3,), (90, 30), 34, 45),
+            'port': (P.at_coast(P.PORT_A, .9) + (1,), (-150, 30), 22, 45),
+        }
+    if slug == 'ile_de_kuraigana':
+        import kg_plan as P
+        return {
+            'generale': ((0, 0, 3), (100, 40), 120, 45),
+            'chateau': (P.BUTTE[:2] + (9,), (100, 24), 26, 45),
+            'volutes': (P.VOLUTES[0][:2] + (5,), (60, 20), 34, 45),
+            'ruines': (P.RUINES[:2] + (1,), (90, 34), 28, 45),
+            'potager': (P.POTAGER[:2] + (1,), (60, 36), 16, 45),
+            'foret': ((-18, -4, 2), (150, 28), 28, 45),
+        }
+    if slug == 'royaume_de_germa':
+        import gm_plan as P
+        return {
+            'generale': ((0, 0, 3), (100, 40), 140, 45),
+            'chateau': (P.CHATEAU[:2] + (6,), (95, 26), 34, 45),
+            'plateformes': ((-14, 10, 2), (110, 30), 34, 45),
+            'labo': (P.CELLS[0] + (2,), (80, 32), 20, 45),
+            'mats': ((-20, -14, 2), (150, 30), 30, 45),
+            'passerelles': ((14, -12, 2), (60, 30), 30, 45),
+        }
+    if slug == 'ile_de_drum':
+        import dm_plan as P
+        return {
+            'generale': ((0, 0, 6), (100, 40), 135, 45),
+            'chateau': (P.DRUM_ROCK[:2] + (21,), (100, 24), 28, 45),
+            'rockies': (P.DRUM_ROCK[:2] + (8,), (60, 22), 62, 45),
+            'bighorn': (P.VILLES['bighorn'][:2] + (2,), (110, 34), 26, 45),
+            'telepherique': (P.GARE_BAS + (8,), (60, 20), 34, 45),
+            'gyasta': (P.VILLES['gyasta'][:2] + (1,), (30, 34), 26, 45),
+        }
     if slug == 'ile_de_sphinx':
         import sp_plan as P
         return {

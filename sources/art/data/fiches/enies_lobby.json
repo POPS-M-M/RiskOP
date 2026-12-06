@@ -1,0 +1,146 @@
+{
+ "nom": "Enies Lobby",
+ "numero": "21",
+ "prefixe": "el",
+ "voisine": "Marineford et Nouveau Marineford (îles du Gouvernement mondial)",
+ "canon": [
+  "[C] « Île du jour sans nuit » : il n'y fait jamais nuit ; une grande cascade coule sous l'île vers un immense vide noir ; hormis un pont de terre vers la mer, l'île flotte au-dessus de ce trou dans l'océan (One Piece Wiki, « Enies Lobby »).",
+  "[C] Gare du train des mers devant la porte principale ; porte principale, puis porte de l'île principale ; ville centrale de bâtiments bruns comme en argile, de hauteurs variées (même source).",
+  "[C] Bâtiments judiciaires et QG du CP9 en marbre blanc à carrés vert jade et fins liserés d'or ; tribunal au coin sud-est ; derrière lui un pont-levis, commandé depuis deux tours voisines, mène à la tour de la Justice, la plus haute construction (même source).",
+  "[C] Passage souterrain vers le pont de l'Hésitation, puis Portes de la Justice, immenses, bâties haut dans les airs, vers le QG de la Marine et Impel Down (même source).",
+  "[I] Les Portes de la Justice sont posées sur l'anneau d'océan au nord-est (niveau 4) ; l'anneau d'océan est légèrement surélevé et le vide est peint en noir au ras de l'eau pour rester visible au-dessus de la mer du jeu ; proportions, rues, nombre de bâtiments.",
+  "Exclus : personnages, emblèmes et inscriptions (Gouvernement mondial, Marine, CP9), navires et train identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Île au milieu d'un trou noir dans l'océan, cascade tout autour",
+  "Pont de terre, gare et porte principale au sud",
+  "Ville d'argile brune serrée",
+  "Palais de justice et tribunal en marbre blanc, carrés jade et liserés d'or",
+  "Tour de la Justice sur son rocher, pont-levis ; Portes de la Justice (niveau 4)"
+ ],
+ "palette": [
+  [
+   "Argile",
+   [
+    "#b07a52",
+    "#a06a44",
+    "#c08a60"
+   ]
+  ],
+  [
+   "Marbre",
+   [
+    "#f4f2ec",
+    "#e4e2da",
+    "#dcdcd2"
+   ]
+  ],
+  [
+   "Jade et or",
+   [
+    "#3aa07a",
+    "#e0b850",
+    "#2a8a66"
+   ]
+  ],
+  [
+   "Vide",
+   [
+    "#05070c",
+    "#1a2630",
+    "#10141c"
+   ]
+  ],
+  [
+   "Cascade",
+   [
+    "#f4fbff",
+    "#5a8aa8",
+    "#5ab4d4"
+   ]
+  ],
+  [
+   "Roche",
+   [
+    "#a89c8a",
+    "#8a8070",
+    "#6a6460"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "justice",
+   "palais de justice de marbre (vue du sud)"
+  ],
+  [
+   "ville",
+   "ville d'argile (vue du sud)"
+  ],
+  [
+   "tribunal",
+   "tribunal et ses deux tours (vue du sud-est)"
+  ],
+  [
+   "tour",
+   "pont-levis et tour de la Justice (vue de l'est)"
+  ],
+  [
+   "vide",
+   "cascade et vide noir (vue de l'ouest)"
+  ],
+  [
+   "entree",
+   "gare, pont de terre, portes (vue du sud)"
+  ],
+  [
+   "portes",
+   "Portes de la Justice (niveau 4, vue du nord-est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île au-dessus du vide"
+  ],
+  [
+   "justice",
+   "palais de justice"
+  ],
+  [
+   "tribunal",
+   "tribunal, pont-levis, tour"
+  ],
+  [
+   "vide",
+   "bord de l'île et vide noir"
+  ],
+  [
+   "portes",
+   "Portes de la Justice"
+  ],
+  [
+   "entree",
+   "porte principale et gare"
+  ]
+ ],
+ "niveaux": [
+  "centre de la ville d'argile, monuments, gare",
+  "+ deuxième couronne de la ville",
+  "+ bord de l'île",
+  "+ Portes de la Justice"
+ ],
+ "differences": [
+  "Relief : île plate au-dessus d'un trou noir cerné d'une cascade, tour sur son rocher ; Marineford : baie en croissant ; Nouveau Marineford : île ovale verte et forteresse ronde.",
+  "Architecture : blocs d'argile brune à toits-terrasses, marbre blanc à carrés jade et liserés d'or ; Marineford et Nouveau Marineford : blanc et bleu.",
+  "Monuments propres : palais de justice, tribunal et ses tours, pont-levis, tour de la Justice, porte principale, porte de l'île, gare, Portes de la Justice."
+ ],
+ "limites": [
+  "Le vide noir sous l'île est peint au ras de la mer du jeu et l'anneau d'océan est surélevé : le jeu cache tout ce qui est sous la mer.",
+  "La ville d'argile et le palais de justice sont simplifiés ; proportions [I].",
+  "Les Portes de la Justice sont au niveau 4, posées dans la mer [position I]."
+ ],
+ "sources": [
+  "One Piece Wiki, « Enies Lobby » : https://onepiece.fandom.com/wiki/Enies_Lobby (consultée le 06/12/2026)"
+ ]
+}
