@@ -94,7 +94,10 @@ def micro(x, y, z_, s):
 
 
 t1 = time.time()
-step = .15; ext = 37.5; n = int(2 * ext / step) + 1
+import math as _m
+# la grille couvre tout le talus (q ≤ 1,32) : sinon ses bords droits restent visibles sous l'eau
+ext = max(37.5, _m.ceil(1.32 * max(P.coast_r(t * _m.tau / 720) for t in range(720)) + .5))
+step = .15; n = int(2 * ext / step) + 1
 bm = bmesh.new(); colL = bm.verts.layers.float_color.new('Col')
 ML = {k: bm.verts.layers.float.new(k) for k in ('m_sable', 'm_herbe', 'm_roche', 'm_pave', 'm_humide')}
 grid = {}

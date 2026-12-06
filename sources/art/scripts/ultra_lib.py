@@ -187,6 +187,12 @@ def mat_sol(name='UL_Sol'):
     c = T.mixc(roche2, c, c_r)
     # sol humide près de l'eau : plus sombre et plus lisse
     c = T.mixc(T.math('MULTIPLY', humide, .55), c, (.42, .38, .32, 1), 'MULTIPLY')
+    # sous l'eau : même teinte de profondeur que le fond marin (mat_fond), pour que le talus se fonde dans la mer
+    sz = T.n('ShaderNodeSeparateXYZ'); T.l(tc, sz.inputs[0])
+    dz = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=-.2, i_From_Max=-7.5); T.l(sz.outputs['Z'], dz.inputs['Value'])
+    c_eau = T.ramp(dz.outputs[0], [(0.0, (.78, .74, .56, 1)), (.12, (.30, .70, .66, 1)), (.35, (.06, .42, .55, 1)), (1.0, (.012, .09, .20, 1))])
+    kz = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=-.08, i_From_Max=-.7); T.l(sz.outputs['Z'], kz.inputs['Value'])
+    c = T.mixc(kz.outputs[0], c, c_eau)
     ao = T.n('ShaderNodeAmbientOcclusion', samples=8, i_Distance=.6); T.l(c, ao.inputs['Color'])
     aof = T.ramp(ao.outputs['AO'], [(0.0, (.45, .40, .38, 1)), (.9, (1, 1, 1, 1))])
     c = T.mixc(.6, c, aof, 'MULTIPLY')
