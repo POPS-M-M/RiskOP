@@ -6,12 +6,15 @@
    mêmes règles que blxDraw3 (73-iles-blender.js), dont ce module reprend la boucle pour les seules îles Ultra.
    Sans texture, sans WebGL suffisant ou interrupteur sur « standard » : rendu d'avant, inchangé. Rien n'est modifié dans la partie. */
 const ULT={on:(()=>{try{return localStorage.getItem('rk-ultra')!=='0';}catch(_){return true;}})(),tex:{},prog:null,err:''};
-const ULT_VS='attribute vec3 p;attribute vec4 c;uniform vec3 eye,cr,cu,cf,off;uniform vec4 P;varying vec4 vc;varying float vz,gw;varying vec2 lp;'
+const ULT_VS='attribute vec3 p;attribute vec4 c;uniform vec3 eye,cr,cu,cf,off;uniform vec4 P;varying vec4 vc;varying float vz,gw;varying vec3 lp;'
  +'void main(){vec3 q=p+off,d=q-eye;float x=dot(d,cr),y=dot(d,cu),z=dot(d,cf);gl_Position=vec4(x*P.x,y*P.y,(z*(P.w+P.z)-2.*P.w*P.z)/(P.w-P.z),z);'
- +'vc=vec4(c.rgb,1.);vz=z;lp=p.xy;gw=c.a;}';
+ +'vc=vec4(c.rgb,1.);vz=z;lp=p;gw=c.a;}';
 /* la teinte du propriétaire est appliquée APRÈS le choix de la couleur (texture ou sommet), avec la formule de BLX_VS */
-const ULT_FS='precision mediump float;varying vec4 vc;varying float vz,gw;varying vec2 lp;uniform vec3 fogc,oc;uniform float fogd,ext,us,os,olo;uniform sampler2D SOL;'
- +'void main(){vec4 t=texture2D(SOL,(lp+ext)/(2.*ext));float k=clamp(gw*1.6,0.,1.)*t.a*us;vec3 col=mix(vc.rgb,t.rgb,k);'
+/* canal alpha de la texture = hauteur du sol du jeu (entre h0 et h1) : la texture ne s'applique qu'aux faces posées sur le sol,
+   jamais aux toits, terrasses, ponts ou à l'eau, qui gardent leurs couleurs (et le niveau de ville reste exact) */
+const ULT_FS='precision mediump float;varying vec4 vc;varying float vz,gw;varying vec3 lp;uniform vec3 fogc,oc;uniform float fogd,ext,us,os,olo,h0,h1;uniform sampler2D SOL;'
+ +'void main(){vec4 t=texture2D(SOL,(lp.xy+ext)/(2.*ext));float gz=mix(h0,h1,t.a),sol=1.-smoothstep(.12,.3,abs(lp.z-gz));'
+ +'float k=clamp(gw*1.6,0.,1.)*sol*us;vec3 col=mix(vc.rgb,t.rgb,k);'
  +'float kk=os*gw;if(kk>0.){float lm=dot(col,vec3(.3,.59,.11));col+=(oc*(lm/olo)-col)*kk;}'
  +'float f=clamp((vz-fogd)/(fogd*1.6),0.,.7);gl_FragColor=vec4(mix(col,fogc,f),1.);}';
 function ultProg(){
@@ -19,7 +22,7 @@ function ultProg(){
   const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,ULT_VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,ULT_FS));
   gl.bindAttribLocation(p,P0.lp,'p');gl.bindAttribLocation(p,P0.lc,'c');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
-  const U={};for(const n of ['eye','cr','cu','cf','off','oc','P','os','olo','fogc','fogd','ext','us','SOL'])U[n]=gl.getUniformLocation(p,n);
+  const U={};for(const n of ['eye','cr','cu','cf','off','oc','P','os','olo','fogc','fogd','ext','us','SOL','h0','h1'])U[n]=gl.getUniformLocation(p,n);
   ULT.tex={};   /* contexte neuf : les textures de l'ancien n'existent plus */
   return ULT.prog={gl,p,U,lp:P0.lp,lc:P0.lc};}
 /* texture d'une île : téléchargée et vérifiée par le gestionnaire des îles Blender (taille + SHA-256), décodée hors du fil principal */
@@ -39,7 +42,7 @@ function ultTex(name){
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       gl.activeTexture(gl.TEXTURE0);if(bmp.close)bmp.close();
-      Object.assign(E,{st:'pret',t,ext:S.ext,px:S.px,octets:4*bmp.width*bmp.height*4/3});dirty=true;}
+      Object.assign(E,{st:'pret',t,ext:S.ext,px:S.px,h:S.h||[0,1],octets:4*bmp.width*bmp.height*4/3});dirty=true;}
     catch(err){E.st='echec';ULT.err=String(err&&err.message||err);console.warn('sol Ultra indisponible',name,ULT.err);}})();
   return null;}
 {const d0=blxDraw3;blxDraw3=function(c,list,PK,near,far,fog,fd){
@@ -58,7 +61,7 @@ function ultTex(name){
       if(!G)continue;
       const n=G.fin[Math.max(1,Math.min(4,blxLvl(t)||1))],own=t.owner>=0?r3c(COLORS[t.owner]):null;
       if(own){gl.uniform3f(U.oc,own[0],own[1],own[2]);gl.uniform1f(U.olo,Math.max(.15,own[0]*.3+own[1]*.59+own[2]*.11));gl.uniform1f(U.os,t.owner===ME?.30:.15);}else gl.uniform1f(U.os,0);
-      gl.uniform3f(U.off,t.x,t.y,0);gl.uniform1f(U.ext,T.ext);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,T.t);gl.activeTexture(gl.TEXTURE0);
+      gl.uniform3f(U.off,t.x,t.y,0);gl.uniform1f(U.ext,T.ext);gl.uniform1f(U.h0,T.h[0]);gl.uniform1f(U.h1,T.h[1]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,T.t);gl.activeTexture(gl.TEXTURE0);
       gl.bindBuffer(gl.ARRAY_BUFFER,G.vb);gl.enableVertexAttribArray(P.lp);gl.vertexAttribPointer(P.lp,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(P.lc);gl.vertexAttribPointer(P.lc,4,gl.FLOAT,false,28,12);
       if(G.draw==='el'){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.drawElements(gl.TRIANGLES,n,G.type,0);}else gl.drawArrays(gl.TRIANGLES,0,n);
       tris+=n/3;}}
