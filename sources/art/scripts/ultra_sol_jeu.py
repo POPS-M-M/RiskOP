@@ -18,7 +18,7 @@ out = os.path.join(C.ART, 'out', slug); man_p = os.path.join(out, 'manifest.json
 man = json.load(open(man_p, encoding='utf-8')); ext = man['cadre']['ext']
 bpy.ops.wm.open_mainfile(filepath=os.path.join(U.ULTRA_DIR, slug + '_ultra.blend'))
 sc = U.cycles_ultra(S, PX, PX, transparent=True)
-sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = 0.0   # même espace que le jeu
+sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.view_settings.exposure = -.35   # même espace que le jeu ; -0,35 IL : sable au niveau du rendu standard (mesuré)
 c = bpy.data.collections.get('UL_MER')
 if c: c.hide_render = True
 # SOL SEUL : le jeu choisit le niveau de ville en cours de partie ; une image qui contiendrait les maisons des niveaux 2 à 4
