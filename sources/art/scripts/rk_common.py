@@ -66,11 +66,11 @@ def principled(m):
     """nœud Principled du matériau (Blender ≥ 5.1 peut créer un matériau sans nœuds par défaut : on les ajoute)"""
     nt = m.node_tree
     b = nt.nodes.get('Principled BSDF') or next((n for n in nt.nodes if n.bl_idname == 'ShaderNodeBsdfPrincipled'), None)
-    if b is None:
-        b = nt.nodes.new('ShaderNodeBsdfPrincipled'); b.name = 'Principled BSDF'
+    if b is None: b = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    b.name = 'Principled BSDF'                     # nom canonique (l'interface traduite nomme autrement les nœuds par défaut)
     out = nt.nodes.get('Material Output') or next((n for n in nt.nodes if n.bl_idname == 'ShaderNodeOutputMaterial'), None)
-    if out is None:
-        out = nt.nodes.new('ShaderNodeOutputMaterial'); out.name = 'Material Output'
+    if out is None: out = nt.nodes.new('ShaderNodeOutputMaterial')
+    out.name = 'Material Output'
     if not out.inputs['Surface'].is_linked: nt.links.new(b.outputs[0], out.inputs['Surface'])
     return b
 
