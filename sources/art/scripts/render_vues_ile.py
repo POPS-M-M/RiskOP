@@ -11,6 +11,70 @@ rapide = 'rapide' in sys.argv
 
 
 def vues(slug):
+    if slug == 'impel_down':
+        import id_plan as P
+        tx, ty = P.TOUR
+        return {
+            'generale': ((0, 0, 4), (100, 40), 125, 45),
+            'tour': ((tx, ty, 10), (80, 22), 52, 45),
+            'porte': ((tx + 9, ty, 3), (20, 20), 30, 45),
+            'garnison': ((-12, 6, 2), (150, 36), 30, 45),
+            'portes_justice': (P.at_coast(P.PORTES, 1.15) + (5,), (60, 18), 40, 45),
+            'cheminees': ((-8, 2, 4), (-150, 30), 32, 45),
+        }
+    if slug == 'lodestar':
+        import ls_plan as P
+        px, py = P.PITON[:2]
+        return {
+            'generale': ((0, 0, 4), (100, 40), 125, 45),
+            'piton': ((px, py, 10), (70, 24), 46, 45),
+            'place': ((P.PLACE[0], P.PLACE[1], 2), (100, 40), 26, 45),
+            'port': (P.at_coast(P.PORT_A, .85) + (1,), (80, 30), 28, 45),
+            'observatoire': (P.at_coast(P.OBS_A, .86) + (4,), (150, 24), 24, 45),
+            'mines': ((P.MINES[0][0], P.MINES[0][1], 4), (60, 26), 26, 45),
+        }
+    if slug == 'ile_de_dawn':
+        import dw_plan as P
+        gx, gy = P.GOA
+        return {
+            'generale': ((0, 0, 4), (100, 40), 150, 45),
+            'goa': ((gx, gy, 4), (90, 34), 44, 45),
+            'chateau': ((gx, gy, 6), (60, 24), 24, 45),
+            'gray': (P.GRAY[:2] + (2,), (120, 30), 28, 45),
+            'fuchsia': (P.FUCHSIA[:2] + (2,), (60, 30), 28, 45),
+            'colubo': (P.COLUBO[:2] + (6,), (130, 26), 40, 45),
+        }
+    if slug == 'onigashima':
+        import og_plan as P
+        cx, cy, cr = P.CRANE
+        return {
+            'generale': ((0, 0, 4), (100, 40), 105, 45),
+            'crane': ((cx, cy, 8), (90, 14), 40, 45),
+            'chateau': ((cx, cy, 14), (60, 28), 26, 45),
+            'epee': (P.EPEE + (9,), (60, 14), 40, 45),
+            'ville': ((-8, 9, 2), (120, 36), 26, 45),
+            'port': (P.at_coast(P.PORT_A, .85) + (1,), (180, 30), 26, 45),
+        }
+    if slug == 'punk_hazard':
+        import ph_plan as P
+        return {
+            'generale': ((0, 0, 4), (100, 40), 125, 45),
+            'labo': (P.LABO + (2,), (100, 30), 30, 45),
+            'volcan': (P.VOLCAN[:2] + (6,), (60, 30), 36, 45),
+            'fondue': (P.BASE_FONDUE[:2] + (1,), (80, 34), 24, 45),
+            'glace': (P.GLACE[0][:2] + (5,), (160, 26), 38, 45),
+            'port': (P.at_coast(P.PORT_A, .9) + (1,), (190, 28), 26, 45),
+        }
+    if slug == 'karai_bari':
+        import kb_plan as P
+        return {
+            'generale': ((0, 0, 4), (100, 40), 125, 45),
+            'qg': (P.QG[:2] + (4,), (80, 28), 30, 45),
+            'arene': (P.ARENE[:2] + (1,), (60, 36), 24, 45),
+            'ville': ((-8, 10, 2), (110, 36), 28, 45),
+            'port': (P.at_coast(P.PORT_A, .85) + (1,), (120, 30), 28, 45),
+            'flotte': (P.at_coast(math.radians(-40), 1.1) + (1,), (-60, 24), 40, 45),
+        }
     if slug == 'loguetown':
         import lg_plan as P
         return {  # nom : (cible x, y, z du jeu), (azimut depuis la cible en degrés du jeu, élévation), distance, focale
