@@ -62,12 +62,25 @@ def coll(name):
     return bpy.data.collections[name]
 
 # ---------------------------------------------------------------- matériaux communs
+def principled(m):
+    """nœud Principled du matériau (Blender ≥ 5.1 peut créer un matériau sans nœuds par défaut : on les ajoute)"""
+    nt = m.node_tree
+    b = nt.nodes.get('Principled BSDF') or next((n for n in nt.nodes if n.bl_idname == 'ShaderNodeBsdfPrincipled'), None)
+    if b is None:
+        b = nt.nodes.new('ShaderNodeBsdfPrincipled'); b.name = 'Principled BSDF'
+    out = nt.nodes.get('Material Output') or next((n for n in nt.nodes if n.bl_idname == 'ShaderNodeOutputMaterial'), None)
+    if out is None:
+        out = nt.nodes.new('ShaderNodeOutputMaterial'); out.name = 'Material Output'
+    if not out.inputs['Surface'].is_linked: nt.links.new(b.outputs[0], out.inputs['Surface'])
+    return b
+
+
 def mat_vcol(name='RK_Peint', rough=0.85, spec=0.15, emit=0.0):
     """matériau commun : albédo = attribut de couleur « Col » ; même rendu pour toutes les îles"""
     m = bpy.data.materials.get(name)
     if m: return m
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
-    bsdf = nt.nodes['Principled BSDF']
+    bsdf = principled(m)
     a = nt.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'Col'
     nt.links.new(a.outputs['Color'], bsdf.inputs['Base Color'])
     bsdf.inputs['Roughness'].default_value = rough
