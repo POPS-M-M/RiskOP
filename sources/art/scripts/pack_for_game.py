@@ -63,7 +63,7 @@ def pack_v2(name, slug, src, d):
         table[nom] = {'source': orig, 'octets': len(raw), 'sha256': h, 'encodage': enc, 'octets_publies': len(data)}
         ref['fichier'] = nom
 
-    for grp in ('images25d', 'ville25d', 'glb'):
+    for grp in ('images25d', 'ville25d', 'glb', 'ultra'):
         for ref in (m2.get(grp) or {}).values():
             publie(ref)
     # socle technique (chargement progressif) : les cartes de hauteurs, utiles à la 3D seulement, sortent du manifeste

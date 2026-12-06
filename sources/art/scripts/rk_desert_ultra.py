@@ -122,7 +122,7 @@ def maison_blanche(B, x, y, z0, ang, w, d, etages, rnd, avec_dome=False):
     box(B, F, -w / 2, w / 2, -d / 2, d / 2, -.6, h, col, .03)
     box(B, F, -w / 2 - .03, w / 2 + .03, -d / 2 - .03, d / 2 + .03, -.6, .1, C.mix(col, H('#c8b896'), .35), .03)            # soubassement
     box(B, F, -w / 2 - .02, w / 2 + .02, -d / 2 - .02, d / 2 + .02, h - .12, h - .05, tr, .02)
-    box(B, F, -w / 2 - .035, w / 2 + .035, -d / 2 - .035, d / 2 + .035, h - .05, h, C.mix(col, H('#ffffff'), .3), .02)     # corniche
+    box(B, F, -w / 2 - .035, w / 2 + .035, -d / 2 - .035, d / 2 + .035, h - .05, h - .004, C.mix(col, H('#ffffff'), .3), .02)     # corniche (sous le toit : jamais de faces confondues, sinon taches noires dans Cycles)
     nb = max(2, int(w / .32))
     for k in range(nb):                                                                                                 # créneaux arrondis
         u = -w / 2 + (k + .5) * w / nb; box(B, F, u - .07, u + .07, d / 2 - .06, d / 2, h, h + .14, col, .02)
