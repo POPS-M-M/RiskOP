@@ -76,9 +76,10 @@ function trpFlush(c,now){
     const p=w3Proj(f.x,f.y,f.z,c);if(!p)continue;const hpx=TRP_H*cuz*p.k;
     if(hpx<1.6||p.sx<-80-hpx||p.sx>canvas.width+80+hpx||p.sy<-40||p.sy>canvas.height+hpx+40)continue;
     const nm=trpImg(D,f.anim,f.t),E=D.img[nm];if(!E)continue;if(TRP.mesure)(TRP.hpxL||(TRP.hpxL=[])).push(hpx);const [ax,ay,w,h]=E.a,[cx,cy]=E.c,al=f.al===undefined?1:f.al;
-    let L=-cx*X.upp,Rr=(w-cx)*X.upp,u0=ax/AW,u1=(ax+w)/AW;if(f.flip){const l=L;L=-Rr;Rr=-l;const u=u0;u0=u1;u1=u;}
-    spr.push([p.z,X,f.x,f.y,f.z,0,u0,ay/AH,u1,(ay+h)/AH,L,Rr,-(h-cy)*X.upp,cy*X.upp,1,1,1,al]);
-    if(hpx>=3){const O=D.img[D.ombre],[oa,ob,ow,oh]=O.a;gnd.push([0,X,f.x,f.y,f.z+.012,1,oa/AW,ob/AH,(oa+ow)/AW,(ob+oh)/AH,-.14,.14,-.085,.085,0,0,0,.42*al]);
+    const up=X.upp*(f.sc||1);   /* f.sc : échelle propre à un effet (8b-combat-fx.js) ; absente pour les troupes */
+    let L=-cx*up,Rr=(w-cx)*up,u0=ax/AW,u1=(ax+w)/AW;if(f.flip){const l=L;L=-Rr;Rr=-l;const u=u0;u0=u1;u1=u;}
+    spr.push([p.z,X,f.x,f.y,f.z,0,u0,ay/AH,u1,(ay+h)/AH,L,Rr,-(h-cy)*up,cy*up,1,1,1,al]);
+    if(hpx>=3&&!f.fx){const O=D.img[D.ombre],[oa,ob,ow,oh]=O.a;gnd.push([0,X,f.x,f.y,f.z+.012,1,oa/AW,ob/AH,(oa+ow)/AW,(ob+oh)/AH,-.14,.14,-.085,.085,0,0,0,.42*al]);
       if(TRP.anneau&&f.own!==undefined&&f.own!==null&&f.own!==-1){const oc=r3c(typeof f.own==='string'?f.own:(COLORS[f.own]||'#ffffff'));gnd.push([0,X,f.x,f.y,f.z+.014,2,0,0,1,1,-.2,.2,-.15,.15,oc[0],oc[1],oc[2],.6*al]);}}
   }
   TRP.st.spr=spr.length;TRP.st.gnd=gnd.length;if(TRP.mesure){const hs=TRP.hpxL||[];TRP.st.hpx=hs.length?[Math.round(Math.min(...hs)),Math.round(hs.sort((a,b)=>a-b)[hs.length>>1]),Math.round(Math.max(...hs))]:null;TRP.hpxL=[];}   /* mesure (essais) : hauteur à l'écran en pixels du canevas, min/médiane/max */if(!spr.length){TRP.st.ms=performance.now()-t0;return;}
