@@ -1,0 +1,133 @@
+{
+ "nom": "Île de Dawn",
+ "numero": "26",
+ "prefixe": "dw",
+ "voisine": "Archipel des Konomi et Baratie (East Blue)",
+ "canon": [
+  "[C] Île d'East Blue ; le royaume de Goa s'étend sur une grande surface faite surtout de terres agricoles ; la capitale est une grande ville entourée de montagnes vertes (Sportskeeda Wiki, « Dawn Island in One Piece »).",
+  "[C] Mont Colubo : grande montagne verte derrière le village de Fuchsia ; forêt du milieu entre le Gray Terminal et le mont Colubo ; Gray Terminal traité comme une décharge ; des vaches aux abords du village (même source).",
+  "[C?] Capitale en deux parties, la Haute Ville noble autour du château et la ville basse ; un mur sépare la ville de la décharge ; village de Fuchsia avec un petit port et un moulin à vent ; cabane de la famille de bandits dans la montagne (de mémoire, non vérifié).",
+  "[I] Disposition, tailles et couleurs ; cabane perchée générique dans la forêt ; port de la capitale au niveau 4.",
+  "Exclus : personnages, Jolly Roger, emblème du royaume, inscriptions, navires identifiables, copie de tout décor officiel. Les vaches (animaux) ne sont pas modélisées."
+ ],
+ "signature": [
+  "Capitale ronde dans ses murs, château blanc à toits bleus",
+  "Gray Terminal : décharge grise contre le mur",
+  "Mont Colubo boisé, cabane de montagne",
+  "Village de Fuchsia et son moulin",
+  "Champs en damier au sud-est"
+ ],
+ "palette": [
+  [
+   "Château et Haute Ville",
+   [
+    "#f2eee4",
+    "#3a5a9a",
+    "#d8d0bc"
+   ]
+  ],
+  [
+   "Ville basse",
+   [
+    "#c8b49a",
+    "#b8a088",
+    "#7a5a44"
+   ]
+  ],
+  [
+   "Décharge",
+   [
+    "#6a665e",
+    "#7e7464",
+    "#8a4a2a"
+   ]
+  ],
+  [
+   "Village",
+   [
+    "#f3eee2",
+    "#b5533c",
+    "#4f8a6a"
+   ]
+  ],
+  [
+   "Champs et forêt",
+   [
+    "#c8b45a",
+    "#8aaa4a",
+    "#3e7a36"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "goa",
+   "capitale de Goa (vue du sud)"
+  ],
+  [
+   "chateau",
+   "château de la Haute Ville (vue du sud-est)"
+  ],
+  [
+   "gray",
+   "Gray Terminal (vue du nord)"
+  ],
+  [
+   "fuchsia",
+   "village de Fuchsia (vue du sud)"
+  ],
+  [
+   "colubo",
+   "mont Colubo (vue de l'ouest)"
+  ],
+  [
+   "port_goa",
+   "port de la capitale (niveau 4, vue de l'est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île de Dawn"
+  ],
+  [
+   "goa",
+   "capitale de Goa"
+  ],
+  [
+   "chateau",
+   "château"
+  ],
+  [
+   "gray",
+   "Gray Terminal"
+  ],
+  [
+   "fuchsia",
+   "village de Fuchsia"
+  ],
+  [
+   "colubo",
+   "mont Colubo"
+  ]
+ ],
+ "niveaux": [
+  "Haute Ville, château, village de Fuchsia",
+  "+ ville basse (premier cercle)",
+  "+ ville basse près du mur, fermes",
+  "+ port de la capitale"
+ ],
+ "differences": [
+  "Relief : grande île verte, montagne boisée à l'ouest, capitale sur une colline au nord-est ; Loguetown : grande ville portuaire ; Konomi : archipel aux mandariniers.",
+  "Architecture : ville médiévale fortifiée, château à tours coniques, village de pêcheurs, fermes ; Loguetown : façades d'une ville commerçante.",
+  "Monuments propres : château de Goa, double mur, Gray Terminal, moulin de Fuchsia, cabane de montagne, cabane perchée."
+ ],
+ "limites": [
+  "Château, mur, ville basse, moulin et cabane de montagne sont décrits de mémoire [C?] : les pages du One Piece Wiki n'ont pas pu être lues.",
+  "La capitale est entourée de montagnes vertes dans l'œuvre ; ici seul le mont Colubo est un vrai relief, la capitale est sur une colline [I].",
+  "Pas de vaches ni d'animaux (exclus)."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Dawn Island in One Piece » : https://wiki.sportskeeda.com/one-piece/dawn-island-in-one-piece (consultée le 06/12/2026)"
+ ]
+}
