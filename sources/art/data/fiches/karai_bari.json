@@ -1,0 +1,128 @@
+{
+ "nom": "Karai Bari",
+ "numero": "29",
+ "prefixe": "kb",
+ "voisine": "Whole Cake Island et Île de Kuraigana (Nouveau Monde)",
+ "canon": [
+  "[C] Île du Nouveau Monde où l'entreprise de mercenaires d'un équipage pirate a installé son quartier général pendant l'ellipse ; après la fin du système des grands corsaires, une flotte de la Marine a encerclé ce quartier général (DaddyJim, « Buggy's Delivery »).",
+  "[C?] L'équipage en question est une troupe de cirque : d'où le thème du chapiteau (de mémoire).",
+  "[C] Aucune source consultée ne décrit le décor de l'île.",
+  "[I] Tout le décor : chapiteau rayé servant de QG (sans visage, statue ni emblème), tentes de cirque, casernes et maisons de mercenaires, arène d'entraînement, panneaux de contrats vierges, collines rouges sèches, port ; flotte de la Marine (navires génériques) au niveau 4.",
+  "Exclus : personnages et toute statue de personnage, Jolly Roger, emblèmes, inscriptions, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Grand chapiteau rayé rouge et blanc au centre",
+  "Ville de tentes de cirque colorées",
+  "Arène d'entraînement en bois",
+  "Collines rouges et sèches",
+  "Navires de la Marine qui encerclent l'île"
+ ],
+ "palette": [
+  [
+   "Chapiteau",
+   [
+    "#d83a2e",
+    "#f6f0e2",
+    "#f0b828"
+   ]
+  ],
+  [
+   "Tentes",
+   [
+    "#2e5aa8",
+    "#2a8a5a",
+    "#f0b828"
+   ]
+  ],
+  [
+   "Maisons",
+   [
+    "#e7c991",
+    "#efc9b8",
+    "#efe1c2"
+   ]
+  ],
+  [
+   "Sol",
+   [
+    "#c8a46a",
+    "#d8c49a",
+    "#b8603a"
+   ]
+  ],
+  [
+   "Bois",
+   [
+    "#8a6040",
+    "#a87a50",
+    "#6a4a30"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "qg",
+   "chapiteau du QG (vue de l'est)"
+  ],
+  [
+   "arene",
+   "arène (vue du sud)"
+  ],
+  [
+   "ville",
+   "ville de tentes (vue du sud)"
+  ],
+  [
+   "port",
+   "port (vue de l'ouest)"
+  ],
+  [
+   "flotte",
+   "flotte de la Marine (niveau 4, vue du nord)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et son chapiteau"
+  ],
+  [
+   "qg",
+   "chapiteau du QG"
+  ],
+  [
+   "arene",
+   "arène"
+  ],
+  [
+   "ville",
+   "ville de tentes"
+  ],
+  [
+   "port",
+   "port"
+  ],
+  [
+   "flotte",
+   "flotte de la Marine"
+  ]
+ ],
+ "niveaux": [
+  "chapiteau, premier cercle, port",
+  "+ deuxième cercle",
+  "+ maisons et tentes éloignées",
+  "+ flotte de la Marine autour de l'île"
+ ],
+ "differences": [
+  "Relief : île plate et sableuse, trois collines rouges ; Whole Cake : île de gâteaux ; Kuraigana : château dans une forêt sombre.",
+  "Architecture : tentes de cirque et maisons cubiques ; Dressrosa : ville méditerranéenne.",
+  "Monuments propres : chapiteau rayé, arène d'entraînement, panneaux de contrats."
+ ],
+ "limites": [
+  "Décor presque entièrement interprété [I] : aucune description de l'île trouvée ; seul le QG et la flotte de la Marine sont attestés.",
+  "Le QG est un chapiteau générique ; tout élément représentant un personnage est exclu."
+ ],
+ "sources": [
+  "DaddyJim, « Buggy's Delivery » : https://daddyjim.com/one-piece/group/Buggy-s-Delivery (consultée le 06/12/2026)"
+ ]
+}
