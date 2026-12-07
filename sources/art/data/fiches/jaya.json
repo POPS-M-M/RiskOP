@@ -1,0 +1,128 @@
+{
+ "nom": "Jaya",
+ "numero": "39",
+ "prefixe": "jy",
+ "voisine": "Archipel des Boin, Île de Karakuri, Alabasta (carte du jeu)",
+ "canon": [
+  "[C] Île de printemps en forme de « U » déchiqueté : à l'origine un crâne, dont plus de la moitié a été projetée dans le ciel par le Knock Up Stream ; il n'en reste que les « mâchoires ». Mouth Bay est le passage de mer entre les deux extrémités (One Piece Wiki).",
+  "[C] Mock Town, seule zone urbaine, sur une bande d'allure de station balnéaire ; ville sans loi où se retrouvent les pirates ; toits rappelant les toits thaïs à pentes, nombreuses fenêtres rondes de style chinois.",
+  "[C] Sur la côte est, la maison de brique de Montblanc Cricket n'est qu'une moitié de maison ; la moitié manquante est masquée par un grand contreplaqué en forme de château, illusion pour les navires qui approchent.",
+  "[C] Au sud-est, South Grave : forêt pluviale (insectes géants et oiseaux du sud, non montrés).",
+  "[I] Baie creusée à l'intérieur du contour du jeu, emplacements, formes et couleurs des maisons, palmiers, port, chemins.",
+  "Exclus : personnages, animaux et insectes identifiables, emblèmes, inscriptions, navires identifiables."
+ ],
+ "signature": [
+  "Île en U autour de Mouth Bay",
+  "Mock Town : toits à pentes superposées, fenêtres rondes",
+  "Château de contreplaqué face à la mer devant la demi-maison",
+  "Forêt pluviale de South Grave aux arbres géants"
+ ],
+ "palette": [
+  [
+   "Murs",
+   [
+    "#f2e8d4",
+    "#e8d6b0",
+    "#d8e2d0"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#b8402e",
+    "#2e7a5a",
+    "#c8642e"
+   ]
+  ],
+  [
+   "Contreplaqué",
+   [
+    "#c8c4bc",
+    "#b4b0a8",
+    "#7a6a8a"
+   ]
+  ],
+  [
+   "Jungle",
+   [
+    "#2e5a2a",
+    "#2f7a34",
+    "#24662c"
+   ]
+  ],
+  [
+   "Plage",
+   [
+    "#e8d8a8",
+    "#e4d4ac",
+    "#6a9a48"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "mock_town",
+   "Mock Town (vue du sud)"
+  ],
+  [
+   "cricket",
+   "maison de Cricket (niveau 4, vue de la mer, est)"
+  ],
+  [
+   "baie",
+   "Mouth Bay (vue du nord)"
+  ],
+  [
+   "south_grave",
+   "South Grave (vue du sud)"
+  ],
+  [
+   "port",
+   "port (vue du nord-ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île en U"
+  ],
+  [
+   "mock_town",
+   "Mock Town"
+  ],
+  [
+   "cricket",
+   "château de contreplaqué de Cricket"
+  ],
+  [
+   "baie",
+   "Mouth Bay"
+  ],
+  [
+   "south_grave",
+   "South Grave"
+  ],
+  [
+   "port",
+   "port de Mock Town"
+  ]
+ ],
+ "niveaux": [
+  "cœur de Mock Town",
+  "+ reste de Mock Town, port",
+  "+ cabanes isolées",
+  "+ maison de Cricket"
+ ],
+ "differences": [
+  "Relief : île en U autour d'une baie ; Little Garden : jungle préhistorique ; Skypiea : nuages.",
+  "Architecture : toits à pentes superposées et fenêtres rondes ; Loguetown : ville européenne.",
+  "Monuments propres : château de contreplaqué de Cricket, Mouth Bay."
+ ],
+ "limites": [
+  "La baie est creusée à l'intérieur du contour du jeu : contour, zones de clic et coordonnées inchangés.",
+  "Les toits « thaïs » et fenêtres rondes viennent d'une note de l'article (trivia) ; formes exactes [I]."
+ ],
+ "sources": [
+  "One Piece Wiki (Fandom), « Jaya » : https://onepiece.fandom.com/wiki/Jaya_island (consultée le 06/12/2026)"
+ ]
+}
