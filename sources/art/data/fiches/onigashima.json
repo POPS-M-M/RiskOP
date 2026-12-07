@@ -1,0 +1,129 @@
+{
+ "nom": "Onigashima",
+ "numero": "27",
+ "prefixe": "og",
+ "voisine": "Pays des Wa (au large), Nouveau Monde",
+ "canon": [
+  "[C] L'île est bâtie autour du crâne d'un être gigantesque semblable à Oars ; une épée immense est plantée à côté, peut-être dans les restes de son corps (site officiel one-piece.com, « The Secret of Onigashima!? »).",
+  "[C] Le contour de l'île évoque un crâne ; elle est bien plus luxueuse que le reste du pays des Wa (ComicBook.com, « One Piece Reveals Onigashima »).",
+  "[C?] Château du chef pirate au sommet du crâne ; cornes au sommet du crâne ; architecture du pays des Wa, torii (de mémoire, non vérifié).",
+  "[I] Disposition, tailles, couleurs ; ville wa (machiya, minka), lanternes, allée de torii, quais, port au niveau 4.",
+  "Exclus : personnages, Jolly Roger et emblème d'équipage, inscriptions, navires identifiables, copie de tout décor officiel. Le crâne est un relief de l'île, pas un emblème."
+ ],
+ "signature": [
+  "Crâne géant à cornes au centre de l'île",
+  "Château à étages posé sur le crâne",
+  "Épée immense plantée dans le sol",
+  "Ville wa et allée de torii vermillon"
+ ],
+ "palette": [
+  [
+   "Os",
+   [
+    "#e6dcc4",
+    "#c8bca0",
+    "#a89c84"
+   ]
+  ],
+  [
+   "Cornes",
+   [
+    "#8a7a62",
+    "#3a3230",
+    "#1e1a18"
+   ]
+  ],
+  [
+   "Épée",
+   [
+    "#9aa4ae",
+    "#e8eef2",
+    "#b08a3a"
+   ]
+  ],
+  [
+   "Ville wa",
+   [
+    "#3f4a4c",
+    "#f2ead8",
+    "#c8402a"
+   ]
+  ],
+  [
+   "Roche",
+   [
+    "#3e3a38",
+    "#55504a",
+    "#7a8a5a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "crane",
+   "crâne géant et château (vue du sud)"
+  ],
+  [
+   "epee",
+   "épée plantée (vue de l'est)"
+  ],
+  [
+   "ville",
+   "ville wa (vue du sud)"
+  ],
+  [
+   "port",
+   "quais ouest (vue de l'ouest)"
+  ],
+  [
+   "port4",
+   "port du niveau 4 (vue du nord)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et son crâne"
+  ],
+  [
+   "crane",
+   "crâne géant"
+  ],
+  [
+   "chateau",
+   "château au sommet"
+  ],
+  [
+   "epee",
+   "épée plantée"
+  ],
+  [
+   "ville",
+   "ville wa"
+  ],
+  [
+   "port",
+   "quais"
+  ]
+ ],
+ "niveaux": [
+  "crâne, château, premier cercle de la ville, quais",
+  "+ deuxième cercle",
+  "+ maisons du bord de l'île",
+  "+ port nord-est"
+ ],
+ "differences": [
+  "Relief : île ronde et petite dominée par un crâne géant et une épée ; Pays des Wa : grande île aux montagnes et rivières.",
+  "Architecture : bâtiments wa serrés et cossus autour du crâne ; Wa : villes et villages dispersés.",
+  "Monuments propres : crâne à cornes, château posé dessus, épée immense, allée de torii."
+ ],
+ "limites": [
+  "Le crâne est simplifié (boîte crânienne, orbites, mâchoire) ; les cornes et le château au sommet sont [C?].",
+  "Le contour de l'île dans le jeu n'a pas la forme d'un crâne (contour du jeu conservé, règle de la procédure).",
+  "L'épée est générique (aucune arme identifiable d'un personnage)."
+ ],
+ "sources": [
+  "one-piece.com, « The Secret of Onigashima!? » : https://one-piece.com/greg/o20200521_1145/index.html (consultée le 06/12/2026)",
+  "ComicBook.com, « One Piece Reveals Onigashima » : https://comicbook.com/anime/news/one-piece-onigashima-wano-country-revealed-manga (06/12/2026)"
+ ]
+}
