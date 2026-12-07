@@ -1,0 +1,130 @@
+{
+ "nom": "Little Garden",
+ "numero": "40",
+ "prefixe": "lgd",
+ "voisine": "Royaume de Kamabakka, Weatheria, Whisky Peak (carte du jeu)",
+ "canon": [
+  "[C] Île circulaire ; à son bord, deux pics semblables, les Sea Mountains ; jungle dense et chaleur humide ; plantes et faune de l'époque préhistorique (Sportskeeda).",
+  "[C] Le volcan horaire entre en éruption toutes les heures ; beaucoup d'autres volcans entrent en éruption à intervalles irréguliers.",
+  "[C] Deux géants s'y battent chaque jour depuis un siècle, au rythme du volcan ; chacun a un camp au pied d'une Sea Mountain, où il garde sa nourriture.",
+  "[C] Des rois des mers tués, il ne reste que les crânes.",
+  "[C] Mr. 3 y a bâti son quartier général : une maison de cire.",
+  "[I] Emplacements, hauteurs, formes et couleurs ; cercle de pierres autour de la clairière du duel (niveau 4) ; abris de branchages ; crique.",
+  "Exclus : personnages, dinosaures et animaux vivants, armes des géants, emblèmes, inscriptions, navires identifiables."
+ ],
+ "signature": [
+  "Deux Sea Mountains jumelles au bord",
+  "Volcan horaire fumant et volcans secondaires",
+  "Clairière du duel cerclée de pierres",
+  "Huttes et tonneaux à l'échelle des géants",
+  "Crânes blanchis, maison de cire blanche, jungle d'arbres géants et de fougères"
+ ],
+ "palette": [
+  [
+   "Jungle",
+   [
+    "#3a6a2a",
+    "#2a7030",
+    "#4a9a3a"
+   ]
+  ],
+  [
+   "Roc",
+   [
+    "#7a6a5a",
+    "#5e5246",
+    "#6e6256"
+   ]
+  ],
+  [
+   "Lave",
+   [
+    "#3a2a24",
+    "#e85a20",
+    "#a8a49c"
+   ]
+  ],
+  [
+   "Os et cire",
+   [
+    "#ece4d0",
+    "#f6f4ee",
+    "#c8bca0"
+   ]
+  ],
+  [
+   "Camps",
+   [
+    "#9a8a5a",
+    "#7a5636",
+    "#7a8a3a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "volcan",
+   "volcan horaire (vue de l'est)"
+  ],
+  [
+   "monts",
+   "Sea Mountain ouest (vue du sud)"
+  ],
+  [
+   "duel",
+   "clairière du duel (niveau 4, vue du sud)"
+  ],
+  [
+   "camp",
+   "camp de l'est (vue du nord)"
+  ],
+  [
+   "cire",
+   "maison de cire (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et ses deux Sea Mountains"
+  ],
+  [
+   "volcan",
+   "volcan horaire"
+  ],
+  [
+   "monts",
+   "Sea Mountain"
+  ],
+  [
+   "duel",
+   "clairière du duel"
+  ],
+  [
+   "camp",
+   "camp d'un géant"
+  ],
+  [
+   "cire",
+   "maison de cire"
+  ]
+ ],
+ "niveaux": [
+  "camps des géants",
+  "+ maison de cire, crique",
+  "+ abris de la jungle",
+  "+ cercle du duel"
+ ],
+ "differences": [
+  "Relief : deux pics jumeaux et volcans ; Punk Hazard : volcan et glace ; Jaya : île en U.",
+  "Architecture : huttes géantes et maison de cire ; Elbaph : village de géants.",
+  "Monuments propres : Sea Mountains, volcan horaire, crânes de rois des mers."
+ ],
+ "limites": [
+  "La source dit que les deux pics ont la forme de rois des mers ; ils sont rendus comme des pics rocheux, sans tête ni figure [I].",
+  "Les dinosaures ne sont pas montrés (animaux exclus)."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Little Garden in One Piece » : https://wiki.sportskeeda.com/one-piece/little-garden-in-one-piece (consultée le 06/12/2026)"
+ ]
+}
