@@ -1,0 +1,129 @@
+{
+ "nom": "Green Bit",
+ "numero": "50",
+ "prefixe": "gb",
+ "voisine": "La Ruche, Zou, Egghead (carte du jeu)",
+ "canon": [
+  "[C] Green Bit est une immense jungle où poussent des plantes gigantesques ; un bateau s'y est échoué, sa course terminée dans la végétation (Scifi-Universe, résumé de l'épisode « Aventure ! L'île des fées, Green Bit ! »).",
+  "[C] Le royaume Tontatta est juste sous Green Bit : plafond de pierre, végétation et cascade ; un passage souterrain mène à Dressrosa ; maisons ovales des nains, à côté desquelles les fleurs paraissent énormes (One Piece Wiki, « Tontatta Kingdom »).",
+  "[C?] L'île est reliée à Dressrosa par un long pont de fer ; poissons de combat dans la mer (de mémoire).",
+  "[I] Pont à poutres en treillis sur une crique, colline centrale, formes des arbres géants, feuilles géantes, fougères, petites portes ovales au pied des arbres (entrées du royaume souterrain), épave générique.",
+  "Exclus : personnages (aucun nain), animaux, emblèmes, inscriptions, navire identifiable."
+ ],
+ "signature": [
+  "Jungle dense d'arbres géants et de feuilles géantes",
+  "Pont de fer en treillis qui part vers le large",
+  "Épave échouée dans la végétation",
+  "Minuscules portes ovales colorées au pied des arbres"
+ ],
+ "palette": [
+  [
+   "Jungle",
+   [
+    "#2e6a2a",
+    "#4a8a3a",
+    "#1f6a2a"
+   ]
+  ],
+  [
+   "Feuilles",
+   [
+    "#3a9a3a",
+    "#5aaa40",
+    "#4a8a2a"
+   ]
+  ],
+  [
+   "Pont",
+   [
+    "#5a6470",
+    "#4a525c",
+    "#8a5a40"
+   ]
+  ],
+  [
+   "Portes",
+   [
+    "#c84a3a",
+    "#e8b040",
+    "#3a6ab0"
+   ]
+  ],
+  [
+   "Rives",
+   [
+    "#6a7a4a",
+    "#8a8a5a",
+    "#3a7a6a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "pont",
+   "pont de fer (vue du sud-ouest)"
+  ],
+  [
+   "jungle",
+   "jungle (vue du sud)"
+  ],
+  [
+   "epave",
+   "épave (vue du sud-ouest)"
+  ],
+  [
+   "entrees",
+   "portes du royaume (vue du sud)"
+  ],
+  [
+   "crique",
+   "crique (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "la jungle et le pont"
+  ],
+  [
+   "pont",
+   "pont de fer"
+  ],
+  [
+   "jungle",
+   "jungle aux plantes géantes"
+  ],
+  [
+   "epave",
+   "épave échouée"
+  ],
+  [
+   "entrees",
+   "portes ovales"
+  ],
+  [
+   "crique",
+   "crique"
+  ]
+ ],
+ "niveaux": [
+  "portes ovales autour de la colline",
+  "+ portes de la jungle",
+  "+ portes du bord, appentis, épave",
+  "+ pont de fer"
+ ],
+ "differences": [
+  "Relief : jungle uniforme et crique ; Archipel des Boin : îles-fleurs ; Little Garden : volcans et jungle.",
+  "Architecture : presque rien en surface (royaume souterrain) ; Dressrosa : ville et colisée.",
+  "Monument propre : le pont de fer."
+ ],
+ "limites": [
+  "Le royaume Tontatta est souterrain : seules de petites portes ovales le signalent [I].",
+  "Le pont ne peut pas sortir du contour : il est coupé au bord du territoire ; son tracé et sa forme sont [I] (de mémoire [C?] pour son existence).",
+  "Les nains et les poissons de combat ne sont pas représentés : contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "Scifi-Universe, One Piece saison 17, épisode 12 : https://www.scifi-universe.com/series/19006/one-piece/saison-17/48327/17x12-aventure-l-ile-des-fees-green-bit (consultée le 06/12/2026)",
+  "One Piece Wiki, « Tontatta Kingdom » : https://onepiece.fandom.com/wiki/Tontatta_Kingdom (consultée le 06/12/2026)"
+ ]
+}
