@@ -201,7 +201,7 @@ def vues(slug):
         import ba_plan as P
         return {
             'generale': ((0, 0, 2), (100, 40), 120, 45),
-            'baratie': (P.BARATIE[:2] + (4,), (80, 24), 34, 45),
+            'restaurant': (P.BARATIE[:2] + (4,), (80, 24), 34, 45),
             'pont': (P.BARATIE[:2] + (4,), (100, 55), 22, 45),
             'ilots': (P.ILOTS[2][:2] + (1,), (130, 30), 24, 45),
             'annexes': ((P.BARATIE[0] + 6, P.BARATIE[1] + 1, 1), (20, 24), 18, 45),
