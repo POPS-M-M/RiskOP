@@ -1,0 +1,129 @@
+{
+ "nom": "Whisky Peak",
+ "numero": "49",
+ "prefixe": "wp",
+ "voisine": "Weatheria, Little Garden, Cap des Jumeaux (carte du jeu)",
+ "canon": [
+  "[C] Whisky Peak est la seule ville de Cactus Island, dans Paradise ; elle ressemble à une ville pueblo ; elle n'est habitée que par des chasseurs de primes (Sportskeeda, « Whisky Peak »).",
+  "[C] Le cimetière de Sapoten s'étend sur plusieurs montagnes énormes en forme de cactus ; les nombreuses tombes posées dessus les font ressembler à des épines de cactus ; on peut les escalader (Sportskeeda, « Cactus Island »).",
+  "[C?] On entre en ville par une rivière qui vient de la mer ; grande taverne de la fête d'accueil ; lanternes (de mémoire).",
+  "[I] Nombre, place et couleur des montagnes, corniches à stèles, sentiers en spirale, plan de la ville, quais, cactus et broussailles.",
+  "Exclus : personnages, emblèmes (aucun signe de Baroque Works), inscriptions, symboles religieux (tombes en simples stèles, sans croix), navires identifiables."
+ ],
+ "signature": [
+  "Montagnes géantes en forme de cactus, côtelées, à bras",
+  "Stèles alignées sur leurs corniches et leurs sommets, comme des épines",
+  "Ville pueblo en cubes de terre et grande taverne à gradins",
+  "Rivière d'entrée bordée de quais, guirlandes de lanternes"
+ ],
+ "palette": [
+  [
+   "Montagnes-cactus",
+   [
+    "#a8a47a",
+    "#bab68a",
+    "#949068"
+   ]
+  ],
+  [
+   "Tombes",
+   [
+    "#e8e4d8",
+    "#d4d0c4",
+    "#bcb8ac"
+   ]
+  ],
+  [
+   "Ville",
+   [
+    "#d9b27a",
+    "#cfa46a",
+    "#e2bf88"
+   ]
+  ],
+  [
+   "Désert",
+   [
+    "#d4b07a",
+    "#c4a06a",
+    "#b4824e"
+   ]
+  ],
+  [
+   "Fête",
+   [
+    "#f04a3a",
+    "#f4c030",
+    "#a8443a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "cactus",
+   "montagnes-cactus (vue du sud)"
+  ],
+  [
+   "tombes",
+   "tombes d'une montagne (vue du sud-ouest)"
+  ],
+  [
+   "ville",
+   "ville pueblo (vue du sud)"
+  ],
+  [
+   "taverne",
+   "taverne (vue du sud)"
+  ],
+  [
+   "riviere",
+   "rivière d'entrée (vue du sud-est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "les montagnes-cactus et la ville"
+  ],
+  [
+   "cactus",
+   "montagnes-cactus"
+  ],
+  [
+   "tombes",
+   "tombes en épines"
+  ],
+  [
+   "ville",
+   "ville pueblo"
+  ],
+  [
+   "taverne",
+   "grande taverne"
+  ],
+  [
+   "riviere",
+   "rivière d'entrée"
+  ]
+ ],
+ "niveaux": [
+  "maisons autour de la taverne",
+  "+ ville pueblo",
+  "+ maisons du bord et fermes du désert, navire",
+  "+ taverne et grandes montagnes-cactus"
+ ],
+ "differences": [
+  "Relief : montagnes en colonnes de cactus ; Alabasta : désert de dunes ; Sphinx : plateau et cascade.",
+  "Architecture : ville pueblo cubique ; Alabasta : maisons blanches à dômes.",
+  "Monument propre : les montagnes-cactus à tombes."
+ ],
+ "limites": [
+  "Les tombes sont de simples stèles sans croix (symboles religieux exclus) [I].",
+  "Rivière, taverne et lanternes : de mémoire [C?] ; plan de la ville, nombre et place des montagnes : [I].",
+  "Aucun habitant ni signe de Baroque Works : contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Whisky Peak in One Piece » : https://wiki.sportskeeda.com/one-piece/whisky-peak-in-one-piece (consultée le 06/12/2026)",
+  "Sportskeeda Wiki, « Cactus Island in One Piece » : https://wiki.sportskeeda.com/one-piece/cactus-island-in-one-piece (consultée le 06/12/2026)"
+ ]
+}
