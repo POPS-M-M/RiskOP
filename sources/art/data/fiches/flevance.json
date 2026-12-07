@@ -1,0 +1,129 @@
+{
+ "nom": "Flevance",
+ "numero": "41",
+ "prefixe": "fl",
+ "voisine": "Royaume de Germa, Egghead, La Ruche (carte du jeu)",
+ "canon": [
+  "[C] Pays de North Blue, la « Ville blanche » : « un pays de neige sorti d'un conte, car les arbres et l'herbe étaient d'un blanc pur » ; la plupart des bâtiments sont blancs, les chemins pavés de carreaux blancs (Sportskeeda).",
+  "[C] Le plomb ambré, minerai rare, a été découvert sous Flevance ; la source suggère son exploitation sans décrire de mine.",
+  "[C] L'hôpital, qui sert aussi d'école, est un grand bâtiment blanc « comme une immense maison de ville », clôturé de grilles en fer forgé.",
+  "[C] Une famille royale (qui a fui) ; [C?] château royal non décrit, rendu d'après l'aperçu 2.5D existant (château blanc).",
+  "[I] Relief, emplacements, formes ; colline et entrées de mine [C? mine] ; port. La ville est montrée avant sa destruction.",
+  "Exclus : personnages, emblèmes, inscriptions, symboles religieux, navires identifiables."
+ ],
+ "signature": [
+  "Tout est blanc : herbe, arbres, maisons, carreaux des rues",
+  "Hôpital-école à trois niveaux et grilles de fer forgé",
+  "Château royal blanc sur une butte",
+  "Colline des mines de plomb ambré"
+ ],
+ "palette": [
+  [
+   "Blanc",
+   [
+    "#fbfbfc",
+    "#f1f2f5",
+    "#e6e8ee"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#b4c2d8",
+    "#a4b4cc",
+    "#c2cede"
+   ]
+  ],
+  [
+   "Fer",
+   [
+    "#2a2a30",
+    "#6a6a72",
+    "#c8c8cc"
+   ]
+  ],
+  [
+   "Sol",
+   [
+    "#f4f5f8",
+    "#e2e4ea",
+    "#d4d8e0"
+   ]
+  ],
+  [
+   "Mines",
+   [
+    "#141416",
+    "#8a6a44",
+    "#5a4a3a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "ville",
+   "Ville blanche (vue du sud)"
+  ],
+  [
+   "hopital",
+   "hôpital (vue du sud)"
+  ],
+  [
+   "palais",
+   "château royal (niveau 4, vue du sud)"
+  ],
+  [
+   "mines",
+   "colline des mines (vue du nord)"
+  ],
+  [
+   "port",
+   "port (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "la Ville blanche"
+  ],
+  [
+   "ville",
+   "rues de carreaux blancs"
+  ],
+  [
+   "hopital",
+   "hôpital et grilles"
+  ],
+  [
+   "palais",
+   "château royal"
+  ],
+  [
+   "mines",
+   "colline des mines"
+  ],
+  [
+   "port",
+   "port"
+  ]
+ ],
+ "niveaux": [
+  "cœur de la ville, hôpital",
+  "+ reste de la ville, port",
+  "+ fermes, entrées de mine",
+  "+ château royal"
+ ],
+ "differences": [
+  "Couleur : tout blanc sans neige ; Drum : neige et sapins verts.",
+  "Architecture : maisons de ville blanches à toits gris-bleu ; Germa : brique rouge.",
+  "Monuments propres : hôpital à grilles de fer forgé, colline des mines."
+ ],
+ "limites": [
+  "La ville est montrée avant sa destruction (incendie de l'hôpital, massacre) : choix [I] pour un territoire de jeu habité.",
+  "Les toits sont un ton plus soutenus que dans l'aperçu 2.5D pour rester lisibles sur le blanc [I].",
+  "Le château royal reprend la forme du château de Drum avec la palette de Flevance [I]."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Flevance in One Piece » : https://wiki.sportskeeda.com/one-piece/flevance-in-one-piece (consultée le 06/12/2026)"
+ ]
+}
