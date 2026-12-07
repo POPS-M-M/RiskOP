@@ -81,6 +81,15 @@ def ruban(B, pts, w, zoff, col, zg, ok=lambda x, y: True, plat=None):
         prev = row
 
 
+def dense(pts, pas=.5):
+    """re-échantillonne une polyligne tous les 'pas' (pour que les rubans suivent le sol)"""
+    out = [pts[0]]
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(bx - ax, by - ay) / pas))
+        out += [(ax + (bx - ax) * k / n, ay + (by - ay) * k / n) for k in range(1, n + 1)]
+    return out
+
+
 def disque(B, cx, cy, r, z, col, seg=40, ry=None):
     import rk_common as C
     ry = ry or r
