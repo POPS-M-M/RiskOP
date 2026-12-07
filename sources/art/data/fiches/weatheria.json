@@ -1,0 +1,128 @@
+{
+ "nom": "Weatheria",
+ "numero": "42",
+ "prefixe": "we",
+ "voisine": "Impel Down, Whisky Peak, Amazon Lily (carte du jeu)",
+ "canon": [
+  "[C] Île volante, posée « sur une grande bulle », qui dérive sans cesse au gré du vent ; dernière position connue : au-dessus de l'archipel des Sabaody (One Piece Wiki).",
+  "[C] Île de l'étude du temps et des outils qui créent des phénomènes météo (Wind Knot).",
+  "[C] Techniques à base de ballons et de bulles : navires à ballon, parapluies à ballon.",
+  "[C] Les Weather Balls, son invention majeure, poussent dans un jardin de l'île.",
+  "[I] Plateau sur un socle de nuages, village de maisons rondes blanches à coupoles bleues, centre de recherche à coupole, petits labos à ballon captif, mâts d'anémomètres, quai.",
+  "Exclus : personnages, animaux, emblèmes, inscriptions, navires identifiables."
+ ],
+ "signature": [
+  "Socle de nuages tout autour de l'île",
+  "Jardin de boules de temps colorées sur tiges",
+  "Centre de recherche à grande coupole bleue et anémomètre",
+  "Ballons captifs et navires à ballon"
+ ],
+ "palette": [
+  [
+   "Nuages",
+   [
+    "#f4f6fa",
+    "#dce4ee",
+    "#f8f8fa"
+   ]
+  ],
+  [
+   "Prés",
+   [
+    "#9ac46a",
+    "#a8cc78",
+    "#7aaa5a"
+   ]
+  ],
+  [
+   "Coupoles",
+   [
+    "#5a8ac8",
+    "#3e6ab0",
+    "#8ab0e0"
+   ]
+  ],
+  [
+   "Ballons",
+   [
+    "#f0d040",
+    "#e86a4a",
+    "#6ab0e8"
+   ]
+  ],
+  [
+   "Boules",
+   [
+    "#ffd860",
+    "#7aa8d8",
+    "#6a6a80"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "centre",
+   "centre de recherche (niveau 4, vue de l'est)"
+  ],
+  [
+   "jardin",
+   "jardin des Weather Balls (vue du sud)"
+  ],
+  [
+   "village",
+   "village (vue du sud)"
+  ],
+  [
+   "quai",
+   "quai des navires à ballon (vue de l'est)"
+  ],
+  [
+   "nuages",
+   "socle de nuages (vue du nord)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île sur ses nuages"
+  ],
+  [
+   "centre",
+   "centre de recherche"
+  ],
+  [
+   "jardin",
+   "jardin des Weather Balls"
+  ],
+  [
+   "village",
+   "village"
+  ],
+  [
+   "quai",
+   "navires à ballon"
+  ],
+  [
+   "nuages",
+   "socle de nuages"
+  ]
+ ],
+ "niveaux": [
+  "cœur du village",
+  "+ reste du village, quai",
+  "+ labos et mâts d'anémomètres",
+  "+ centre de recherche"
+ ],
+ "differences": [
+  "Relief : plateau posé sur des nuages ; Skypiea : îles de nuages et forêt géante.",
+  "Architecture : maisons rondes à coupoles bleues et labos ; Egghead : ville futuriste.",
+  "Monuments propres : jardin des Weather Balls, centre à coupole, navires à ballon."
+ ],
+ "limites": [
+  "La grande bulle sous l'île n'est pas montrée : le jeu pose toutes les îles sur la mer ; un socle de nuages évoque l'île volante [I].",
+  "Aucun bâtiment n'est décrit par la source : village, centre et labos sont [I]."
+ ],
+ "sources": [
+  "One Piece Wiki (Fandom), « Weatheria » : https://onepiece.fandom.com/wiki/Weatheria (consultée le 06/12/2026)"
+ ]
+}
