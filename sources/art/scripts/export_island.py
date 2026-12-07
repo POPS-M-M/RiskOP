@@ -11,7 +11,7 @@ import rk_common as C
 
 slug = sys.argv[1]; apercu = '--apercu' in sys.argv; T0 = time.time()
 bpy.ops.wm.open_mainfile(filepath=os.path.join(C.ART, 'blender', 'islands', slug + '.blend'))
-NAMES = {'zou': 'Zou', 'whole_cake': 'Whole Cake Island', 'water_7': 'Water 7', 'loguetown': 'Loguetown', 'wano': 'Pays des Wa', 'alabasta': 'Alabasta', 'syrup': 'Archipel des Gecko', 'cocoyasi': 'Archipel des Konomi', 'laugh_tale': 'Laugh Tale', 'mary_geoise': 'Mary Geoise', 'elbaph': 'Elbaph', 'egghead': 'Egghead', 'la_ruche': 'La Ruche', 'hommes_poissons': 'Île des Hommes-Poissons', 'marineford': 'Marineford', 'ohara': 'Ohara', 'god_valley': 'God Valley', 'sabaody': 'Archipel des Sabaody', 'kamabakka': 'Royaume de Kamabakka', 'nouveau_marineford': 'Nouveau Marineford', 'enies_lobby': 'Enies Lobby'}
+NAMES = {'zou': 'Zou', 'whole_cake': 'Whole Cake Island', 'water_7': 'Water 7', 'loguetown': 'Loguetown', 'wano': 'Pays des Wa', 'alabasta': 'Alabasta', 'syrup': 'Archipel des Gecko', 'cocoyasi': 'Archipel des Konomi', 'laugh_tale': 'Laugh Tale', 'mary_geoise': 'Mary Geoise', 'elbaph': 'Elbaph', 'egghead': 'Egghead', 'la_ruche': 'La Ruche', 'hommes_poissons': 'Île des Hommes-Poissons', 'marineford': 'Marineford', 'ohara': 'Ohara', 'god_valley': 'God Valley', 'sabaody': 'Archipel des Sabaody', 'kamabakka': 'Royaume de Kamabakka', 'nouveau_marineford': 'Nouveau Marineford', 'enies_lobby': 'Enies Lobby', 'dressrosa': 'Dressrosa'}
 isl = C.island(NAMES[slug]); out = os.path.join(C.ART, 'out', slug); os.makedirs(out, exist_ok=True)
 sc = bpy.context.scene
 cols = {n: [o for o in C.coll(n).all_objects if o.type == 'MESH'] for n in ['RK_SOL', 'RK_DECOR', 'RK_VILLE_2', 'RK_VILLE_3', 'RK_VILLE_4']}
@@ -59,6 +59,12 @@ for k in (2, 3, 4):
     show_level(k); png = os.path.join(out, 'ville%d.png' % k); dt = C.render_png(png, 1.5)
     sz = C.png_to_webp(png, os.path.join(out, 'ville%d.webp' % k)); ville[str(k)] = {'fichier': 'ville%d.webp' % k, 'octets': sz, 'rendu_s': round(dt, 1)}
     print('ville', k, round(dt, 1), 's', sz)
+q = 86                                                                      # budget 2.5D ≤ 300 Ko : qualité WebP abaissée par paliers si besoin
+while sum(v['octets'] for v in list(imgs.values()) + list(ville.values())) > 295000 and q > 70:
+    q -= 4
+    for nom, v in list(imgs.items()) + [('ville' + k, v) for k, v in ville.items()]:
+        v['octets'] = C.png_to_webp(os.path.join(out, v['fichier'][:-5] + '.png'), os.path.join(out, v['fichier']), q)
+    print('webp qualité', q, sum(v['octets'] for v in list(imgs.values()) + list(ville.values())), 'o')
 man['images25d'] = imgs; man['ville25d'] = ville
 for c in copies: bpy.data.objects.remove(c)
 bpy.data.collections.remove(rc)

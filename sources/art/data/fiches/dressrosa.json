@@ -1,0 +1,146 @@
+{
+ "nom": "Dressrosa",
+ "numero": "22",
+ "prefixe": "dr",
+ "voisine": "Royaume de Kamabakka (maisons colorées) et Alabasta (palais sur plateau)",
+ "canon": [
+  "[C] Île luxueuse d'inspiration espagnole ; énormes formations rocheuses le long des bords, ports entre elles ; bâtiments colorés et extravagants, motifs ondulés, toits en damier (One Piece Wiki, « Dressrosa »).",
+  "[C] Plateau du Roi : immense repère en forme de couronne au milieu de l'île ; palais royal au sommet (bâtiment de cinq étages sur une tour-enceinte de trois étages) ; maison des Jouets à sa base, comme des blocs de construction géants, quatre entrées (même source).",
+  "[C] Colline des Fleurs à côté du plateau, couverte de tournesols ; Acacia au sud-ouest, port et Colisée de la Corrida, plus grand bâtiment de l'île ; Sebio au sud, port ; Primula au nord-ouest ; Carta à l'est, ville-forêt avec port, en grande partie en ruines, maison au sommet d'une colline fleurie (même source).",
+  "[C] Pont de fer au nord vers Green Bit, fermé pendant deux cents ans (même source).",
+  "[I] État choisi : avant la transformation de l'île par Pica (plateau d'origine, palais au sommet) ; usine SMILE non montrée (souterraine) ; pont de fer au niveau 4 ; positions, tailles et nombre de maisons.",
+  "Exclus : personnages, jouets vivants, nains, emblème des Donquixote, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Plateau du Roi en couronne, palais à toit en damier au sommet",
+  "Colisée de la Corrida",
+  "Ville colorée aux toits en damier et motifs ondulés",
+  "Colline des Fleurs couverte de tournesols",
+  "Rochers géants le long des bords, ports entre eux"
+ ],
+ "palette": [
+  [
+   "Murs",
+   [
+    "#f4d27a",
+    "#f0a868",
+    "#8ad0c8"
+   ]
+  ],
+  [
+   "Damiers",
+   [
+    "#d8503a",
+    "#3a78b8",
+    "#2a9a7a"
+   ]
+  ],
+  [
+   "Pierre",
+   [
+    "#e8d8bc",
+    "#d0b898",
+    "#c0a888"
+   ]
+  ],
+  [
+   "Roche",
+   [
+    "#a07a5a",
+    "#8a6648",
+    "#9ab070"
+   ]
+  ],
+  [
+   "Tournesols",
+   [
+    "#f4c820",
+    "#e8c030",
+    "#4a8a2a"
+   ]
+  ],
+  [
+   "Jouets",
+   [
+    "#e83a3a",
+    "#f0c020",
+    "#2a7ad8"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "plateau",
+   "plateau du Roi et palais (vue du sud)"
+  ],
+  [
+   "colisee",
+   "Colisée de la Corrida (vue du sud-ouest)"
+  ],
+  [
+   "fleurs",
+   "colline des Fleurs (vue de l'ouest)"
+  ],
+  [
+   "sebio",
+   "Sebio et port du sud (vue du sud)"
+  ],
+  [
+   "carta",
+   "Carta en ruines (vue de l'est)"
+  ],
+  [
+   "primula",
+   "Primula (vue de l'ouest)"
+  ],
+  [
+   "pont",
+   "pont de fer vers Green Bit (niveau 4, vue du nord)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et ses rochers"
+  ],
+  [
+   "plateau",
+   "plateau du Roi"
+  ],
+  [
+   "palais",
+   "palais royal"
+  ],
+  [
+   "colisee",
+   "Colisée de la Corrida"
+  ],
+  [
+   "fleurs",
+   "colline des Fleurs"
+  ],
+  [
+   "ville",
+   "ville et maison des Jouets"
+  ]
+ ],
+ "niveaux": [
+  "centre, Acacia, Sebio, monuments",
+  "+ deuxième couronne de la ville",
+  "+ quartiers des bords, Primula, maisons de Carta",
+  "+ pont de fer vers Green Bit"
+ ],
+ "differences": [
+  "Relief : plateau rocheux en couronne au centre, colline des Fleurs, rochers géants sur les bords ; Kamabakka : colline douce et plaine en anneaux de fleurs ; Alabasta : désert et plateau d'Alubarna.",
+  "Architecture : maisons espagnoles colorées, toits en damier, bandeaux ondulés ; Kamabakka : cottages roses festonnés.",
+  "Monuments propres : plateau en couronne et palais, maison des Jouets, Colisée, colline des tournesols, ruines de Carta, pont de fer."
+ ],
+ "limites": [
+  "Plateau du roi en couronne, palais aux toits à damier, Toys House et colline des tournesols : formes simplifiées, proportions [I].",
+  "Colisée et ruines de Carta simplifiés ; pont de fer au niveau 4 [I].",
+  "Aucun jouet vivant ni personnage."
+ ],
+ "sources": [
+  "One Piece Wiki, « Dressrosa » : https://onepiece.fandom.com/wiki/Dressrosa (consultée le 06/12/2026)"
+ ]
+}

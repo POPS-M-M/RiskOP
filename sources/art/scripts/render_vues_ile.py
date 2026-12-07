@@ -107,6 +107,116 @@ def vues(slug):
             'jungle': ((14, 2, 3), (100, 30), 36, 45),
             'port': (P.at_coast(P.PORTE_A, .85) + (2,), (180, 26), 30, 45),
         }
+    if slug == 'baterilla':
+        import bt_plan as P
+        return {
+            'generale': ((0, 0, 2), (100, 40), 115, 45),
+            'maison': (P.MAISON + (6,), (80, 26), 18, 45),
+            'village': (P.VILLAGE + (1,), (100, 34), 26, 45),
+            'lagon': (P.LAGON[:2] + (0,), (60, 34), 26, 45),
+            'plage': ((-14, 18, 0), (120, 30), 20, 45),
+            'colline': (P.COLLINE[:2] + (3,), (95, 24), 36, 45),
+        }
+    if slug == 'shells_town':
+        import st_plan as P
+        return {
+            'generale': ((0, -2, 2), (100, 40), 110, 45),
+            'base': ((P.BASE[0], P.BASE[1], 4), (90, 30), 30, 45),
+            'tour': (P.TOUR + (8,), (60, 22), 22, 45),
+            'cour': (P.POTEAU + (3,), (110, 50), 12, 45),
+            'ville': (P.PLACE + (1,), (100, 34), 30, 45),
+            'port': ((P.PORT[0] + 2, P.PORT[1] + 2, 0), (40, 30), 22, 45),
+        }
+    if slug == 'long_ring_long_land':
+        import ll_plan as P
+        return {
+            'generale': ((0, 2, 2), (100, 45), 110, 45),
+            'poteau': (P.POTEAU + (7,), (70, 20), 26, 45),
+            'anneau': ((0, 3, 0), (100, 60), 55, 45),
+            'campement': (P.CAMP + (1,), (110, 34), 18, 45),
+            'yourtes': (P.YOURTES + (1,), (60, 34), 16, 45),
+            'gue': (P.centre_ile(0.5) if False else ((P.centre_ile(0)[0] + P.centre_ile(1)[0]) / 2, (P.centre_ile(0)[1] + P.centre_ile(1)[1]) / 2, 0), (60, 30), 16, 45),
+        }
+    if slug == 'green_bit':
+        import gb_plan as P
+        return {
+            'generale': ((0, 0, 3), (100, 40), 115, 45),
+            'pont': (((P.PONT_A[0] + P.PONT_B[0]) / 2, (P.PONT_A[1] + P.PONT_B[1]) / 2, P.PONT_Z), (130, 24), 30, 45),
+            'jungle': ((P.COLLINE[0], P.COLLINE[1], 4), (100, 30), 26, 45),
+            'epave': (P.EPAVE[:2] + (1,), (120, 34), 14, 45),
+            'entrees': ((6, 12, 1), (80, 40), 12, 45),
+            'crique': ((12, -16, 0), (60, 28), 30, 45),
+        }
+    if slug == 'whisky_peak':
+        import wp_plan as P
+        return {
+            'generale': ((0, -2, 4), (100, 40), 125, 45),
+            'cactus': ((P.CACTUS[1][0], P.CACTUS[1][1], 10), (95, 18), 44, 45),
+            'tombes': ((P.CACTUS[0][0], P.CACTUS[0][1], 14), (60, 34), 14, 45),
+            'ville': (P.VILLE + (1,), (100, 36), 30, 45),
+            'taverne': (P.TAVERNE + (2,), (90, 24), 14, 45),
+            'riviere': ((P.RIV[1][0], P.RIV[1][1], 0), (40, 30), 26, 45),
+        }
+    if slug == 'archipel_des_boin':
+        import bo_plan as P
+        return {
+            'generale': ((0, 0, 2), (100, 40), 115, 45),
+            'fleur': (P.COEUR + (6,), (80, 22), 26, 45),
+            'foret': ((P.FORET[0], P.FORET[1], 1), (110, 34), 22, 45),
+            'iles': ((P.FLEURS[2][0], P.FLEURS[2][1], 1), (70, 40), 22, 45),
+            'cabane': (P.CABANE + (1,), (60, 30), 12, 45),
+            'canaux': ((-10, 14, 0), (120, 36), 30, 45),
+        }
+    if slug == 'rusukaina':
+        import ru_plan as P
+        return {
+            'generale': ((0, 0, 3), (100, 40), 115, 45),
+            'arbre': (P.ARBRE + (6,), (90, 22), 30, 45),
+            'saisons': ((0, -4, 3), (100, 50), 60, 45),
+            'ruines': (P.RUINES + (1,), (120, 34), 24, 45),
+            'sommets': ((0, -11, 6), (95, 24), 50, 45),
+            'camp': (P.CAMP + (1,), (60, 34), 16, 45),
+        }
+    if slug == 'tequila_wolf':
+        import tw_plan as P
+        return {
+            'generale': ((0, -2, 3), (100, 40), 120, 45),
+            'pont': ((-8, P.BY, P.DECK), (80, 28), 34, 45),
+            'chantier': ((P.X1 + 3, P.BY, P.DECK - 2), (60, 24), 24, 45),
+            'carriere': (P.CARRIERE + (1,), (110, 40), 22, 45),
+            'baraques': ((0, 0, 1), (90, 34), 28, 45),
+            'escalier': (P.RAMPE + (3,), (70, 20), 18, 45),
+        }
+    if slug == 'cap_des_jumeaux':
+        import cj_plan as P
+        return {
+            'generale': ((0, 0, 3), (100, 40), 125, 45),
+            'phare': (P.PHARE + (5,), (60, 22), 26, 45),
+            'redline': ((6, -20, 7), (95, 18), 52, 45),
+            'canal': ((P.canal_x(8), 8, 1), (110, 32), 36, 45),
+            'mouillage': (P.MOUILLAGE + (1,), (130, 34), 26, 45),
+            'jardin': (P.JARDIN + (1,), (40, 40), 14, 45),
+        }
+    if slug == 'baratie':
+        import ba_plan as P
+        return {
+            'generale': ((0, 0, 2), (100, 40), 120, 45),
+            'baratie': (P.BARATIE[:2] + (4,), (80, 24), 34, 45),
+            'pont': (P.BARATIE[:2] + (4,), (100, 55), 22, 45),
+            'ilots': (P.ILOTS[2][:2] + (1,), (130, 30), 24, 45),
+            'annexes': ((P.BARATIE[0] + 6, P.BARATIE[1] + 1, 1), (20, 24), 18, 45),
+            'lagon': ((0, 2, 0), (-90, 30), 50, 45),
+        }
+    if slug == 'ile_de_karakuri':
+        import kr_plan as P
+        return {
+            'generale': ((0, 0, 4), (100, 40), 120, 45),
+            'boulons': (P.MONT[:2] + (8,), (110, 22), 40, 45),
+            'labo': (P.LABO + (3,), (80, 26), 22, 45),
+            'ville': (P.VILLE[:2] + (2,), (90, 34), 28, 45),
+            'port': (P.at_coast(P.PORT_A, .9) + (1,), (130, 30), 22, 45),
+            'montagne': (P.MONT[:2] + (10,), (-60, 30), 36, 45),
+        }
     if slug == 'weatheria':
         import we_plan as P
         return {
