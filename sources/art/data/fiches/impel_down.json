@@ -1,0 +1,58 @@
+{
+ "nom": "Impel Down",
+ "numero": "24",
+ "prefixe": "id",
+ "voisine": "Amazon Lily, Rusukaina et Marineford (même région de la Calm Belt)",
+ "canon": [
+  "[C] Prison sous-marine : grande tour immergée dont la fondation repose sur le fond de la mer ; au centre de la Calm Belt, entourée de Rois des mers ; défendue par des navires de guerre de la Marine (Sportskeeda Wiki, « Impel Down »).",
+  "[C] On y accède par les Portes de la Justice, situées au bord de la Calm Belt ; la salle des générateurs qui les commande est au premier étage, avant le niveau 1 (One Piece Wiki, « Gates of Justice » ; Sportskeeda Wiki).",
+  "[C] Six niveaux sous la mer (Enfer pourpre, Enfer des bêtes sauvages, Enfer de la faim, Enfer ardent, Enfer glacial, Enfer éternel) et le niveau caché 5,5 ; cellules en granit marin (Sportskeeda Wiki). Ces niveaux ne sont pas visibles depuis la surface et ne sont pas modélisés.",
+  "[C?] Partie émergée : énorme tour de pierre grise, massive, avec une large porte d'accès pour les navires (de mémoire, non vérifié).",
+  "[I] Socle rocheux, canal d'accès et quais, casernes des gardiens, entrepôts, mur d'enceinte crénelé, tours de guet, cheminées d'aération, Portes de la Justice au niveau 4.",
+  "Exclus : personnages, Rois des mers, emblème du Gouvernement mondial, inscriptions, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Énorme tour de pierre grise à contreforts, créneaux et tourelles",
+  "Porte des navires à herse au pied de la tour, canal d'accès",
+  "Garnison grise enfermée dans un mur d'enceinte à tours de guet",
+  "Portes de la Justice dressées dans la mer"
+ ],
+ "palette": [
+  ["Pierre", ["#7c8088", "#6a6e76", "#50545c"]],
+  ["Ardoise et fer", ["#3e4652", "#3a3c42", "#24262c"]],
+  ["Garnison", ["#b4ab98", "#7a7a72", "#86847a"]],
+  ["Rouille et briques", ["#7a4a34", "#8a5a44", "#e8502a"]],
+  ["Mer calme", ["#3a5a6a", "#5a5e62", "#74767a"]]
+ ],
+ "zones": [
+  ["tour", "tour de la prison (vue de l'est)"],
+  ["porte", "porte des navires et canal (vue de l'est)"],
+  ["garnison", "garnison ouest (vue du sud-ouest)"],
+  ["enceinte", "mur d'enceinte nord et tours de guet (vue du nord)"],
+  ["portes_justice", "Portes de la Justice (niveau 4, vue du sud)"]
+ ],
+ "vues_blender": [
+  ["generale", "l'île et sa tour"],
+  ["tour", "tour de la prison"],
+  ["porte", "porte des navires et canal"],
+  ["garnison", "garnison des gardiens"],
+  ["portes_justice", "Portes de la Justice"],
+  ["cheminees", "cheminées d'aération"]
+ ],
+ "niveaux": [
+  "tour, quais du canal, premier cercle de la garnison",
+  "+ deuxième cercle de casernes",
+  "+ casernes le long du mur d'enceinte",
+  "+ Portes de la Justice"
+ ],
+ "differences": [
+  "Relief : plateau rocheux nu et plat, coupé par un canal ; Enies Lobby : île au-dessus d'un vide ; Marineford : baie en croissant.",
+  "Architecture : pierre grise et ardoise, fenêtres étroites, aucune végétation ou presque ; Marineford et Nouveau Marineford : bâtiments blancs à bandeaux bleus.",
+  "Monuments propres : tour de prison à contreforts, porte des navires à herse, mur d'enceinte, cheminées d'aération."
+ ],
+ "limites": [],
+ "sources": [
+  "Sportskeeda Wiki, « Impel Down » : https://wiki.sportskeeda.com/one-piece/impel-down-one-piece (consultée le 06/12/2026)",
+  "One Piece Wiki, « Gates of Justice » : https://onepiece.fandom.com/wiki/Gates_of_Justice (consultée le 06/12/2026)"
+ ]
+}
