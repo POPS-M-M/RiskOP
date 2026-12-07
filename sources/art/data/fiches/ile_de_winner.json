@@ -1,0 +1,126 @@
+{
+ "nom": "Île de Winner",
+ "numero": "33",
+ "prefixe": "wi",
+ "voisine": "Elbaph et Île de Kuraigana (Nouveau Monde)",
+ "canon": [
+  "[C] Île du Nouveau Monde où deux équipages pirates se sont affrontés ; pendant le combat, une montagne entière a été soulevée puis découpée net (DaddyJim, « Épisode 1093 », première apparition du lieu « Île Winner »).",
+  "[C] Aucune source consultée ne décrit le reste de l'île.",
+  "[I] Tout le reste : montagne coupée à plat à l'ouest, sommet tranché couché à côté, rochers fendus, bois de conifères, lande, petit village de pêcheurs et port au sud-est, phare au niveau 4.",
+  "Exclus : personnages, sous-marin et navires identifiables, emblèmes, inscriptions, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Montagne coupée net, tranche de pierre claire à plat",
+  "Sommet tranché couché au pied de la montagne",
+  "Village de pêcheurs aux cottages de pierre",
+  "Phare sur le cap nord-est"
+ ],
+ "palette": [
+  [
+   "Roche",
+   [
+    "#7a7268",
+    "#5e5850",
+    "#a89c88"
+   ]
+  ],
+  [
+   "Lande",
+   [
+    "#7a9a52",
+    "#8aa45a",
+    "#3e6a3a"
+   ]
+  ],
+  [
+   "Village",
+   [
+    "#c8b890",
+    "#d8c898",
+    "#5a6470"
+   ]
+  ],
+  [
+   "Chaume",
+   [
+    "#c8a060",
+    "#b89050",
+    "#8a6a40"
+   ]
+  ],
+  [
+   "Mer",
+   [
+    "#8a8676",
+    "#d8c8a0",
+    "#e8dcc0"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "montagne",
+   "montagne coupée (vue de l'est)"
+  ],
+  [
+   "sommet",
+   "sommet tranché (vue du nord)"
+  ],
+  [
+   "village",
+   "village de pêcheurs (vue du sud)"
+  ],
+  [
+   "bois",
+   "bois (vue du nord)"
+  ],
+  [
+   "phare",
+   "phare (niveau 4, vue de l'est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et sa montagne coupée"
+  ],
+  [
+   "montagne",
+   "montagne coupée"
+  ],
+  [
+   "coupe",
+   "la tranche vue de haut"
+  ],
+  [
+   "sommet",
+   "sommet tranché"
+  ],
+  [
+   "village",
+   "village de pêcheurs"
+  ],
+  [
+   "phare",
+   "phare"
+  ]
+ ],
+ "niveaux": [
+  "centre du village, port",
+  "+ reste du village",
+  "+ fermes de la lande",
+  "+ phare"
+ ],
+ "differences": [
+  "Relief : une montagne tronquée net et son sommet couché ; Lodestar : piton noir pointu ; Punk Hazard : volcan et glace.",
+  "Architecture : cottages de pêcheurs ; Kuraigana : château sombre.",
+  "Monuments propres : la montagne coupée et son sommet tranché, rochers fendus, phare."
+ ],
+ "limites": [
+  "Seule la montagne découpée est attestée [C] ; tout le reste est interprété [I].",
+  "Le sommet couché est une mise en scène du combat [I] ; l'œuvre ne dit pas où il est retombé."
+ ],
+ "sources": [
+  "DaddyJim, « Épisode 1093 » : https://daddyjim.com/fr/one-piece/episode/Episode-1093 (consultée le 06/12/2026)"
+ ]
+}
