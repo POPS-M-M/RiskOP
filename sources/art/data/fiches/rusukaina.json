@@ -1,0 +1,129 @@
+{
+ "nom": "Rusukaina",
+ "numero": "47",
+ "prefixe": "ru",
+ "voisine": "Amazon Lily, Marineford, Impel Down (carte du jeu)",
+ "canon": [
+  "[C] Île de Calm Belt, au nord-ouest d'Amazon Lily (Sportskeeda).",
+  "[C] Climat rude : quarante-huit saisons par an, qui changent chaque semaine (Sportskeeda).",
+  "[C] Beaucoup d'animaux sauvages dangereux ; seul refuge : un arbre que tous les animaux évitent (Sportskeeda).",
+  "[C] L'île a été habitée, mais ses habitants n'ont pas survécu au climat et ont disparu (Sportskeeda).",
+  "[I] Les 48 saisons rendues par quatre secteurs visibles en même temps (hiver, automne, été, printemps) ; deux sommets rocheux (comme l'aperçu 2.5D) ; ruines du village ; campement d'entraînement ; aspect de l'arbre-refuge.",
+  "Exclus : personnages, animaux (aucune bête représentée), emblèmes, inscriptions."
+ ],
+ "signature": [
+  "Quatre saisons côte à côte : neige, érables rouges, palmiers, cerisiers en fleur",
+  "Arbre-refuge géant au tronc clair dans une clairière",
+  "Deux sommets enneigés au nord",
+  "Ruines du village abandonné"
+ ],
+ "palette": [
+  [
+   "Hiver",
+   [
+    "#eef2f6",
+    "#d8e2ea",
+    "#2c5a3c"
+   ]
+  ],
+  [
+   "Automne",
+   [
+    "#c8a050",
+    "#b07a3a",
+    "#d8602a"
+   ]
+  ],
+  [
+   "Été",
+   [
+    "#5aa83a",
+    "#3e9030",
+    "#3f9a3a"
+   ]
+  ],
+  [
+   "Printemps",
+   [
+    "#8cc860",
+    "#b4d880",
+    "#f0c0d0"
+   ]
+  ],
+  [
+   "Arbre-refuge",
+   [
+    "#b8a890",
+    "#2e6a5a",
+    "#4a8a6a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "arbre",
+   "arbre-refuge (vue du sud)"
+  ],
+  [
+   "saisons",
+   "les quatre saisons (vue du sud)"
+  ],
+  [
+   "ruines",
+   "ruines du village (vue du sud-ouest)"
+  ],
+  [
+   "sommets",
+   "sommets (vue du sud)"
+  ],
+  [
+   "camp",
+   "campement (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île aux quatre saisons"
+  ],
+  [
+   "arbre",
+   "arbre-refuge"
+  ],
+  [
+   "saisons",
+   "secteurs de saison"
+  ],
+  [
+   "ruines",
+   "ruines du village"
+  ],
+  [
+   "sommets",
+   "sommets rocheux"
+  ],
+  [
+   "camp",
+   "campement"
+  ]
+ ],
+ "niveaux": [
+  "cœur des ruines et campement",
+  "+ ruines autour",
+  "+ ruines du bord du village, chaussée",
+  "+ arbre-refuge"
+ ],
+ "differences": [
+  "Relief : deux sommets et quatre saisons ; Drum : île enneigée entière ; Wano : régions séparées par des montagnes.",
+  "Architecture : ruines d'un village sans toit ; Ohara : bibliothèque et ville.",
+  "Monument propre : l'arbre-refuge."
+ ],
+ "limites": [
+  "Les 48 saisons qui changent chaque semaine ne peuvent pas être animées : quatre secteurs fixes les représentent [I].",
+  "Les bêtes, élément central de l'île, ne sont pas représentées (animaux exclus).",
+  "Relief, ruines, campement et aspect de l'arbre sont [I] : la source ne les décrit pas. Contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Rusukaina in One Piece » : https://wiki.sportskeeda.com/one-piece-wiki/rusukaina-in-one-piece (consultée le 06/12/2026)"
+ ]
+}
