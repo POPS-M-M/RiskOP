@@ -1,0 +1,129 @@
+{
+ "nom": "Amazon Lily",
+ "numero": "32",
+ "prefixe": "al",
+ "voisine": "Rusukaina et Impel Down (Calm Belt)",
+ "canon": [
+  "[C] Île de la Calm Belt, patrie d'un équipage pirate entièrement féminin ; l'architecture et les décors ressemblent à la Chine ancienne, l'auteur ayant confirmé s'en être inspiré (ONE Esports, « One Piece locations based on real-life places »).",
+  "[C] Le château ressemble au Temple suspendu du district de Hunyuan (Datong, Shanxi), un temple accroché à une falaise (même source).",
+  "[C?] Le village est enfermé dans un anneau de hautes falaises ; une arène de combat ; une jungle épaisse autour ; un port (de mémoire, non vérifié).",
+  "[I] Disposition, tailles, couleurs (colonnes rouges, murs blancs, tuiles vernissées vertes et jaunes), brèche à portique vers le port, pagode de guet au niveau 4.",
+  "Exclus : personnages, serpents et autres animaux, emblèmes, inscriptions, navires identifiables, copie de tout décor officiel. Une page « Kuja Island » trouvée en ligne décrit un désert et des temples inventés : je ne l'ai pas suivie."
+ ],
+ "signature": [
+  "Anneau de falaises autour du village",
+  "Château de pavillons sur pilotis accroché à la paroi nord",
+  "Village de pavillons chinois à colonnes rouges et tuiles vertes et jaunes",
+  "Arène ronde au cœur du village",
+  "Jungle épaisse hors des falaises"
+ ],
+ "palette": [
+  [
+   "Pavillons",
+   [
+    "#b8322a",
+    "#f4ecdc",
+    "#6a4430"
+   ]
+  ],
+  [
+   "Tuiles",
+   [
+    "#3e8a5a",
+    "#e0b030",
+    "#2e6a44"
+   ]
+  ],
+  [
+   "Falaises",
+   [
+    "#8a7a62",
+    "#a89878",
+    "#5a8a4a"
+   ]
+  ],
+  [
+   "Jungle",
+   [
+    "#2e7a34",
+    "#3e8a3a",
+    "#4a9a42"
+   ]
+  ],
+  [
+   "Sol",
+   [
+    "#d8c8a0",
+    "#efe0b0",
+    "#c8a878"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "chateau",
+   "château suspendu (vue du sud)"
+  ],
+  [
+   "village",
+   "village Kuja (vue du sud)"
+  ],
+  [
+   "arene",
+   "arène (vue du sud)"
+  ],
+  [
+   "jungle",
+   "jungle (vue de l'est)"
+  ],
+  [
+   "guet",
+   "pagode de guet (niveau 4, vue de l'est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et son anneau de falaises"
+  ],
+  [
+   "village",
+   "village Kuja"
+  ],
+  [
+   "chateau",
+   "château suspendu"
+  ],
+  [
+   "arene",
+   "arène"
+  ],
+  [
+   "jungle",
+   "jungle"
+  ],
+  [
+   "port",
+   "port et portique"
+  ]
+ ],
+ "niveaux": [
+  "centre du village, port",
+  "+ deuxième cercle du village",
+  "+ maisons au pied des falaises",
+  "+ pagode de guet"
+ ],
+ "differences": [
+  "Relief : anneau de falaises enfermant le village, jungle autour ; Rusukaina : île sauvage aux saisons rudes.",
+  "Architecture : pavillons chinois à colonnes rouges, château sur pilotis à flanc de paroi ; Pays des Wa : bâtiments japonais.",
+  "Monuments propres : château suspendu, anneau de falaises, arène, portique."
+ ],
+ "limites": [
+  "L'anneau de falaises, l'arène et la jungle sont [C?] (de mémoire) : la page du One Piece Wiki n'a pas pu être lue.",
+  "Les falaises sont plus basses au sud qu'au nord pour que le village reste visible avec la caméra du jeu [I].",
+  "Le château est une interprétation du principe du Temple suspendu, pas une copie."
+ ],
+ "sources": [
+  "ONE Esports, « One Piece locations based on real-life places » : https://www.oneesports.gg/anime/one-piece-locations-in-real-life-places/ (consultée le 06/12/2026)"
+ ]
+}
