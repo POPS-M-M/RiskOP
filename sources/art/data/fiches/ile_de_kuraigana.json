@@ -1,0 +1,128 @@
+{
+ "nom": "Île de Kuraigana",
+ "numero": "38",
+ "prefixe": "kg",
+ "voisine": "Karai Bari, Île de Winner, Elbaph (carte du jeu)",
+ "canon": [
+  "[C] Île boisée, « sombre et lugubre » ; ancien royaume de Shikkearu, tombé : « désert, des ruines partout » (Sportskeeda).",
+  "[C] Un château, dont Mihawk a fait sa demeure ; avec Perona, il a ensuite entrepris de remettre la terre en état.",
+  "[C] Collines étranges qui s'enroulent en volute, clin d'œil au film « L'Étrange Noël de monsieur Jack » ; forêts.",
+  "[I] Places, formes et couleurs : château de pierre sombre (enceinte à quatre tours crénelées, logis, donjon à flèche) sur une butte, ruines tout autour, sept collines à volute, forêt d'arbres morts et de conifères, potager, débarcadère.",
+  "Exclus : personnages, animaux identifiables (aucun babouin), emblèmes, inscriptions, croix, navires identifiables (aucun bateau-cercueil)."
+ ],
+ "signature": [
+  "Collines terminées par une volute",
+  "Château sombre à donjon et flèche prune",
+  "Ruines de maisons sans toit partout",
+  "Forêt d'arbres morts et de conifères sombres",
+  "Potager remis en culture"
+ ],
+ "palette": [
+  [
+   "Pierre",
+   [
+    "#6a6476",
+    "#4e485a",
+    "#7a7484"
+   ]
+  ],
+  [
+   "Ardoise",
+   [
+    "#2b2333",
+    "#3a2e44",
+    "#241c2c"
+   ]
+  ],
+  [
+   "Herbe sombre",
+   [
+    "#4a5a3e",
+    "#3e4e36",
+    "#56664a"
+   ]
+  ],
+  [
+   "Ruines",
+   [
+    "#7a7468",
+    "#6a665a",
+    "#a9a79c"
+   ]
+  ],
+  [
+   "Potager",
+   [
+    "#6a5038",
+    "#5a4030",
+    "#6a9a48"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "chateau",
+   "château (niveau 4, vue de l'est)"
+  ],
+  [
+   "volutes",
+   "collines à volute (vue du sud)"
+  ],
+  [
+   "ruines",
+   "ruines (vue du sud)"
+  ],
+  [
+   "potager",
+   "potager (vue du sud)"
+  ],
+  [
+   "foret",
+   "forêt (vue du nord)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île, ses volutes et son château"
+  ],
+  [
+   "chateau",
+   "château"
+  ],
+  [
+   "volutes",
+   "collines à volute"
+  ],
+  [
+   "ruines",
+   "ruines de Shikkearu"
+  ],
+  [
+   "potager",
+   "potager"
+  ],
+  [
+   "foret",
+   "forêt sombre"
+  ]
+ ],
+ "niveaux": [
+  "potager, débarcadère",
+  "+ cœur des ruines",
+  "+ ruines de la forêt, tours brisées",
+  "+ château"
+ ],
+ "differences": [
+  "Relief : butte et collines à volute ; Thriller Bark : plat, rempart ; Drum : cylindres enneigés.",
+  "Architecture : château fort sombre et ruines ; Thriller Bark : manoir gothique et tour-mât.",
+  "Monuments propres : collines à volute, château sur butte."
+ ],
+ "limites": [
+  "La forme exacte du château et des collines n'est pas décrite par la source consultée : formes [I].",
+  "La source situe l'île dans Paradise ; la carte du jeu (région) n'est pas modifiée."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Kuraigana Island in One Piece » : https://wiki.sportskeeda.com/one-piece/kuraigana-island-in-one-piece (consultée le 06/12/2026)"
+ ]
+}
