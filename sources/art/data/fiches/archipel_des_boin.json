@@ -1,0 +1,129 @@
+{
+ "nom": "Archipel des Boin",
+ "numero": "48",
+ "prefixe": "bo",
+ "voisine": "Jaya, Enies Lobby, Alabasta (carte du jeu)",
+ "canon": [
+  "[C] Groupe d'îles de Paradise dont les îles ressemblent à des fleurs (Sportskeeda).",
+  "[C] Plantes énormes et étranges (« Pop Greens »), plantes mangeuses d'hommes, insectes énormes (Sportskeeda).",
+  "[C] Forêt de la Gourmandise (Bōshoku no Mori) : une rivière de ramen, des pruniers, des tiges de maïs (Sportskeeda).",
+  "[C] Un seul habitant humain (Sportskeeda).",
+  "[I] Cinq îles-fleurs, canaux, formes de toutes les plantes, fleur géante du cœur (monument), cabane de l'habitant, abris et plateformes de guet.",
+  "Exclus : personnages, animaux et insectes, emblèmes, inscriptions."
+ ],
+ "signature": [
+  "Îles en forme de fleur à pétales",
+  "Fleur géante rose et blanche au cœur de l'île centrale",
+  "Forêt de maïs géant et de pruniers, rivière couleur bouillon",
+  "Plantes en bulbe à mâchoires, plantes spiralées, fleurs géantes"
+ ],
+ "palette": [
+  [
+   "Prairie",
+   [
+    "#7cc050",
+    "#9ad060",
+    "#c8e080"
+   ]
+  ],
+  [
+   "Forêt",
+   [
+    "#3e8a30",
+    "#4f9a38",
+    "#2a7a2a"
+   ]
+  ],
+  [
+   "Rivière",
+   [
+    "#e8c878",
+    "#f4dc98",
+    "#fff0c0"
+   ]
+  ],
+  [
+   "Fleurs",
+   [
+    "#f05a8a",
+    "#f4a020",
+    "#a05ad8"
+   ]
+  ],
+  [
+   "Plantes",
+   [
+    "#5aa83a",
+    "#8a2a3a",
+    "#2e9a6a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "fleur",
+   "fleur géante (vue du sud)"
+  ],
+  [
+   "foret",
+   "forêt de la Gourmandise (vue du sud-ouest)"
+  ],
+  [
+   "iles",
+   "îles-fleurs (vue du sud)"
+  ],
+  [
+   "cabane",
+   "cabane (vue du sud)"
+  ],
+  [
+   "canaux",
+   "canaux (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "les îles-fleurs"
+  ],
+  [
+   "fleur",
+   "fleur géante du cœur"
+  ],
+  [
+   "foret",
+   "forêt de la Gourmandise"
+  ],
+  [
+   "iles",
+   "petite île-fleur"
+  ],
+  [
+   "cabane",
+   "cabane de l'habitant"
+  ],
+  [
+   "canaux",
+   "canaux entre les îles"
+  ]
+ ],
+ "niveaux": [
+  "cabane et abris proches",
+  "+ abris de l'île centrale",
+  "+ plateformes de guet des petites îles, fleurs des îles",
+  "+ fleur géante du cœur"
+ ],
+ "differences": [
+  "Relief : îles plates en forme de fleur ; Little Garden : jungle et volcans.",
+  "Architecture : presque aucune (un habitant) ; Jaya : ville pirate.",
+  "Monument propre : la fleur géante."
+ ],
+ "limites": [
+  "Les insectes géants et les bêtes ne sont pas représentés (animaux exclus).",
+  "Les îles-fleurs sont dessinées à l'intérieur du contour du jeu : contour, zones de clic et coordonnées inchangés.",
+  "Formes des plantes, fleur du cœur, cabane et abris : [I], la source ne les décrit pas."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Boin Archipelago in One Piece » : https://wiki.sportskeeda.com/one-piece/boin-archipelago-in-one-piece (consultée le 06/12/2026)"
+ ]
+}
