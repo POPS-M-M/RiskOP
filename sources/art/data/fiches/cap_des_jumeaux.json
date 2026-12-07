@@ -1,0 +1,128 @@
+{
+ "nom": "Cap des Jumeaux",
+ "numero": "45",
+ "prefixe": "cj",
+ "voisine": "Whisky Peak, Mary Geoise, Laugh Tale (carte du jeu)",
+ "canon": [
+  "[C] Au pied de Reverse Mountain, là où la Red Line rencontre Grand Line : premier endroit atteint en descendant la montagne (Sportskeeda).",
+  "[C] Un phare y est tenu par Crocus depuis 52 ans (Sportskeeda).",
+  "[C?] Deux caps rocheux de part et d'autre de la sortie du canal ; le phare sur un cap avec un petit jardin (parasol, chaise longue) et une maisonnette (de mémoire).",
+  "[I] Canal de descente creusé dans la falaise au nord, eau en pente et bourrelets d'écume ; hameau de marins au mouillage du cap ouest ; rochers rouges des caps (aperçu 2.5D « redrock + phare »).",
+  "Exclus : personnages, animaux (la baleine et les marques qu'elle laisse sur la falaise ne sont pas reprises), emblèmes, inscriptions, navires identifiables."
+ ],
+ "signature": [
+  "Falaise rouge de la Red Line en fond, fendue par la descente de Reverse Mountain",
+  "Canal qui sépare les deux caps jusqu'à la mer",
+  "Phare blanc à bandeau rouge et son jardin au parasol",
+  "Hameau de marins et navires génériques au mouillage"
+ ],
+ "palette": [
+  [
+   "Red Line",
+   [
+    "#a83a28",
+    "#c8603e",
+    "#7a2a1e"
+   ]
+  ],
+  [
+   "Eau de la descente",
+   [
+    "#8ad0ea",
+    "#f4fcff",
+    "#3a9ab8"
+   ]
+  ],
+  [
+   "Phare",
+   [
+    "#f4f0e6",
+    "#b4432e",
+    "#ffe4a0"
+   ]
+  ],
+  [
+   "Caps",
+   [
+    "#94b85a",
+    "#b8c070",
+    "#c07a50"
+   ]
+  ],
+  [
+   "Maisons",
+   [
+    "#efe4cc",
+    "#c8553a",
+    "#3a6a8a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "phare",
+   "phare (niveau 4, vue du sud-est)"
+  ],
+  [
+   "redline",
+   "Red Line et descente (vue du sud)"
+  ],
+  [
+   "canal",
+   "canal entre les caps (vue de l'est)"
+  ],
+  [
+   "mouillage",
+   "hameau du mouillage (vue du sud-ouest)"
+  ],
+  [
+   "jardin",
+   "jardin au parasol (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "les deux caps et la Red Line"
+  ],
+  [
+   "phare",
+   "phare"
+  ],
+  [
+   "redline",
+   "Red Line et descente de Reverse Mountain"
+  ],
+  [
+   "canal",
+   "canal entre les caps"
+  ],
+  [
+   "mouillage",
+   "hameau de marins"
+  ],
+  [
+   "jardin",
+   "jardin du gardien"
+  ]
+ ],
+ "niveaux": [
+  "cœur du hameau",
+  "+ maisons autour de la jetée",
+  "+ maisons éparses et cabanes du cap est, navires",
+  "+ phare, maisonnette et jardin"
+ ],
+ "differences": [
+  "Relief : falaise rouge géante en fond et canal en pente ; Loguetown : ville portuaire plate ; Whisky Peak : cactus.",
+  "Architecture : phare isolé et hameau de marins ; Baratie : restaurant flottant.",
+  "Monument propre : le phare au pied de la Red Line."
+ ],
+ "limites": [
+  "La Red Line ne peut pas dépasser le contour de l'île : la falaise est coupée au bord nord du territoire [I].",
+  "Forme et couleurs du phare, emplacement des caps, hameau de marins : [I] ou [C?], la source ne décrit pas leur aspect.",
+  "La baleine (animal) et les marques sur la falaise ne sont pas reprises : contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Twin Cape in One Piece » : https://wiki.sportskeeda.com/one-piece/twin-cape-in-one-piece (consultée le 06/12/2026)"
+ ]
+}
