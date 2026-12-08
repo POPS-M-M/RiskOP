@@ -18,11 +18,13 @@ BX = L.Batch('WC_port', DECOR, M['peint'], False); BR = L.Batch('WC_rues', DECOR
 zg = P.height
 
 
-def nappe(Bt, cx, cy, r, z, col, seg=40):
-    """disque horizontal en éventail, normales vers le haut (évite les n-gones)"""
-    c = Bt.bm.verts.new(C.g2b(cx, cy, z)); rim = [Bt.bm.verts.new(C.g2b(cx + math.cos(k / seg * 2 * math.pi) * r, cy + math.sin(k / seg * 2 * math.pi) * r, z)) for k in range(seg)]
-    for k in range(seg): Bt.bm.faces.new((c, rim[(k + 1) % seg], rim[k]))
-    Bt.paint([c] + rim, col, .03)
+def nappe(Bt, cx, cy, r, z, col, seg=40, nr=4):
+    """disque horizontal en anneaux concentriques, normales vers le haut (évite les n-gones et les éventails étirés)"""
+    c = Bt.bm.verts.new(C.g2b(cx, cy, z)); rings = [[Bt.bm.verts.new(C.g2b(cx + math.cos(k / seg * 2 * math.pi) * r * j / nr, cy + math.sin(k / seg * 2 * math.pi) * r * j / nr, z)) for k in range(seg)] for j in range(1, nr + 1)]
+    for k in range(seg): Bt.bm.faces.new((c, rings[0][(k + 1) % seg], rings[0][k]))
+    for a, b in zip(rings, rings[1:]):
+        for k in range(seg): Bt.bm.faces.new((a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]))
+    Bt.paint([c] + [v for r_ in rings for v in r_], col, .03)
 
 
 def couleur(x, y, h, z_, q):
@@ -133,7 +135,9 @@ import bmesh
 
 def done_plat(Bt):
     def f():
-        o = C.mk_obj(Bt.name, Bt.bm, Bt.coll, Bt.mat, Bt.smooth); o.data.color_attributes.active_color = o.data.color_attributes['Col']; return o
+        o = C.mk_obj(Bt.name, Bt.bm, Bt.coll, Bt.mat, Bt.smooth); o.data.color_attributes.active_color = o.data.color_attributes['Col']
+        if Bt is BE: o['rk_lod_fixe'] = 1   # lac et rivières : pas de réduction de polygones à l'export
+        return o
     return f
 
 

@@ -279,20 +279,25 @@ def export_glb(objs_by_node, path, ratio=1.0):
     """objs_by_node : {'BASE': [obj…], 'VILLE_2': […]} ; ratio < 1 : réduction de polygones (niveaux de détail)"""
     dg = bpy.context.evaluated_depsgraph_get(); tmp = []
     for node, objs in objs_by_node.items():
-        bm = bmesh.new()
+        bm = bmesh.new(); fixes = []
         for o in objs:
             if o.type not in ('MESH', 'CURVE', 'META'): continue
             ev = o.evaluated_get(dg); me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=dg)
             me.transform(o.matrix_world)
             unify_color(me)
-            bm.from_mesh(me); bpy.data.meshes.remove(me)
+            n0 = len(bm.verts); bm.from_mesh(me); bpy.data.meshes.remove(me)
+            if o.get('rk_lod_fixe'): fixes.append((n0, len(bm.verts)))   # nappes d'eau planes : jamais réduites (éventails étirés sinon)
         if not bm.verts: bm.free(); continue
         me = bpy.data.meshes.new(node); bm.to_mesh(me); bm.free()
         if 'Col' in me.color_attributes:
             me.color_attributes.active_color = me.color_attributes['Col']; me.color_attributes.render_color_index = me.color_attributes.active_color_index
         ob = bpy.data.objects.new(node, me); bpy.context.scene.collection.objects.link(ob); tmp.append(ob)
+        if fixes:
+            vg = ob.vertex_groups.new(name='fixe')
+            for a, b in fixes: vg.add(list(range(a, b)), 1.0, 'REPLACE')
         if ratio < 1:
             m = ob.modifiers.new('lod', 'DECIMATE'); m.ratio = ratio; m.use_collapse_triangulate = True
+            if fixes: m.vertex_group = 'fixe'; m.invert_vertex_group = True; m.vertex_group_factor = 1000.0
         ob.modifiers.new('tri', 'TRIANGULATE')
     bpy.ops.object.select_all(action='DESELECT')
     for o in tmp: o.select_set(True)

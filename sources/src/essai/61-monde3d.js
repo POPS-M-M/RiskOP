@@ -322,12 +322,19 @@ function w3Bake(M,t){
 /* ---------- WebGL ---------- */
 const W3_VS='attribute vec3 p;attribute vec4 c;uniform vec3 eye,cr,cu,cf,off;uniform vec4 P;varying vec4 vc;varying float vz;varying vec3 wp;'
  +'void main(){vec3 q=p+off,d=q-eye;float x=dot(d,cr),y=dot(d,cu),z=dot(d,cf);gl_Position=vec4(x*P.x,y*P.y,(z*(P.w+P.z)-2.*P.w*P.z)/(P.w-P.z),z);vc=c;vz=z;wp=q;}';
-const W3_FS='precision mediump float;varying vec4 vc;varying float vz;varying vec3 wp;uniform vec3 fogc;uniform float fogd;'
- +'void main(){float f=clamp((vz-fogd)/(fogd*1.6),0.,.7);vec3 col=mix(vc.rgb,fogc,f);gl_FragColor=vec4(col*vc.a,vc.a);}';
-const W3_SFS='precision mediump float;varying vec4 vc;varying float vz;varying vec3 wp;uniform sampler2D SEA;uniform vec3 fogc;uniform float fogd,T;uniform vec3 eye;'
+/* carte vivante : ombres de nuages qui glissent sur la mer et les îles (bruit de valeur, deux octaves, vent d'ouest) ; T figé si mouvement réduit */
+const W3_NUAGE='float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'
+ +'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}'
+ +'float ombre(vec3 q,float t){vec2 p=q.xy/150.+vec2(-t*.045,-t*.012);float n=vn(p)*.65+vn(p*2.3+7.1)*.35;return smoothstep(.56,.74,n)*.24;}';
+const W3_FS='precision mediump float;varying vec4 vc;varying float vz;varying vec3 wp;uniform vec3 fogc;uniform float fogd,T;'+W3_NUAGE
+ +'void main(){float f=clamp((vz-fogd)/(fogd*1.6),0.,.7);vec3 col=vc.rgb*(1.-ombre(wp,T));col=mix(col,fogc,f);gl_FragColor=vec4(col*vc.a,vc.a);}';
+const W3_SFS='precision mediump float;varying vec4 vc;varying float vz;varying vec3 wp;uniform sampler2D SEA;uniform vec3 fogc;uniform float fogd,T;uniform vec3 eye;'+W3_NUAGE
  +'void main(){vec2 uv=clamp(wp.xy/vec2(1400.,860.),0.,1.);vec3 c=texture2D(SEA,uv).rgb;'
  +'float w=sin(wp.x*.33+T*.9+sin(wp.y*.21+T*.4)*1.7)*sin(wp.y*.29-T*.7+sin(wp.x*.17)*1.3);float g=smoothstep(.82,1.,w);float w2=sin(wp.x*.9-T*1.3)*sin(wp.y*.8+T*1.1);g+=smoothstep(.93,1.,w2)*.6;'
- +'c+=vec3(.55,.8,.85)*g*.20;c*=.97+.03*w;float f=clamp((vz-fogd)/(fogd*1.9),0.,.8);c=mix(c,fogc,f);gl_FragColor=vec4(c,1.);}';
+ +'c+=vec3(.55,.8,.85)*g*.20;c*=.97+.03*w;'
+ +'float hl=sin(dot(wp.xy,vec2(.045,.018))-T*.75)*.5+.5;c*=.955+.07*hl;'
+ +'vec2 rp=vec2(wp.x*.012-T*.05,wp.y*.06);float ri=vn(rp)*vn(rp*1.7+3.3+vec2(T*.02,0.));c+=vec3(.75,.9,.95)*smoothstep(.42,.62,ri)*.07;'
+ +'c*=1.-ombre(wp,T);float f=clamp((vz-fogd)/(fogd*1.9),0.,.8);c=mix(c,fogc,f);gl_FragColor=vec4(c,1.);}';
 function w3Init(){
   if(W3.gl||W3.fail)return W3.gl;
   try{
@@ -371,10 +378,11 @@ function w3Draw(c,now){
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.62,.86,.92,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);
   const near=20,far=Math.max(6000,c.D*6),fog=[.62,.86,.92],fd=c.D*1.8;
-  const setU=(pr)=>{const u=n=>gl.getUniformLocation(pr,n);gl.uniform3fv(u('eye'),c.eye);gl.uniform3fv(u('cr'),c.r);gl.uniform3fv(u('cu'),c.u);gl.uniform3fv(u('cf'),c.f);gl.uniform4f(u('P'),1/c.tx,1/c.ty,near,far);gl.uniform3fv(u('fogc'),fog);gl.uniform1f(u('fogd'),fd);return u;};
+  W3.T=REDUCE?0:now/1000;   /* temps des animations d'ambiance (mer, ombres de nuages, mouettes) : figé si mouvement réduit */
+  const setU=(pr)=>{const u=n=>gl.getUniformLocation(pr,n);gl.uniform3fv(u('eye'),c.eye);gl.uniform3fv(u('cr'),c.r);gl.uniform3fv(u('cu'),c.u);gl.uniform3fv(u('cf'),c.f);gl.uniform4f(u('P'),1/c.tx,1/c.ty,near,far);gl.uniform3fv(u('fogc'),fog);gl.uniform1f(u('fogd'),fd);gl.uniform1f(u('T'),W3.T);return u;};
   const bind=(pr,buf)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);const lp=gl.getAttribLocation(pr,'p'),lc=gl.getAttribLocation(pr,'c');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,4,gl.FLOAT,false,28,12);};
   /* mer */
-  let pr=W3.pS;gl.useProgram(pr);let u=setU(pr);gl.uniform3f(u('off'),0,0,0);gl.uniform1f(u('T'),now/1000);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,W3.seaTex);gl.uniform1i(u('SEA'),0);
+  let pr=W3.pS;gl.useProgram(pr);let u=setU(pr);gl.uniform3f(u('off'),0,0,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,W3.seaTex);gl.uniform1i(u('SEA'),0);
   bind(pr,W3.seaBuf);gl.drawArrays(gl.TRIANGLES,0,6);
   /* îles : opaque, puis translucide (écume, bas-fond, liseré) */
   pr=W3.pI;gl.useProgram(pr);u=setU(pr);let tris=0;const offL=u('off');
