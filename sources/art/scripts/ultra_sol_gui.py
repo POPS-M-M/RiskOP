@@ -25,16 +25,26 @@ def etat(**kw):
 
 def _ouvrir(filepath, **_):
     """remplace bpy.ops.wm.open_mainfile : la scène de l'île est ajoutée au fichier ouvert (ouvrir un fichier couperait le
-    serveur MCP et vide l'interface) ; l'ancienne scène est retirée"""
-    old = list(bpy.data.scenes)
+    serveur MCP et vide l'interface). Table rase d'abord : sinon les collections de l'île précédente gardent les noms
+    (RK_SOL…) et celles de la nouvelle deviennent RK_SOL.001"""
+    tmp = bpy.data.scenes.new('RK_vide')
+    for w in bpy.context.window_manager.windows: w.scene = tmp
+    for s_ in list(bpy.data.scenes):
+        if s_ != tmp: bpy.data.scenes.remove(s_)
+    for coll in (bpy.data.objects, bpy.data.collections, bpy.data.meshes, bpy.data.materials, bpy.data.node_groups, bpy.data.worlds,
+                 bpy.data.cameras, bpy.data.lights, bpy.data.curves):
+        for d in list(coll):
+            try: coll.remove(d)
+            except Exception: pass
+    for im in list(bpy.data.images):
+        if im.type == 'IMAGE':
+            try: bpy.data.images.remove(im)
+            except Exception: pass
     with bpy.data.libraries.load(filepath, link=False) as (src, dst):
         dst.scenes = src.scenes[:1]
     sc = dst.scenes[0]
     for w in bpy.context.window_manager.windows: w.scene = sc
-    for s in old:
-        if s != sc: bpy.data.scenes.remove(s)
-    try: bpy.data.orphans_purge(do_recursive=True)
-    except Exception: pass
+    bpy.data.scenes.remove(tmp)
 
 
 def _blend(slug):
