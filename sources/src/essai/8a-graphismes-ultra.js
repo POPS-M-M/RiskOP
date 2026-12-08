@@ -14,18 +14,25 @@ const ULT_VS='attribute vec3 p;attribute vec4 c;uniform vec3 eye,cr,cu,cf,off;un
    jamais aux toits, terrasses, ponts ou à l'eau, qui gardent leurs couleurs (et le niveau de ville reste exact) */
 const ULT_FS='precision mediump float;varying vec4 vc;varying float vz,gw;varying vec3 lp;uniform vec3 fogc,oc;uniform float fogd,ext,us,os,olo,h0,h1;uniform sampler2D SOL;'
  +'void main(){vec4 t=texture2D(SOL,(lp.xy+ext)/(2.*ext));float gz=mix(h0,h1,t.a),sol=1.-smoothstep(.12,.3,abs(lp.z-gz));'
- +'float k=clamp(gw*1.6,0.,1.)*sol*us;vec3 col=mix(vc.rgb,t.rgb,k);'
+ +'float k=smoothstep(.35,.75,gw)*sol*us;\n'
+ +'#ifdef PENTE\n vec3 nn=normalize(cross(dFdx(lp),dFdy(lp)));k*=smoothstep(.55,.85,abs(nn.z));\n#endif\n'
+ +'vec3 col=mix(vc.rgb,t.rgb,k);'
  +'float kk=os*gw;if(kk>0.){float lm=dot(col,vec3(.3,.59,.11));col+=(oc*(lm/olo)-col)*kk;}'
  +'float f=clamp((vz-fogd)/(fogd*1.6),0.,.7);gl_FragColor=vec4(mix(col,fogc,f),1.);}';
 function ultProg(){
   const P0=blxProg(),gl=P0.gl;if(ULT.prog&&ULT.prog.gl===gl)return ULT.prog;
   const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
-  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,ULT_VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,ULT_FS));
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,ULT_VS));const dv=gl.getExtension('OES_standard_derivatives');   /* pente : la texture vue de dessus ne s'étire plus sur les falaises */
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,(dv?'#extension GL_OES_standard_derivatives : enable\n#define PENTE 1\n':'')+ULT_FS));
   gl.bindAttribLocation(p,P0.lp,'p');gl.bindAttribLocation(p,P0.lc,'c');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
   const U={};for(const n of ['eye','cr','cu','cf','off','oc','P','os','olo','fogc','fogd','ext','us','SOL','h0','h1'])U[n]=gl.getUniformLocation(p,n);
   ULT.tex={};   /* contexte neuf : les textures de l'ancien n'existent plus */
   return ULT.prog={gl,p,U,lp:P0.lp,lc:P0.lc};}
 /* texture d'une île : téléchargée et vérifiée par le gestionnaire des îles Blender (taille + SHA-256), décodée hors du fil principal */
+ULT.max=8;
+/* libère les textures des îles qui ne sont plus vues de près (les plus anciennes d'abord) */
+function ultGC(now){const L=Object.entries(ULT.tex).filter(([,T])=>T.st==='pret').sort((a,b)=>a[1].u-b[1].u);
+  let n=L.length;for(const [nm,T] of L){if(n<=ULT.max)break;if(now-T.u<1500)continue;try{W3.gl.deleteTexture(T.t);}catch(_){}delete ULT.tex[nm];n--;}}
 function ultTex(name){
   const I=BLX.isl[name],S=I&&I.m&&I.m.ultra&&I.m.ultra.sol;if(!S||!W3.gl)return null;
   const T=ULT.tex[name];if(T)return T.st==='pret'?T:null;
@@ -42,13 +49,16 @@ function ultTex(name){
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       gl.activeTexture(gl.TEXTURE0);if(bmp.close)bmp.close();
-      Object.assign(E,{st:'pret',t,ext:S.ext,px:S.px,h:S.h||[0,1],octets:4*bmp.width*bmp.height*4/3});dirty=true;}
+      Object.assign(E,{st:'pret',t0:performance.now(),u:performance.now(),t,ext:S.ext,px:S.px,h:S.h||[0,1],octets:4*bmp.width*bmp.height*4/3});dirty=true;}
     catch(err){E.st='echec';ULT.err=String(err&&err.message||err);console.warn('sol Ultra indisponible',name,ULT.err);}})();
   return null;}
 {const d0=blxDraw3;blxDraw3=function(c,list,PK,near,far,fog,fd){
   if(!ULT.on||ULT.fail)return d0(c,list,PK,near,far,fog,fd);
   const ul=[],std=[];
-  for(const t of list){const m=W3.models.get(t.id),T=m&&BLX.isl[m.bx]?ultTex(m.bx):null;(T?ul:std).push([t,T]);}
+  /* textures chargées à la demande : seulement les îles vues de près (2048 px = 21 Mo de mémoire graphique chacune), au plus ULT.max à la fois */
+  const nowU=performance.now();
+  for(const t of list){const m=W3.models.get(t.id),k=PK.get(t.id)||0,T=m&&BLX.isl[m.bx]&&k>=R3_LOD.p1*.8?ultTex(m.bx):null;if(T)T.u=nowU;(T?ul:std).push([t,T]);}
+  ultGC(nowU);
   let tris=std.length?d0(c,std.map(a=>a[0]),PK,near,far,fog,fd):0;if(!ul.length)return tris;
   try{const P=ultProg(),gl=P.gl,U=P.U,now=blxNow();
     gl.useProgram(P.p);gl.uniform3fv(U.eye,c.eye);gl.uniform3fv(U.cr,c.r);gl.uniform3fv(U.cu,c.u);gl.uniform3fv(U.cf,c.f);gl.uniform4f(U.P,1/c.tx,1/c.ty,near,far);gl.uniform3fv(U.fogc,fog);gl.uniform1f(U.fogd,fd);
@@ -61,6 +71,7 @@ function ultTex(name){
       if(!G)continue;
       const n=G.fin[Math.max(1,Math.min(4,blxLvl(t)||1))],own=t.owner>=0?r3c(COLORS[t.owner]):null;
       if(own){gl.uniform3f(U.oc,own[0],own[1],own[2]);gl.uniform1f(U.olo,Math.max(.15,own[0]*.3+own[1]*.59+own[2]*.11));gl.uniform1f(U.os,t.owner===ME?.30:.15);}else gl.uniform1f(U.os,0);
+      const fa=Math.min(1,(nowU-T.t0)/450);if(fa<1)dirty=true;gl.uniform1f(U.us,fa*fa*(3-2*fa));   /* apparition en fondu */
       gl.uniform3f(U.off,t.x,t.y,0);gl.uniform1f(U.ext,T.ext);gl.uniform1f(U.h0,T.h[0]);gl.uniform1f(U.h1,T.h[1]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,T.t);gl.activeTexture(gl.TEXTURE0);
       gl.bindBuffer(gl.ARRAY_BUFFER,G.vb);gl.enableVertexAttribArray(P.lp);gl.vertexAttribPointer(P.lp,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(P.lc);gl.vertexAttribPointer(P.lc,4,gl.FLOAT,false,28,12);
       if(G.draw==='el'){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.drawElements(gl.TRIANGLES,n,G.type,0);}else gl.drawArrays(gl.TRIANGLES,0,n);

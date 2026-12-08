@@ -56,10 +56,10 @@ const EAU_FS='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\n
  +'float cs=ombre(wp,T);body*=1.-cs;sky*=1.-cs*.5;'
  +'vec3 c=mix(body,sky,F)+vec3(1.,.96,.86)*sp*(1.-cs*2.);'
  /* écume : crêtes (mer forte), bord de côte et rouleaux du ressac */
- +'float fn=vn(m*1.3+vec2(T*.5,0.))*.6+vn(m*3.1-vec2(0.,T*.7))*.4;'
+ +'float fn=vn(m*.6+vec2(T*.3,0.))*.6+vn(m*1.5-vec2(0.,T*.45))*.4;'   /* écume plus douce (motif plus large, bords fondus) */
  +'float crest=smoothstep(.5,.95,hz/(ht+.001))*smoothstep(.85,1.3,fo)*smoothstep(.45,.7,fn);'
- +'float rive=(1.-smoothstep(.3,2.2+.8*sin(T*1.3+m.x*.2),d))*smoothstep(.35,.6,fn);'
- +'float rou=smoothstep(.82,1.,sin(d*1.05-T*1.7+vn(m*.07)*5.))*(1.-smoothstep(1.,8.,d))*smoothstep(.3,.6,fn);'
+ +'float rive=(1.-smoothstep(.2,2.4+.8*sin(T*1.3+m.x*.2),d))*smoothstep(.2,.75,fn)*.85;'
+ +'float rou=smoothstep(.82,1.,sin(d*1.05-T*1.7+vn(m*.07)*5.))*(1.-smoothstep(1.,8.,d))*smoothstep(.25,.7,fn);'
  +'float fm=clamp(crest*.85+rive+rou*.7,0.,1.)*(1.-bl*.9);c=mix(c,vec3(.95,.97,.98)*(.82+.18*n.z),fm);'
  /* courants des Blues vers Reverse Mountain */
  +'float rlx=abs(m.x-700.);float cu=(1.-gl0)*(1.-bl)*smoothstep(17.,24.,rlx)*(1.-smoothstep(40.,70.,rlx));'
