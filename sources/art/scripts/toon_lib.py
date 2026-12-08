@@ -98,11 +98,18 @@ def _new(name):
 
 def mat_sol(name='TO_Sol'):
     m = _new(name); T = T_(m); c = _base(T)
-    A = lambda n: T.n('ShaderNodeAttribute', attribute_name=n, attribute_type='GEOMETRY').outputs['Fac']
-    for key, att in (('sable', 'm_sable'), ('herbe', 'm_herbe'), ('roche', 'm_roche'), ('pave', 'm_pave')):
-        d = _detail(T, *DETAIL[key], k=.18 if key != 'pave' else .12)
-        if d is None: continue
-        c = _mix(T, A(att), c, _mix(T, 1.0, c, d, 'MULTIPLY'))
+    # masques tirés de la couleur peinte (les sols n'ont pas d'attributs m_*) : vert → herbe, le reste → sable
+    hsv = T.n('ShaderNodeSeparateColor', mode='HSV'); T.l(c, hsv.inputs[0])
+    h1 = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=.14, i_From_Max=.2); T.l(hsv.outputs[0], h1.inputs['Value'])
+    h2 = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=.5, i_From_Max=.42); T.l(hsv.outputs[0], h2.inputs['Value'])
+    s1 = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=.15, i_From_Max=.3); T.l(hsv.outputs[1], s1.inputs['Value'])
+    vert = T.n('ShaderNodeMath', operation='MULTIPLY'); T.l(h1.outputs[0], vert.inputs[0]); T.l(h2.outputs[0], vert.inputs[1])
+    vert2 = T.n('ShaderNodeMath', operation='MULTIPLY'); T.l(vert.outputs[0], vert2.inputs[0]); T.l(s1.outputs[0], vert2.inputs[1])
+    dS = _detail(T, *DETAIL['sable'], k=.14); dH = _detail(T, *DETAIL['herbe'], k=.2)
+    if dS is not None: c = _mix(T, 1.0, c, dS, 'MULTIPLY')
+    if dH is not None and dS is not None:
+        # sur l'herbe : on retire le grain de sable et on met les brins
+        c = _mix(T, vert2.outputs[0], c, _mix(T, 1.0, _mix(T, 1.0, c, dS, 'DIVIDE'), dH, 'MULTIPLY'))
     # pente forte → strates de roche
     geo = T.n('ShaderNodeNewGeometry'); sep = T.n('ShaderNodeSeparateXYZ'); T.l(geo.outputs['Normal'], sep.inputs[0])
     raide = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=.8, i_From_Max=.6); T.l(sep.outputs['Z'], raide.inputs['Value'])
@@ -167,6 +174,9 @@ def appliquer(trait=True, ep=.08):
         m0 = o.data.materials[0]
         if m0 and m0.name in rep:
             o.data.materials[0] = rep[m0.name]
+            if m0.name == 'UL_Sol':
+                try: o.data.shade_smooth()   # ombrage lissé : plus de facettes en marches sur les pentes
+                except Exception: pass
             if trait and m0.name != 'UL_Sol':
                 d = max(o.dimensions) if o.dimensions else 1
                 contour(o, min(ep, .03 + .01 * d))
