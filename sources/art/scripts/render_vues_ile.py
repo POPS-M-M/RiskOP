@@ -222,10 +222,11 @@ def vues(slug):
         import ba_plan as P
         return {
             'generale': ((0, 0, 2), (100, 40), 120, 45),
-            'restaurant': (P.BARATIE[:2] + (4,), (80, 24), 34, 45),
-            'pont': (P.BARATIE[:2] + (4,), (100, 55), 22, 45),
+            'restaurant': (P.BARATIE[:2] + (4,), (40, 26), 40, 45),
+            'tete': ((14.5, 4.5, 2.6), (25, 16), 17, 45),                    # tête de poisson en proue [C]
+            'pont': (P.BARATIE[:2] + (5,), (100, 55), 26, 45),
             'ilots': (P.ILOTS[2][:2] + (1,), (130, 30), 24, 45),
-            'annexes': ((P.BARATIE[0] + 6, P.BARATIE[1] + 1, 1), (20, 24), 18, 45),
+            'annexes': ((1.1, -3.7, 1), (-60, 24), 16, 45),
             'lagon': ((0, 2, 0), (-90, 30), 50, 45),
         }
     if slug == 'ile_de_karakuri':
