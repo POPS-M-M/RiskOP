@@ -23,7 +23,7 @@ function vivMouettes(c){
       const x=t.x+Math.cos(a)*rr,y=t.y+Math.sin(a)*rr*.85,z=zb+2.5*s+Math.sin(T*.7+ph)*1.2;
       /* direction du vol (tangente) et battement d'ailes ; plané une partie du temps */
       const hx=-Math.sin(a)*sens,hy=Math.cos(a)*sens*.85,hl=Math.hypot(hx,hy)||1,fx=hx/hl,fy=hy/hl,lx=-fy,ly=fx;
-      const bat=Math.sin(T*9+ph*5)*(Math.sin(T*.9+ph)>.2?1:.15),span=2.3,up=bat*1.1;
+      const bat=Math.sin(T*9+ph*5)*(Math.sin(T*.9+ph)>.2?1:.15),span=1.8,up=bat*.9;
       const nx=x+fx*.8,ny=y+fy*.8,qx=x-fx*.6,qy=y-fy*.6;
       for(const sd of [-1,1]){const tx=x+lx*sd*span-fx*.6,ty=y+ly*sd*span-fy*.6,tz=z+up;
         put(nx,ny,z,.96,.97,.98);put(qx,qy,z,.86,.88,.9);put(tx,ty,tz,.32,.34,.38);}}}
