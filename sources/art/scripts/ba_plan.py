@@ -5,9 +5,9 @@ Fiche canonique : art/data/fiches/baratie.json. Source (consultée le 06/12/2026
       cuisiniers au pont supérieur ; canons sur les flancs ; deux petits bateaux annexes (ravitaillement, courses).
   [C] mouillé dans la région de Sambas, East Blue, assez près de l'entrée de Grand Line.
   [I] le territoire de jeu : lagon entouré d'îlots de sable à palmiers (comme l'aperçu 2.5D), cabanes de pêcheurs, réserves et
-      pontons ; le Baratie est au mouillage au milieu du lagon. La tête de poisson n'est PAS reprise (élément identifiable) : proue
-      arrondie simple.
-Exclus : personnages, animaux, emblèmes, inscriptions, figure de proue, navires identifiables autres que le restaurant stylisé.
+      pontons ; le Baratie est au mouillage au milieu du lagon.
+  Refonte du 08/12/2026 : restaurant-navire en forme de poisson, tête de poisson en proue [C] (rk_restaurant.baratie_poisson).
+Exclus : personnages, animaux, emblèmes, inscriptions, navires identifiables autres que le restaurant.
 Repère du jeu : x vers l'est, y vers le sud, z vers le haut ; centre de l'île = (0, 0).
 """
 import math, random

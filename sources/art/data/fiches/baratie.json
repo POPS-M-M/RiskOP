@@ -4,18 +4,22 @@
  "prefixe": "ba",
  "voisine": "Archipel des Gecko, Archipel des Konomi, Shells Town (carte du jeu)",
  "canon": [
-  "[C] Restaurant flottant : grand navire de forme ovale à fond rond, mâts ordinaires, une tête de poisson en proue, détachable (Sportskeeda).",
-  "[C] Quatre niveaux : grande salle au pont inférieur, cuisine au pont du milieu, logements des cuisiniers au pont supérieur ; ailerons repliés sous la coque ; canons sur les flancs.",
-  "[C] Deux petits bateaux annexes : un de ravitaillement, un pour les courses.",
-  "[C] Mouillé dans la région de Sambas, East Blue, assez près de l'entrée de Grand Line.",
-  "[I] Le territoire de jeu : lagon entouré d'îlots de sable à palmiers (comme l'aperçu 2.5D), cabanes de pêcheurs, réserves, pontons.",
-  "Exclus : personnages, animaux, emblèmes, inscriptions, figure de proue (la tête de poisson n'est pas reprise), autres navires identifiables."
+  "[C] Restaurant flottant : grand navire de forme ovale à fond rond, mâts ordinaires, une tête de poisson en proue, détachable (Sportskeeda Wiki, « Baratie in One Piece »).",
+  "[C] Quatre niveaux : grande salle au pont inférieur, cuisine au pont du milieu, logements des cuisiniers au pont supérieur ; ailerons repliés sous la coque ; canons sur les flancs (même source).",
+  "[C] Deux petits bateaux annexes : un de ravitaillement, un pour les courses (même source).",
+  "[C] Mouillé dans la région de Sambas, East Blue, assez près de l'entrée de Grand Line (même source).",
+  "[C] La tête de poisson est intégrée à la façade, comme élément emblématique du lieu (LEGO, présentation du set Baratie 75640).",
+  "[C?] De mémoire de l'anime : tête ronde aux grands yeux et à la bouche ouverte, ocre-orangé ; bâtisse claire à baies ; deux mâts à voiles blanches.",
+  "[C?] Ailerons déployés en plate-forme de combat (niveau 4 du jeu).",
+  "[I] Le territoire de jeu : lagon entouré d'îlots de sable à palmiers, cabanes de pêcheurs, réserves, pontons ; proportions, couleurs exactes, lanternes, flammes unies.",
+  "Refonte du 08/12/2026 : le restaurant est présent dès le niveau 1 et la tête de poisson est reprise (demande de fidélité de l'utilisateur).",
+  "Exclus : personnages, animaux, emblèmes, inscriptions (pas d'enseigne), autres navires identifiables."
  ],
  "signature": [
-  "Restaurant ovale à deux étages de salles blanches et toits verts",
-  "Deux mâts aux voiles ferlées, cheminées de cuisine, canons",
-  "Lagon et îlots de sable à palmiers",
-  "Pontons tournés vers le restaurant"
+  "Restaurant-navire en forme de poisson : grosse tête ronde en proue, grands yeux, bouche ouverte",
+  "Grande salle claire à baies, corniche rouge, cuisine au toit vert bombé, logements au toit rouge",
+  "Deux mâts à voiles blanches, ailerons rouge-orangé repliés sur les flancs, canons",
+  "Lagon et îlots de sable à palmiers"
  ],
  "palette": [
   [
@@ -108,10 +112,10 @@
   ]
  ],
  "niveaux": [
-  "îlots proches du restaurant",
-  "+ îlots intermédiaires, barques",
-  "+ îlots du bord",
-  "+ restaurant et annexes"
+  "le restaurant-poisson, îlots proches",
+  "+ bateaux annexes, îlots intermédiaires",
+  "+ barques, îlots du bord",
+  "+ ailerons déployés en plate-forme"
  ],
  "differences": [
   "Relief : lagon et îlots plats ; Konomi : îles à mandariniers ; Germa : plateformes.",
