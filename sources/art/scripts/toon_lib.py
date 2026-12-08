@@ -132,12 +132,12 @@ def mat_sol(name='TO_Sol'):
     return m
 
 
-def mat_bati(name='TO_Bati'):
-    m = _new(name); T = T_(m); _toon(T, _base(T, 1.08), seuil=.42, douceur=.02, rim=.25); return m
+def mat_bati(name='TO_Bati', ombre=OMBRE):
+    m = _new(name); T = T_(m); _toon(T, _base(T, 1.08), seuil=.42, douceur=.02, rim=.25, ombre=ombre); return m
 
 
-def mat_veg(name='TO_Vegetal'):
-    m = _new(name); T = T_(m); _toon(T, _base(T, 1.18), seuil=.36, douceur=.05, rim=.18, ombre=(.50, .58, .78)); return m
+def mat_veg(name='TO_Vegetal', ombre=(.50, .58, .78)):
+    m = _new(name); T = T_(m); _toon(T, _base(T, 1.18), seuil=.36, douceur=.05, rim=.18, ombre=ombre); return m
 
 
 def mat_mer(name='TO_Mer'):

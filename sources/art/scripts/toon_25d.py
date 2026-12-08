@@ -16,7 +16,7 @@ except Exception: pass
 ART = os.path.abspath(os.path.join(HERE, '..'))
 LOG = os.path.join(ART, 'out', 'toon25.log')
 G = {'file': [], 'etape': 'arret', 'slug': None, 'stop': False, 'jobs': [], 'fait': {}, 't': 0}
-TRAIT = {'l1': 1.1, 'l2': 1.4, 'l3': 1.9, 'ville': 1.9}
+TRAIT = {'l1': .9, 'l2': 1.1, 'l3': 1.4, 'ville': 1.4}
 VEG = ('veget', 'arbre', 'foret', 'palm', 'jungle', 'tournesol', 'fleur', 'sapin', 'cactus', 'bambou', 'herbe')
 
 
@@ -54,7 +54,7 @@ def preparer(slug):
         for k in (2, 3, 4):
             if o in cols['RK_VILLE_%d' % k]: lv = k
         lvl[o.name + '_25d'] = lv
-    TL.charger(); MS, MB, MV, MG = TL.mat_sol(), TL.mat_bati(), TL.mat_veg(), _bulle()
+    TL.charger(); MS, MB, MV, MG = TL.mat_sol(), TL.mat_bati(ombre=(.76, .70, .90)), TL.mat_veg(ombre=(.68, .76, .90)), _bulle()   # ombres plus claires : en 2.5D les petits objets virent sinon au sombre
     for c in copies:
         n = c.name[:-4]; nl = n.lower()
         m = MS if (n in sol or nl.endswith('_sol')) else MG if ('bulle' in nl and 'anneau' not in nl) else MV if any(k in nl for k in VEG) else MB
@@ -69,7 +69,7 @@ def preparer(slug):
     sc.view_settings.view_transform = 'Standard'; sc.view_settings.exposure = 0
     w = bpy.data.worlds.get('RO_Ciel_Toon')
     if w: sc.world = w
-    ls = sc.view_layers[0].freestyle_settings.linesets[0].linestyle; ls.color = (.10, .065, .09); ls.alpha = .9
+    ls = sc.view_layers[0].freestyle_settings.linesets[0].linestyle; ls.color = (.10, .065, .09); ls.alpha = .8
     G.update(sc=sc, man=man, copies=copies, lvl=lvl, SEUL25=SEUL25)
     jobs = [('l1', None), ('l2', None), ('l3', None)] + [('ville%d' % k, k) for k in (2, 3, 4) if str(k) in man.get('ville25d', {})]
     return jobs
