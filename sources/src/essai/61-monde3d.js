@@ -185,9 +185,11 @@ function w3Rings(G,rc,oc,owned){
     const P=(t,r,k)=>[Math.cos(t)*r*k,Math.sin(t)*r*k,z],c=(a,col)=>[col[0],col[1],col[2],a];
     const up=[0,0,1];for(const [A,B,C] of [[[t0,r0,k0,a0,c0],[t0,r0,k1,a1,c1],[t1,r1,k1,a1,c1]],[[t0,r0,k0,a0,c0],[t1,r1,k1,a1,c1],[t1,r1,k0,a0,c0]]])
       for(const v of [A,B,C]){G.P.push(...P(v[0],v[1],v[2]));G.N.push(0,0,1);G.Cl.push(...c(v[3],v[4]));G.Tw.push(0);}}};
+  if(!(typeof EAU!=='undefined'&&EAU.on)){   /* bas-fond, écume et liseré peints : remplacés par l'eau rendue (78-eau.js) */
   ring(1.0,1.3,.62,0,[.66,.95,.93],[.5,.88,.9],.015);
   ring(.985,1.08,.95,0,[1,1,1],[1,1,1],.03);
   ring(1.19,1.215,.5,.5,[1,.93,.7],[1,.93,.7],.035);
+  }
   if(owned){ring(.97,1.07,.96,.96,oc,oc,.05);       /* liseré net à la côte */
     ring(1.07,1.38,.62,0,oc,oc,.045);}          /* halo dans l'eau : on reconnaît ses îles de loin */
 }
@@ -424,10 +426,13 @@ function w3Draw(c,now){
   W3.T=REDUCE?0:now/1000;   /* temps des animations d'ambiance (mer, ombres de nuages, mouettes) : figé si mouvement réduit */
   const setU=(pr)=>{const u=n=>gl.getUniformLocation(pr,n);gl.uniform3fv(u('eye'),c.eye);gl.uniform3fv(u('cr'),c.r);gl.uniform3fv(u('cu'),c.u);gl.uniform3fv(u('cf'),c.f);gl.uniform4f(u('P'),1/c.tx,1/c.ty,near,far);gl.uniform3fv(u('fogc'),fog);gl.uniform1f(u('fogd'),fd);gl.uniform1f(u('T'),W3.T);return u;};
   const bind=(pr,buf)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);const lp=gl.getAttribLocation(pr,'p'),lc=gl.getAttribLocation(pr,'c');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,4,gl.FLOAT,false,28,12);};
-  /* mer */
-  let pr=W3.pS;gl.useProgram(pr);let u=setU(pr);gl.uniform3f(u('off'),0,0,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,W3.seaTex);gl.uniform1i(u('SEA'),0);
-  w3DF();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,W3.dfTex||W3.seaTex);gl.uniform1i(u('DF'),1);gl.uniform1f(u('dfOk'),W3.dfTex?1:0);gl.uniform3fv(u('sun'),R3_SUN);gl.activeTexture(gl.TEXTURE0);
+  /* mer : rendu d'eau (78-eau.js) si disponible, sinon la mer peinte */
+  let pr=W3.pS,u;w3DF();
+  if(!(typeof eauDraw==='function'&&eauDraw(c,near,far,fog,fd))){
+  pr=W3.pS;gl.useProgram(pr);u=setU(pr);gl.uniform3f(u('off'),0,0,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,W3.seaTex);gl.uniform1i(u('SEA'),0);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,W3.dfTex||W3.seaTex);gl.uniform1i(u('DF'),1);gl.uniform1f(u('dfOk'),W3.dfTex?1:0);gl.uniform3fv(u('sun'),R3_SUN);gl.activeTexture(gl.TEXTURE0);
   bind(pr,W3.seaBuf);gl.drawArrays(gl.TRIANGLES,0,6);
+  }
   /* îles : opaque, puis translucide (écume, bas-fond, liseré) */
   pr=W3.pI;gl.useProgram(pr);u=setU(pr);let tris=0;const offL=u('off');
   /* îles hors champ : non dessinées (grand gain en gros plan) */
