@@ -54,6 +54,8 @@ def regler_vue(nom, w=1600, h=1000):
     sc.render.resolution_x = w; sc.render.resolution_y = h; sc.render.resolution_percentage = 100; sc.render.film_transparent = False
     col = bpy.data.collections.get('UL_MER')
     if col: col.hide_render = False
+    for nm in ('RK_VILLE_2', 'RK_VILLE_3', 'RK_VILLE_4'):   # la vue montre la ville au complet (le sol les cache)
+        if bpy.data.collections.get(nm): bpy.data.collections[nm].hide_render = False
     sc.render.filepath = os.path.join(ART, 'out', G['slug'], 'toon', 'vue_%s.png' % nom)
 
 
