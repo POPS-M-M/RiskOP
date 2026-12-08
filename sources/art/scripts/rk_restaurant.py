@@ -208,17 +208,16 @@ def baratie_poisson(B, x, y, ang, rnd, niveau_fin=None):
     prism_x(b1, G_, -1.6, 1.6, .2, 3.0, 8.6, 1.0, TOIT2[2])
     # mâts ordinaires [C], voiles blanches gonflées [C?]
     tops = 0
-    for v, h, w in ((4.6, 14.0, 2.9), (-5.4, 12.2, 2.5)):
+    for v, h, w in ((4.6, 13.5, 2.5), (-5.4, 11.8, 2.2)):
         vs = C.bm_cyl(b1.bm, F.p(0, v, 1.9), F.p(0, v, h), .22, .13, 10); b1.paint(vs, COQUE[1], .04)
         for zz, ww in ((h * .58, w), (h * .82, w * .8)):
             vs = C.bm_cyl(b1.bm, F.p(-ww, v, zz), F.p(ww, v, zz), .08, .08, 6); b1.paint(vs, COQUE[1], .03)
-            hh = h * .2; n = 6
-            for k in range(n):                                                 # voile carrée bombée vers l'avant
-                a0, a1 = k / n, (k + 1) / n
-                c0, c1 = math.sin(math.pi * a0) * .7, math.sin(math.pi * a1) * .7
-                q = [(-ww * .95, v + .1, zz - hh * a0), (ww * .95, v + .1, zz - hh * a0), (ww * .95, v + .1 + c1 * .3, zz - hh * a1), (-ww * .95, v + .1 + c1 * .3, zz - hh * a1)]
-                q = [(qq[0], qq[1] + (c0 if j < 2 else c1) * (1 - abs(qq[0]) / ww * .5), qq[2]) for j, qq in enumerate(q)]
-                vs = [b1.bm.verts.new(F.p(*qq)) for qq in q]; b1.bm.faces.new(vs); b1.paint(vs, VOILE, .02)
+            hh = h * .17; nu, nz = 6, 5                                       # voile carrée bombée vers l'avant, d'un seul tenant
+            g = [[b1.bm.verts.new(F.p(ww * .92 * (2 * i / nu - 1), v + .12 + .75 * math.sin(math.pi * j / nz) * (1 - .45 * abs(2 * i / nu - 1) ** 2), zz - .08 - hh * j / nz))
+                  for i in range(nu + 1)] for j in range(nz + 1)]
+            for j in range(nz):
+                for i in range(nu):
+                    vs = [g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i]]; b1.bm.faces.new(vs); b1.paint(vs, VOILE, .015)
         vs = [b1.bm.verts.new(F.p(*q)) for q in ((0, v, h), (0, v - 2.2, h - .3), (0, v, h - .6))]; b1.bm.faces.new(vs); b1.paint(vs, H('#d84a3a'), .02)   # flamme unie [I]
         tops = max(tops, h)
     # canons des flancs [C]
