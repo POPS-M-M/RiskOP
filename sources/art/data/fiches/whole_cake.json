@@ -1,0 +1,149 @@
+{
+ "nom": "Whole Cake Island",
+ "numero": "2",
+ "prefixe": "wc",
+ "voisine": "Île de Winner et Lulusia (îles ordinaires) ; aucune autre île en sucreries",
+ "canon": [
+  "[C] Île centrale de Totland, base de Big Mom ; autrefois île ordinaire aux collines rondes, transformée en territoire de sucreries ; nommée d'après ses gigantesques bâtiments-gâteaux (One Piece Wiki, « Totland »).",
+  "[C] Whole Cake Chateau à peu près au milieu de l'île, plus grand bâtiment-gâteau, surmonté de grands poteaux en forme de bougies (même source).",
+  "[C] Sweet City, la capitale, au milieu de l'île au nord-ouest du château : bâtiments en bonbons et biscuits, une rivière de jus la traverse, des collines vivantes l'entourent (même source ; Sportskeeda Wiki, « Whole Cake Island »).",
+  "[C] Seducing Woods entre la périphérie de Sweet City et la côte sud-ouest : cascade de jus de pomme, rivière de jus de melon, maison de Brûlée près de la cascade (moulin à eau, murs de biscuit, grand miroir) (mêmes sources).",
+  "[C] Lac Aprico derrière le château (à l'est), qui se jette dans la mer, avec un port ; rive sud-ouest couverte de meringue ; baie de l'est aux structures de corail ; grand bâtiment-gâteau sombre au nord-ouest (One Piece Wiki, « Totland »).",
+  "[I] positions exactes, tailles, nombre de maisons, couleurs, nombre d'étages du château ; collines vivantes figurées en collines-gâteaux sans visage ; jetée en gaufrette à bougies ; ponts de biscuit.",
+  "Exclus : personnages, homies (arbres et objets vivants à visage), lettres et emblème de Big Mom, navires (Tartes), copie de tout décor officiel."
+ ],
+ "signature": [
+  "Whole Cake Chateau : gâteau à quatre étages couronné de bougies",
+  "Sweet City : maisons-gâteaux, biscuits et bonbons autour d'une place, rivière de jus",
+  "Seducing Woods, cascade de jus de pomme et moulin de Brûlée",
+  "Lac Aprico et son port",
+  "Rive de meringue, coraux de la baie de l'est, gâteau sombre du nord-ouest"
+ ],
+ "palette": [
+  [
+   "Crème et glaçage",
+   [
+    "#fff4e6",
+    "#f6a8c8",
+    "#a8e0c8"
+   ]
+  ],
+  [
+   "Gâteau",
+   [
+    "#e87aa8",
+    "#f6e2cc",
+    "#7a4a32"
+   ]
+  ],
+  [
+   "Biscuit",
+   [
+    "#e0b070",
+    "#c89050",
+    "#5a3424"
+   ]
+  ],
+  [
+   "Jus",
+   [
+    "#f8a838",
+    "#a0d870",
+    "#f0d060"
+   ]
+  ],
+  [
+   "Prés et bois",
+   [
+    "#a4dc8c",
+    "#5aae74",
+    "#4a9e6a"
+   ]
+  ],
+  [
+   "Fraise et bougies",
+   [
+    "#e03a50",
+    "#ffd040",
+    "#9ad0f0"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "chateau",
+   "Whole Cake Chateau (vue du nord)"
+  ],
+  [
+   "sweet_city",
+   "Sweet City et la rivière de jus (vue du nord)"
+  ],
+  [
+   "bois",
+   "Seducing Woods et la cascade (vue de l'est)"
+  ],
+  [
+   "lac",
+   "lac Aprico et le port (vue de l'ouest)"
+  ],
+  [
+   "meringue",
+   "rive de meringue (vue du nord)"
+  ],
+  [
+   "corail",
+   "coraux de la baie de l'est (vue de l'ouest)"
+  ],
+  [
+   "sombre",
+   "gâteau sombre du nord-ouest (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île entière"
+  ],
+  [
+   "chateau",
+   "Whole Cake Chateau et ses bougies"
+  ],
+  [
+   "sweet_city",
+   "Sweet City, place et ponts"
+  ],
+  [
+   "bois",
+   "Seducing Woods, cascade de jus de pomme"
+  ],
+  [
+   "lac",
+   "lac Aprico et jetée"
+  ],
+  [
+   "meringue",
+   "rive de meringue"
+  ]
+ ],
+ "niveaux": [
+  "cœur de Sweet City, château",
+  "+ couronne de Sweet City",
+  "+ maisons des prés",
+  "+ lac, port et bords"
+ ],
+ "differences": [
+  "Matériaux : tout est sucrerie (gâteau, biscuit, bonbon, crème) ; Lulusia et Winner sont en pierre et en bois.",
+  "Relief : collines-gâteaux à couches de génoise et rivières de jus colorées au lieu de l'eau.",
+  "Monuments propres : château-gâteau à bougies, cascade de jus de pomme et moulin, rive de meringue, gâteau sombre."
+ ],
+ "limites": [
+  "Le plan exact de l'île n'est pas montré en entier dans l'œuvre : positions relatives d'après le wiki, tracés [I].",
+  "Les homies (arbres, collines et objets vivants à visage) et tous les personnages sont exclus ; les collines vivantes sont des collines-gâteaux sans visage.",
+  "Les autres îles de Totland (Cacao, Jam, Nuts…) ne sont pas représentées : le jeu n'a qu'une île.",
+  "Lac Aprico et rivières en surfaces de couleur unie, sans animation."
+ ],
+ "sources": [
+  "One Piece Wiki, « Totland » : https://onepiece.fandom.com/wiki/Totland (consultée le 08/12/2026)",
+  "Sportskeeda Wiki, « Whole Cake Island » : https://wiki.sportskeeda.com/one-piece/whole-cake-island (consultée le 08/12/2026)"
+ ]
+}
