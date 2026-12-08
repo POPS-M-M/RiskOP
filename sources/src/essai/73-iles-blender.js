@@ -184,7 +184,7 @@ function blxCuire(name,lod,mesh){
     const hAt=I.hAt,O=new Float32Array(mesh.nv*7),q=[0,0,0,0],ysL=[0,0,0,0,0];let v=0;
     const step=()=>{const t0=blxNow();try{
         for(;v<mesh.nv&&blxNow()-t0<BLX.cfg.tranche;v++){const o=v*3,x=mesh.P[o],y=mesh.P[o+1],z=mesh.P[o+2];
-          w3Lit(hAt,x,y,z,mesh.N[o],mesh.N[o+1],mesh.N[o+2],mesh.C[o],mesh.C[o+1],mesh.C[o+2],false,q,0);
+          (typeof toonLit==='function'&&TOON.on?toonLit:w3Lit)(hAt,x,y,z,mesh.N[o],mesh.N[o+1],mesh.N[o+2],mesh.C[o],mesh.C[o+1],mesh.C[o+2],false,q,0);
           const k=v*7;O[k]=x;O[k+1]=y;O[k+2]=z;O[k+3]=q[0];O[k+4]=q[1];O[k+5]=q[2];O[k+6]=q[3]>.55?Math.min(1,(q[3]-.55)/.3):0;
           if(z>.4){const g=mesh.vgrp[v];for(let L=g;L<=4;L++)if(y>ysL[L])ysL[L]=y;}}
         if(v<mesh.nv){setTimeout(step,0);return;}
@@ -222,6 +222,7 @@ function blxWant3(name,lod){
         if(draw==='el'){G.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ib,gl.STATIC_DRAW);}}
       finally{if(typeof MES!=='undefined')MES.tag=null;}
       Object.assign(G,{st:'pret',vb,type,draw,fin:mesh.fin,nv:mesh.nv,ni,octets:arr.byteLength+(draw==='el'?ib.byteLength:0),cuisson:t1-t0,ysL:B.ysL});
+      if(B.hull&&typeof toonUpHull==='function')toonUpHull(G,B.hull);   /* trait d'encre (style animé, 8c-style-anime.js) */
       BLX.stat.cuits++;BLX.cuis.push({ile:name,lod,ms:Math.round(t1-t0),sommets:mesh.nv,triangles:ni/3});
       if(typeof mesEv==='function')mesEv('cuisson 3D Blender (en tranches)',name,t0,t1,lod+' · '+mesh.nv+' sommets · '+(G.octets/1048576).toFixed(2)+' Mo envoyés');
       if(!I.ready3){I.ready3=true;BLX.loaded++;blxRefresh(name);}
