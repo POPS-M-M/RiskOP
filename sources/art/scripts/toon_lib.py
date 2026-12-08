@@ -121,6 +121,13 @@ def mat_sol(name='TO_Sol'):
     E[0].position = 0.0; E[0].color = (.86, .80, .58, 1); E[1].position = 1.0; E[1].color = (.28, .66, .64, 1)
     kz = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=-.03, i_From_Max=-.25); T.l(sz.outputs['Z'], kz.inputs['Value'])
     c = _mix(T, kz.outputs[0], c, rp.outputs[0])
+    # modelé doux sous l'aplat : le relief (dunes, pentes) reste lisible, sans facettes
+    df = T.n('ShaderNodeBsdfDiffuse'); df.inputs['Color'].default_value = (1, 1, 1, 1)
+    s2r = T.n('ShaderNodeShaderToRGB'); T.l(df.outputs[0], s2r.inputs[0])
+    bw = T.n('ShaderNodeRGBToBW'); T.l(s2r.outputs['Color'], bw.inputs[0])
+    mr = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=.15, i_From_Max=1.1, i_To_Min=.8, i_To_Max=1.07); T.l(bw.outputs[0], mr.inputs['Value'])
+    cmb = T.n('ShaderNodeCombineColor'); [T.l(mr.outputs[0], cmb.inputs[i]) for i in range(3)]
+    c = _mix(T, 1.0, c, cmb.outputs[0], 'MULTIPLY')
     _toon(T, c, seuil=.38, douceur=.03)
     return m
 
