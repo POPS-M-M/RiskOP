@@ -108,6 +108,12 @@ def mat_sol(name='TO_Sol'):
     raide = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=.8, i_From_Max=.6); T.l(sep.outputs['Z'], raide.inputs['Value'])
     d = _detail(T, *DETAIL['roche'], k=.2)
     if d is not None: c = _mix(T, raide.outputs[0], c, _mix(T, 1.0, c, d, 'MULTIPLY'))
+    tc = T.n('ShaderNodeTexCoord'); sz = T.n('ShaderNodeSeparateXYZ'); T.l(tc.outputs['Object'], sz.inputs[0])
+    dz = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=-.05, i_From_Max=-1.6); T.l(sz.outputs['Z'], dz.inputs['Value'])
+    rp = T.n('ShaderNodeValToRGB'); T.l(dz.outputs[0], rp.inputs[0]); E = rp.color_ramp.elements
+    E[0].position = 0.0; E[0].color = (.86, .80, .58, 1); E[1].position = 1.0; E[1].color = (.28, .66, .64, 1)
+    kz = T.n('ShaderNodeMapRange', clamp=True, i_From_Min=-.03, i_From_Max=-.25); T.l(sz.outputs['Z'], kz.inputs['Value'])
+    c = _mix(T, kz.outputs[0], c, rp.outputs[0])
     _toon(T, c, seuil=.38, douceur=.03)
     return m
 
@@ -146,7 +152,7 @@ def contour(o, ep):
     me = o.data
     if 'RO_Contour' not in [mm.name for mm in me.materials if mm]: me.materials.append(bpy.data.materials['RO_Contour'])
     idx = [mm.name if mm else '' for mm in me.materials].index('RO_Contour')
-    md = o.modifiers.new('RO_Trait', 'SOLIDIFY'); md.thickness = -ep; md.offset = 1.0; md.use_flip_normals = True
+    md = o.modifiers.new('RO_Trait', 'SOLIDIFY'); md.thickness = ep; md.offset = 1.0; md.use_flip_normals = True
     md.use_rim = False; md.material_offset = idx; md.use_quality_normals = False
 
 
