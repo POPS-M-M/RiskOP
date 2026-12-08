@@ -39,7 +39,6 @@ def _bulle():
 def preparer(slug):
     import ultra_sol_gui as GUI, rk_common as C, toon_lib as TL
     importlib.reload(TL)
-    GUI._ouvrir(GUI._blend(slug))
     sc = bpy.context.scene
     man = json.load(open(os.path.join(ART, 'out', slug, 'manifest.json'), encoding='utf-8'))
     cols = {n: [o for o in C.coll(n).all_objects if o.type == 'MESH'] for n in ['RK_SOL', 'RK_DECOR', 'RK_VILLE_2', 'RK_VILLE_3', 'RK_VILLE_4']}
@@ -114,7 +113,10 @@ def _pas():
         if e == 'suivante':
             while G['file'] and os.path.exists(os.path.join(ART, 'out', G['file'][0], 'toon', 'T25_FINI')): G['file'].pop(0)
             if not G['file']: G['etape'] = 'fini'; log('TOUT FINI'); return None
-            G['slug'] = G['file'][0]; G['t'] = time.time(); G['fait'] = {}; G['etape'] = 'preparation'; return .3
+            G['slug'] = G['file'][0]; G['t'] = time.time(); G['fait'] = {}; G['etape'] = 'chargement'; return .3
+        if e == 'chargement':   # chargement seul : la scène est évaluée par l'interface avant la copie cisaillée (plantages sinon sur certaines îles)
+            import ultra_sol_gui as GUI
+            GUI._ouvrir(GUI._blend(G['slug'])); log('chargée', G['slug']); G['etape'] = 'preparation'; return 1.5
         if e == 'preparation':
             os.makedirs(os.path.join(ART, 'out', G['slug'], 'toon'), exist_ok=True)
             G['jobs'] = preparer(G['slug']); log('préparée', G['slug'], [j[0] for j in G['jobs']]); G['etape'] = 'rendu'; return .5
