@@ -82,6 +82,6 @@ ULT.set=function(v){ULT.on=!!v;try{localStorage.setItem('rk-ultra',v?'1':'0');}c
 function ultBtn(){let b=document.getElementById('ult-btn');
   if(!b){b=document.createElement('button');b.id='ult-btn';b.type='button';b.addEventListener('click',e=>{e.stopPropagation();ULT.set(!ULT.on);});document.body.appendChild(b);
     const st=document.createElement('style');st.textContent='#ult-btn{position:fixed;right:14px;bottom:90px;z-index:9999;font:600 12px system-ui,sans-serif;padding:7px 11px;border-radius:9px;border:1px solid #f2c75c;background:#000c;color:#f2c75c;cursor:pointer}#ult-btn[aria-pressed="false"]{border-color:#8aa;color:#cde}body.rtrun #ult-btn,body.tacrun #ult-btn{bottom:auto;top:118px;right:14px}';document.head.appendChild(st);}
-  b.textContent='Graphismes : '+(ULT.on?(ULT.fail?'Ultra (indisponible)':'Ultra'):'standard');b.title='Îles Ultra (pilote : Alabasta) : sol et toits texturés par Cycles. Sans effet sur la partie.';b.setAttribute('aria-pressed',ULT.on?'true':'false');}
+  b.textContent='Graphismes : '+(ULT.on?(ULT.fail?'Ultra (indisponible)':'Ultra'):'standard');b.title='Îles Ultra : sol texturé par Cycles (Blender) sur les îles vues de près. Sans effet sur la partie.';b.setAttribute('aria-pressed',ULT.on?'true':'false');}
 ultBtn();
 window.__ULT=ULT;
