@@ -83,7 +83,7 @@ def _pas():
             slug = G['slug']; G['t'] = time.time(); _blend(slug)
             import ultra_lib as U
             p = os.path.join(HERE, 'ultra_ile.py'); src = open(p, encoding='utf-8').read().replace('bpy.ops.wm.open_mainfile(filepath=', '_ouvrir(filepath=')
-            argv0 = sys.argv; sys.argv = [argv0[0], '--', slug, str(G['S']), '__aucune_vue__']
+            argv0 = sys.argv; sys.argv = [argv0[0], '--', {'water_7': 'water7'}.get(slug, slug), str(G['S']), '__aucune_vue__']   # Water 7 : build_water7.py
             try: exec(compile(src, p, 'exec'), {'__file__': p, '__name__': 'ultra_ile_sol', '_ouvrir': _ouvrir})
             finally: sys.argv = argv0
             G['ext'] = S.scene_sol(slug, G['S'], G['PX']); _montrer()

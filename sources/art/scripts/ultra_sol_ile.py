@@ -19,7 +19,7 @@ import bpy
 def preparer(slug, S=128, PX=2048):
     """ouvre l'île et prépare la scène Ultra (ultra_ile.py sans ses vues), puis la caméra de dessus ; rend le cadre ext"""
     argv0 = sys.argv
-    sys.argv = [argv0[0], '--', slug, str(S), '__aucune_vue__']   # « __aucune_vue__ » : aucune vue d'ultra_ile n'est rendue
+    sys.argv = [argv0[0], '--', {'water_7': 'water7'}.get(slug, slug), str(S), '__aucune_vue__']   # Water 7 : build_water7.py   # « __aucune_vue__ » : aucune vue d'ultra_ile n'est rendue
     try:
         p = os.path.join(HERE, 'ultra_ile.py')
         exec(compile(open(p, encoding='utf-8').read(), p, 'exec'), {'__file__': p, '__name__': 'ultra_ile_sol'})
