@@ -1,0 +1,132 @@
+{
+ "nom": "Île de Drum",
+ "numero": "36",
+ "prefixe": "dm",
+ "voisine": "Royaume de Kamabakka, Lulusia, Alabasta (carte du jeu)",
+ "canon": [
+  "[C] Températures glaciales et neige abondante toute l'année ; une série de montagnes en forme de tambour, les Drum Rockies, domine le paysage (Sportskeeda, « Drum Island in One Piece »).",
+  "[C] Drum Rock est la plus haute ; son plateau sommital dépasse 5 000 m selon Kureha ; le château de Drum est à son sommet, au centre de l'île (Sportskeeda, « Drum Rockies » et « Drum Island »).",
+  "[C] Le téléphérique (Drum Ropeway) relie le château au reste du royaume par une cabine.",
+  "[C] Villages : Bighorn, Cocoa Weed, Gyasta, Robelle ; on y circule en traîneau ; une rivière traverse l'île.",
+  "[C?] Gyasta au bord d'un lac (de mémoire, non vérifié dans les sources consultées).",
+  "[I] Places des villages, hauteurs à l'échelle du jeu (pas 5 000 m), formes et couleurs : pierre blanche et toits bleus (repris de l'aperçu 2.5D existant), maisons de bois enneigées, sapins.",
+  "Exclus : personnages, animaux identifiables, emblèmes (aucun insigne royal), inscriptions, navires identifiables."
+ ],
+ "signature": [
+  "Drum Rock : cylindre géant à sommet plat",
+  "Château blanc aux tours à toits coniques bleus",
+  "Câbles et cabine rouge du téléphérique",
+  "Cinq autres Drum Rockies, tours de guet",
+  "Villages de maisons de bois enneigées et forêts de sapins"
+ ],
+ "palette": [
+  [
+   "Neige",
+   [
+    "#f4f6fa",
+    "#e2e8f0",
+    "#fbfdff"
+   ]
+  ],
+  [
+   "Château",
+   [
+    "#f2f4f8",
+    "#c8ced8",
+    "#3d64b8"
+   ]
+  ],
+  [
+   "Roc",
+   [
+    "#8a8a96",
+    "#6e7080",
+    "#eef2f8"
+   ]
+  ],
+  [
+   "Bois",
+   [
+    "#5a3e2a",
+    "#7a5634",
+    "#c84a3a"
+   ]
+  ],
+  [
+   "Sapins",
+   [
+    "#2e5a3e",
+    "#4e3a32",
+    "#f4f6f8"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "chateau",
+   "château de Drum (niveau 4, vue de l'est)"
+  ],
+  [
+   "telepherique",
+   "téléphérique (vue du sud)"
+  ],
+  [
+   "bighorn",
+   "Bighorn et port (vue de l'ouest)"
+  ],
+  [
+   "gyasta",
+   "Gyasta et lac (vue de l'est)"
+  ],
+  [
+   "rockies",
+   "Drum Rockies (vue du nord)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île, Drum Rock et les Drum Rockies"
+  ],
+  [
+   "chateau",
+   "château de Drum"
+  ],
+  [
+   "rockies",
+   "Drum Rockies"
+  ],
+  [
+   "bighorn",
+   "Bighorn"
+  ],
+  [
+   "telepherique",
+   "téléphérique"
+  ],
+  [
+   "gyasta",
+   "Gyasta et lac"
+  ]
+ ],
+ "niveaux": [
+  "cœur de Bighorn",
+  "+ reste des quatre villages, port, gare basse",
+  "+ fermes isolées, tours de guet",
+  "+ château et gare haute"
+ ],
+ "differences": [
+  "Relief : cylindres à sommet plat ; Winner : montagne coupée ; Sphinx : falaise et cascade.",
+  "Architecture : château blanc à toits bleus et maisons de bois ; Germa : royaume technologique.",
+  "Monuments propres : Drum Rock, château, téléphérique."
+ ],
+ "limites": [
+  "L'échelle est celle du jeu : Drum Rock mesure 19 unités, pas 5 000 m.",
+  "La neige rose de l'époque « royaume de Sakura » n'est pas rendue : l'île est montrée enneigée en blanc.",
+  "Le château est décalé d'environ 7 unités à l'est du centre pour ne pas masquer le badge 3D."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Drum Island in One Piece » : https://wiki.sportskeeda.com/one-piece/drum-island-in-one-piece (consultée le 06/12/2026)",
+  "Sportskeeda Wiki, « Drum Rockies in One Piece » : https://wiki.sportskeeda.com/one-piece/drum-rockies-in-one-piece (consultée le 06/12/2026)"
+ ]
+}

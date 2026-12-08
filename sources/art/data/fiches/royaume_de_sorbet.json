@@ -1,0 +1,129 @@
+{
+ "nom": "Royaume de Sorbet",
+ "numero": "30",
+ "prefixe": "so",
+ "voisine": "Baterilla (South Blue)",
+ "canon": [
+  "[C] Royaume de South Blue ; on sait peu de chose de sa géographie (Sportskeeda Wiki, « Sorbet Kingdom in One Piece »).",
+  "[C] Son roi s'est retourné contre ses sujets et les a attaqués (Sportskeeda, aperçu de l'épisode 1131).",
+  "[C?] Une église où a vécu un futur roi du pays ; un palais royal (de mémoire, non vérifié).",
+  "[I] Tout le décor : collines, capitale aux maisons couleur sorbet (framboise, citron, menthe, abricot, cassis, vanille, idée tirée du nom), palais sur une colline, église à tour sans symbole religieux et maison d'enfants sur la colline ouest, villages, vignes, oliviers et pins parasols, port, phare au niveau 4.",
+  "Exclus : personnages, symboles religieux, emblèmes, inscriptions, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Capitale aux maisons couleur sorbet autour d'une fontaine",
+  "Palais clair à loggia et tours coiffées de violet sur une colline",
+  "Église à tour carrée et maison d'enfants sur la colline ouest",
+  "Vignes, oliviers et pins parasols"
+ ],
+ "palette": [
+  [
+   "Sorbets",
+   [
+    "#f2a0b4",
+    "#f6e08a",
+    "#b8e6c8"
+   ]
+  ],
+  [
+   "Sorbets 2",
+   [
+    "#f8c08a",
+    "#d8c0f0",
+    "#fbe8d8"
+   ]
+  ],
+  [
+   "Tuiles",
+   [
+    "#b85a3a",
+    "#a94d33",
+    "#c4673f"
+   ]
+  ],
+  [
+   "Campagne",
+   [
+    "#9ab85a",
+    "#8aa04a",
+    "#b0c068"
+   ]
+  ],
+  [
+   "Pierre",
+   [
+    "#c2b9a6",
+    "#d8c8a4",
+    "#e0d8c8"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "capitale",
+   "capitale couleur sorbet (vue du sud)"
+  ],
+  [
+   "palais",
+   "palais royal (vue du sud)"
+  ],
+  [
+   "eglise",
+   "église et maison d'enfants (vue du sud)"
+  ],
+  [
+   "campagne",
+   "villages et vignes (vue du sud)"
+  ],
+  [
+   "phare",
+   "phare (niveau 4, vue de l'est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "le royaume"
+  ],
+  [
+   "capitale",
+   "capitale"
+  ],
+  [
+   "palais",
+   "palais royal"
+  ],
+  [
+   "eglise",
+   "église"
+  ],
+  [
+   "campagne",
+   "campagne"
+  ],
+  [
+   "port",
+   "port"
+  ]
+ ],
+ "niveaux": [
+  "centre de la capitale, port",
+  "+ reste de la capitale et villages",
+  "+ fermes de la campagne",
+  "+ phare"
+ ],
+ "differences": [
+  "Relief : collines douces, colline du palais et colline de l'église ; Baterilla : île tropicale.",
+  "Architecture : maisons couleur sorbet à toits de tuiles, palais à loggia ; Dressrosa : ville méditerranéenne blanche et colorée sur un plateau.",
+  "Monuments propres : palais à tours violettes, église et maison d'enfants, fontaine de la capitale, phare."
+ ],
+ "limites": [
+  "Décor presque entièrement interprété [I] : les sources consultées ne décrivent pas l'île.",
+  "Une page secondaire dit le royaume « basé sur le désert » : cela paraît une confusion avec « dessert », je ne l'ai pas suivie.",
+  "Église et palais [C?] (de mémoire)."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Sorbet Kingdom in One Piece » : https://wiki.sportskeeda.com/one-piece/sorbet-kingdom-in-one-piece (consultée le 06/12/2026)",
+  "Sportskeeda, « One Piece episode 1131 preview » : https://www.sportskeeda.com/anime/one-piece-episode-1131-preview-teases-ginny-kuma-s-new-life-together-sorbet-kingdom (06/12/2026)"
+ ]
+}

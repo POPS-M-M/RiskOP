@@ -1,0 +1,129 @@
+{
+ "nom": "Shells Town",
+ "numero": "52",
+ "prefixe": "st",
+ "voisine": "Tequila Wolf, Baratie, Archipel des Gecko (carte du jeu)",
+ "canon": [
+  "[C] Île d'East Blue avec une base de la Marine, quartier général de la 153e division (daddyjim.com, « 153rd Branch »).",
+  "[C] Un mur entoure la base ; par-dessus, on voit une cour avec un poteau où un prisonnier est attaché ; la base a une tour avec un balcon en haut ; une statue du capitaine y est installée (TV Tropes, récapitulatif de l'arc Romance Dawn ; statue NON représentée).",
+  "[C?] Ville portuaire aux maisons à toits colorés, petit restaurant, port (de mémoire).",
+  "[I] Plan de la base (enceinte rectangulaire, bâtiment principal, dortoir, canons), forme de la tour, place, rues, jetées ; toits bleus et rouges et arbres ronds repris de l'aperçu 2.5D.",
+  "Exclus : personnages, la statue, emblèmes de la Marine, inscriptions, navires identifiables ; le poteau est un pieu seul, sans traverse (pas d'évocation de croix)."
+ ],
+ "signature": [
+  "Base blanche à toits bleus derrière son mur",
+  "Tour cylindrique à balcon en couronne",
+  "Cour au poteau",
+  "Ville aux toits bleus et rouges, port et jetées"
+ ],
+ "palette": [
+  [
+   "Base",
+   [
+    "#f2f0ea",
+    "#3c5f9e",
+    "#5a6a7a"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#3d64b8",
+    "#b5533c",
+    "#c8603e"
+   ]
+  ],
+  [
+   "Murs",
+   [
+    "#f2ece0",
+    "#efe4cf",
+    "#e8dcc8"
+   ]
+  ],
+  [
+   "Prés",
+   [
+    "#8ab858",
+    "#a8c06c",
+    "#7ab04c"
+   ]
+  ],
+  [
+   "Port",
+   [
+    "#4a9ab0",
+    "#c8bca4",
+    "#6a4a30"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "base",
+   "base de la Marine (vue du sud)"
+  ],
+  [
+   "tour",
+   "tour à balcon (vue du sud-ouest)"
+  ],
+  [
+   "cour",
+   "cour au poteau (vue du sud)"
+  ],
+  [
+   "ville",
+   "ville (vue du sud)"
+  ],
+  [
+   "port",
+   "port (vue du sud-est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "la ville et la base"
+  ],
+  [
+   "base",
+   "base de la Marine"
+  ],
+  [
+   "tour",
+   "tour à balcon"
+  ],
+  [
+   "cour",
+   "cour au poteau"
+  ],
+  [
+   "ville",
+   "ville"
+  ],
+  [
+   "port",
+   "port et jetées"
+  ]
+ ],
+ "niveaux": [
+  "maisons autour de la place, restaurant",
+  "+ ville",
+  "+ maisons du bord, dortoir, canons, navire",
+  "+ mur, bâtiment principal et tour de la base"
+ ],
+ "differences": [
+  "Relief : île verte et plate ; Loguetown : grande ville portuaire.",
+  "Architecture : petite ville et base de la Marine fortifiée ; Marineford : forteresse géante en croissant ; Nouveau Marineford : QG moderne.",
+  "Monument propre : la tour à balcon de la base."
+ ],
+ "limites": [
+  "La statue du capitaine, élément connu de la base, n'est pas représentée (personnage).",
+  "Plan de la base, forme de la tour, restaurant et port : [I] ou [C?].",
+  "Aucun emblème ni pavillon de la Marine : contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "TV Tropes, « Recap / One Piece Romance Dawn Arc » : https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/OnePieceRomanceDawnArc (consultée le 07/12/2026)",
+  "daddyjim.com, « 153rd Branch » : https://daddyjim.com/one-piece/group/153rd-Branch (consultée le 07/12/2026)"
+ ]
+}

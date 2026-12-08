@@ -185,9 +185,11 @@ function w3Rings(G,rc,oc,owned){
     const P=(t,r,k)=>[Math.cos(t)*r*k,Math.sin(t)*r*k,z],c=(a,col)=>[col[0],col[1],col[2],a];
     const up=[0,0,1];for(const [A,B,C] of [[[t0,r0,k0,a0,c0],[t0,r0,k1,a1,c1],[t1,r1,k1,a1,c1]],[[t0,r0,k0,a0,c0],[t1,r1,k1,a1,c1],[t1,r1,k0,a0,c0]]])
       for(const v of [A,B,C]){G.P.push(...P(v[0],v[1],v[2]));G.N.push(0,0,1);G.Cl.push(...c(v[3],v[4]));G.Tw.push(0);}}};
+  if(!(typeof EAU!=='undefined'&&EAU.on)){   /* bas-fond, écume et liseré peints : remplacés par l'eau rendue (78-eau.js) */
   ring(1.0,1.3,.62,0,[.66,.95,.93],[.5,.88,.9],.015);
   ring(.985,1.08,.95,0,[1,1,1],[1,1,1],.03);
   ring(1.19,1.215,.5,.5,[1,.93,.7],[1,.93,.7],.035);
+  }
   if(owned){ring(.97,1.07,.96,.96,oc,oc,.05);       /* liseré net à la côte */
     ring(1.07,1.38,.62,0,oc,oc,.045);}          /* halo dans l'eau : on reconnaît ses îles de loin */
 }
@@ -322,12 +324,53 @@ function w3Bake(M,t){
 /* ---------- WebGL ---------- */
 const W3_VS='attribute vec3 p;attribute vec4 c;uniform vec3 eye,cr,cu,cf,off;uniform vec4 P;varying vec4 vc;varying float vz;varying vec3 wp;'
  +'void main(){vec3 q=p+off,d=q-eye;float x=dot(d,cr),y=dot(d,cu),z=dot(d,cf);gl_Position=vec4(x*P.x,y*P.y,(z*(P.w+P.z)-2.*P.w*P.z)/(P.w-P.z),z);vc=c;vz=z;wp=q;}';
-const W3_FS='precision mediump float;varying vec4 vc;varying float vz;varying vec3 wp;uniform vec3 fogc;uniform float fogd;'
- +'void main(){float f=clamp((vz-fogd)/(fogd*1.6),0.,.7);vec3 col=mix(vc.rgb,fogc,f);gl_FragColor=vec4(col*vc.a,vc.a);}';
-const W3_SFS='precision mediump float;varying vec4 vc;varying float vz;varying vec3 wp;uniform sampler2D SEA;uniform vec3 fogc;uniform float fogd,T;uniform vec3 eye;'
- +'void main(){vec2 uv=clamp(wp.xy/vec2(1400.,860.),0.,1.);vec3 c=texture2D(SEA,uv).rgb;'
- +'float w=sin(wp.x*.33+T*.9+sin(wp.y*.21+T*.4)*1.7)*sin(wp.y*.29-T*.7+sin(wp.x*.17)*1.3);float g=smoothstep(.82,1.,w);float w2=sin(wp.x*.9-T*1.3)*sin(wp.y*.8+T*1.1);g+=smoothstep(.93,1.,w2)*.6;'
- +'c+=vec3(.55,.8,.85)*g*.20;c*=.97+.03*w;float f=clamp((vz-fogd)/(fogd*1.9),0.,.8);c=mix(c,fogc,f);gl_FragColor=vec4(c,1.);}';
+/* carte vivante : ombres de nuages qui glissent sur la mer et les îles (bruit de valeur, deux octaves, vent d'ouest) ; T figé si mouvement réduit */
+const W3_NUAGE='float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'
+ +'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}'
+ +'float ombre(vec3 q,float t){vec2 p=q.xy/150.+vec2(-t*.045,-t*.012);float n=vn(p)*.65+vn(p*2.3+7.1)*.35;return smoothstep(.56,.74,n)*.24;}';
+const W3_FS='precision mediump float;varying vec4 vc;varying float vz;varying vec3 wp;uniform vec3 fogc;uniform float fogd,T;'+W3_NUAGE
+ +'void main(){float f=clamp((vz-fogd)/(fogd*1.6),0.,.7);vec3 col=vc.rgb*(1.-ombre(wp,T));col=mix(col,fogc,f);gl_FragColor=vec4(col*vc.a,vc.a);}';
+/* mer refaite (08/12/2026) d'après le canon : [C] Calm Belts sans vent, sans vagues ni courants, nids des Rois des mers ;
+   [C] Grand Line au temps et aux courants imprévisibles (grains, tempêtes soudaines), eaux plus stables près des îles ;
+   [C] Reverse Mountain : l'eau des quatre Blues monte vers elle (One Piece Wiki « Calm Belt », « Grand Line », « Red Line »).
+   [I] couleurs, force des vagues par mer (Blues < Paradise < Nouveau Monde), forme des ombres des Rois des mers, tracé des courants.
+   Vagues : somme d'ondes avec pente analytique → reflets du ciel (Fresnel) et du soleil, moutons d'écume sur les crêtes,
+   ressac qui avance vers les côtes (distance à la côte DF, calculée une fois depuis le contour 3D de chaque île). */
+const W3_SFS='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n'
+ +'varying vec4 vc;varying float vz;varying vec3 wp;uniform sampler2D SEA,DF;uniform vec3 fogc,eye,sun;uniform float fogd,T,dfOk;'+W3_NUAGE
+ +'vec2 G;float Hh,Ha,W;void onde(vec2 d,float f,float s,float a,vec2 m){float ph=dot(d,m)*f+T*s+W*3.;Hh+=a*sin(ph);Ha+=a;G+=a*f*cos(ph)*d;}'
+ +'void main(){vec2 m=wp.xy;'
+ /* zones : Calm Belts (y 290–335 et 550–595), Grand Line entre les deux, Nouveau Monde à l'ouest de la Red Line (x 700) */
+ +'float belt=max(smoothstep(284.,296.,m.y)*(1.-smoothstep(329.,341.,m.y)),smoothstep(544.,556.,m.y)*(1.-smoothstep(589.,601.,m.y)));'
+ +'float gL=smoothstep(333.,347.,m.y)*(1.-smoothstep(538.,552.,m.y));float west=1.-smoothstep(690.,710.,m.x);float nw=gL*west;'
+ +'float d=40.;vec2 uv=m/vec2(1400.,860.);if(dfOk>.5&&uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.)d=texture2D(DF,uv).r*40.;'
+ /* grains de la Grand Line : zones de gros temps qui dérivent vite et changent de forme */
+ +'float st=smoothstep(.62,.8,vn(m/95.+vec2(T*.05,-T*.03))*.7+vn(m/40.-vec2(T*.09,T*.02))*.3)*gL;'
+ +'float near=smoothstep(4.,30.,d);'
+ +'float rough=(mix(.45,1.,gL)+.4*nw+1.1*st)*(1.-belt)*mix(.55,1.,near);'
+ +'G=vec2(0.);Hh=0.;Ha=0.;W=vn(m*.045+vec2(T*.03,0.));float lod=1.-smoothstep(160.,900.,vz);'
+ +'onde(vec2(.8,.6),.33,1.1,.5,m);onde(vec2(-.42,.91),.52,1.5,.32,m);onde(vec2(.96,-.28),.88,2.1,.2,m);onde(vec2(.28,.96),1.5,2.9,.12*lod,m);onde(vec2(-.9,.43),2.3,3.6,.07*lod,m);'
+ +'float cr=Hh/Ha;G*=rough*.42;'
+ +'vec2 mr=m*.06+vec2(T*.02,0.);G+=vec2(vn(mr)-vn(mr+vec2(.7,0.)),vn(mr)-vn(mr+vec2(0.,.7)))*.06*belt;'   /* mer d'huile : à peine de longues rides */
+ +'vec3 n=normalize(vec3(-G,1.)),v=normalize(eye-wp);float fr=pow(1.-max(dot(n,v),0.),4.);'
+ /* couleur profonde par mer */
+ +'float east=1.-west,north=1.-smoothstep(284.,296.,m.y),south=smoothstep(589.,601.,m.y);'
+ +'vec3 deep=vec3(.10,.58,.84)*east*north+vec3(.09,.50,.78)*west*north+vec3(.09,.54,.80)*west*south+vec3(.09,.56,.82)*east*south;'
+ +'deep+=gL*mix(vec3(.06,.47,.78),vec3(.05,.37,.68),west);deep=mix(deep,vec3(.11,.40,.50),belt);deep=mix(deep,vec3(.05,.25,.42),st*.55);'
+ +'vec3 c=mix(deep,vec3(.24,.76,.86),(1.-smoothstep(0.,13.,d))*.75);c=mix(c,vec3(.45,.86,.84),(1.-smoothstep(0.,3.,d))*.5);'
+ +'c*=.94+.12*cr*min(rough,1.)*lod;'
+ +'vec3 sky=mix(vec3(.72,.88,.96),vec3(.55,.62,.68),st);c=mix(c,sky,fr*(.4+.45*belt)+belt*.12);'
+ +'vec3 hv=normalize(sun+v);c+=vec3(1.,.96,.86)*pow(max(dot(n,hv),0.),mix(90.,400.,belt))*mix(.55,1.1,belt);'
+ /* moutons d'écume sur les crêtes (pas dans les Calm Belts) */
+ +'float cap=smoothstep(.72,.95,cr+(vn(vec2(m.x*.35+T*.5,m.y*.12))-.5)*.6)*smoothstep(1.,1.6,rough)*lod;c=mix(c,vec3(.95,.98,1.),cap*.5);'
+ /* ressac : rouleaux d'écume qui avancent vers la côte */
+ +'float sb=sin(d*.85-T*1.7+vn(m*.07)*5.);float surf=smoothstep(.8,1.,sb)*(1.-smoothstep(1.,10.,d))*(1.-belt*.8);c=mix(c,vec3(.97,.99,1.),surf*.38);'
+ /* courants des quatre Blues qui longent la Red Line vers Reverse Mountain (700, 445) */
+ +'float rlx=abs(m.x-700.);float cu=(1.-gL)*(1.-belt)*smoothstep(17.,24.,rlx)*(1.-smoothstep(40.,70.,rlx));'
+ +'float fl=sin(abs(m.y-445.)*.3+T*2.2+vn(m*.08)*4.);c+=vec3(.6,.85,.95)*smoothstep(.9,1.,fl)*smoothstep(.45,.7,vn(vec2(m.x*.2,m.y*.03-T*.1)))*cu*.22;'
+ /* ombres des Rois des mers sous les Calm Belts : longues silhouettes sombres qui glissent */
+ +'float sk=vn(vec2(m.x/38.-T*.04,m.y/9.)+17.)*vn(vec2(m.x/70.+T*.02,m.y/14.)+3.);c*=1.-smoothstep(.42,.52,sk)*belt*.5;'
+ +'c*=1.-ombre(wp,T);float f=clamp((vz-fogd)/(fogd*1.9),0.,.8);c=mix(c,fogc,f);gl_FragColor=vec4(c,1.);}';
 function w3Init(){
   if(W3.gl||W3.fail)return W3.gl;
   try{
@@ -349,6 +392,15 @@ function w3Init(){
   }catch(err){W3.fail=String(err&&err.message||err);}
   return W3.gl;
 }
+/* distance à la côte (unités de carte, 0–40) sur la grille de la carte, depuis le contour 3D de chaque île (rc) : refaite quand des îles arrivent */
+function w3DF(){
+  const n=W3.models.size;if(W3.dfN===n||n<terrs.length*.9)return;W3.dfN=n;const gl=W3.gl,w=700,h=430,D=new Uint8Array(w*h).fill(255);
+  for(const t of terrs){const m=W3.models.get(t.id);const rc=m&&m.rc?m.rc:(()=>t.rad);const R=t.rad*1.6+42;
+    const x0=Math.max(0,Math.floor((t.x-R)/2)),x1=Math.min(w-1,Math.ceil((t.x+R)/2)),y0=Math.max(0,Math.floor((t.y-R)/2)),y1=Math.min(h-1,Math.ceil((t.y+R)/2));
+    for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){const dx=gx*2+1-t.x,dy=gy*2+1-t.y,r=Math.hypot(dx,dy),dd=r-rc(Math.atan2(dy,dx)),v=Math.max(0,Math.min(255,Math.round(dd/40*255))),k=gy*w+gx;if(v<D[k])D[k]=v;}}
+  if(!W3.dfTex)W3.dfTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,W3.dfTex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,w,h,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,D);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);}
 /* modèle d'une île : construit, éclairé puis envoyé au GPU (une île à la fois, hors du chemin de dessin) */
 function w3Upload(t,key){
   const gl=W3.gl,t0=performance.now(),M=w3BuildIsland(t),B=w3Bake(M,t),old=W3.models.get(t.id);
@@ -371,11 +423,16 @@ function w3Draw(c,now){
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.62,.86,.92,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.disable(gl.BLEND);gl.depthMask(true);
   const near=c.near||20,far=c.far||Math.max(6000,c.D*6),fog=[.62,.86,.92],fd=c.fogD||c.D*1.8;   /* near, far, fogD : réglés par la caméra de combat rapprochée (sinon valeurs d'origine) */
-  const setU=(pr)=>{const u=n=>gl.getUniformLocation(pr,n);gl.uniform3fv(u('eye'),c.eye);gl.uniform3fv(u('cr'),c.r);gl.uniform3fv(u('cu'),c.u);gl.uniform3fv(u('cf'),c.f);gl.uniform4f(u('P'),1/c.tx,1/c.ty,near,far);gl.uniform3fv(u('fogc'),fog);gl.uniform1f(u('fogd'),fd);return u;};
+  W3.T=REDUCE?0:now/1000;   /* temps des animations d'ambiance (mer, ombres de nuages, mouettes) : figé si mouvement réduit */
+  const setU=(pr)=>{const u=n=>gl.getUniformLocation(pr,n);gl.uniform3fv(u('eye'),c.eye);gl.uniform3fv(u('cr'),c.r);gl.uniform3fv(u('cu'),c.u);gl.uniform3fv(u('cf'),c.f);gl.uniform4f(u('P'),1/c.tx,1/c.ty,near,far);gl.uniform3fv(u('fogc'),fog);gl.uniform1f(u('fogd'),fd);gl.uniform1f(u('T'),W3.T);return u;};
   const bind=(pr,buf)=>{gl.bindBuffer(gl.ARRAY_BUFFER,buf);const lp=gl.getAttribLocation(pr,'p'),lc=gl.getAttribLocation(pr,'c');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,4,gl.FLOAT,false,28,12);};
-  /* mer */
-  let pr=W3.pS;gl.useProgram(pr);let u=setU(pr);gl.uniform3f(u('off'),0,0,0);gl.uniform1f(u('T'),now/1000);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,W3.seaTex);gl.uniform1i(u('SEA'),0);
+  /* mer : rendu d'eau (78-eau.js) si disponible, sinon la mer peinte */
+  let pr=W3.pS,u;w3DF();
+  if(!(typeof eauDraw==='function'&&eauDraw(c,near,far,fog,fd))){
+  pr=W3.pS;gl.useProgram(pr);u=setU(pr);gl.uniform3f(u('off'),0,0,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,W3.seaTex);gl.uniform1i(u('SEA'),0);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,W3.dfTex||W3.seaTex);gl.uniform1i(u('DF'),1);gl.uniform1f(u('dfOk'),W3.dfTex?1:0);gl.uniform3fv(u('sun'),R3_SUN);gl.activeTexture(gl.TEXTURE0);
   bind(pr,W3.seaBuf);gl.drawArrays(gl.TRIANGLES,0,6);
+  }
   /* îles : opaque, puis translucide (écume, bas-fond, liseré) */
   pr=W3.pI;gl.useProgram(pr);u=setU(pr);let tris=0;const offL=u('off');
   /* îles hors champ : non dessinées (grand gain en gros plan) */

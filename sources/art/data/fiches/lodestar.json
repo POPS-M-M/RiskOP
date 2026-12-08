@@ -1,0 +1,128 @@
+{
+ "nom": "Lodestar",
+ "numero": "25",
+ "prefixe": "ls",
+ "voisine": "Laugh Tale, Egghead et Punk Hazard (routes de la carte)",
+ "canon": [
+  "[C] Dernière île du Nouveau Monde que le Log Pose peut indiquer, avant-dernière île de Grand Line ; toutes les routes de Grand Line y convergent (OP Fanpage, « Lodestar Island Mystery »).",
+  "[C] L'équipage de Roger fut le premier connu à l'atteindre, il y a 39 ans ; au-delà se trouve une île que le Log Pose ne capte pas (même source ; Sportskeeda).",
+  "[C] L'œuvre ne montre pas le décor de l'île : relief, ville et monuments ne sont pas connus (aucune description trouvée dans les sources consultées).",
+  "[I] Tout le décor est une interprétation : île « pierre d'aimant » (lodestar ↔ lodestone) avec un piton de magnétite sombre veiné de rouille, mines, ville d'escale pour les équipages, place à rose des vents, observatoire tourné vers le large au niveau 4, forêt de pins.",
+  "Exclus : personnages, Jolly Roger, inscriptions, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Piton de magnétite noir hérissé d'aiguilles, veines de rouille",
+  "Mines et wagonnets au pied du piton",
+  "Place à rose des vents au cœur de la ville d'escale",
+  "Observatoire à lunette sur le cap ouest"
+ ],
+ "palette": [
+  [
+   "Magnétite",
+   [
+    "#34363c",
+    "#4a4c54",
+    "#a0522d"
+   ]
+  ],
+  [
+   "Ville",
+   [
+    "#efe1c2",
+    "#e7c991",
+    "#c8a27a"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#b5533c",
+    "#5a6470",
+    "#2e8a9a"
+   ]
+  ],
+  [
+   "Forêt",
+   [
+    "#24583c",
+    "#3e7a4a",
+    "#4a7a40"
+   ]
+  ],
+  [
+   "Sol",
+   [
+    "#c8b890",
+    "#a8a078",
+    "#b8ae98"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "piton",
+   "piton de magnétite (vue du sud-est)"
+  ],
+  [
+   "place",
+   "place à rose des vents (vue du sud)"
+  ],
+  [
+   "port",
+   "port (vue du sud)"
+  ],
+  [
+   "mines",
+   "mines (vue du sud)"
+  ],
+  [
+   "observatoire",
+   "observatoire du cap (niveau 4, vue de l'ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et son piton"
+  ],
+  [
+   "piton",
+   "piton de magnétite"
+  ],
+  [
+   "place",
+   "place à rose des vents"
+  ],
+  [
+   "port",
+   "port d'escale"
+  ],
+  [
+   "observatoire",
+   "observatoire du cap"
+  ],
+  [
+   "mines",
+   "mines"
+  ]
+ ],
+ "niveaux": [
+  "place, centre-ville, port",
+  "+ deuxième couronne de la ville",
+  "+ faubourgs et cabanes de mineurs dans la forêt",
+  "+ observatoire du cap"
+ ],
+ "differences": [
+  "Relief : piton noir unique au nord-est au-dessus d'une ville en couronne ; Laugh Tale : île montagneuse ; Punk Hazard : moitié feu, moitié glace.",
+  "Architecture : maisons d'escale colorées autour d'une place ronde ; Egghead : bâtiments futuristes.",
+  "Monuments propres : piton de magnétite, mines, rose des vents, observatoire."
+ ],
+ "limites": [
+  "Décor entièrement interprété [I] : l'œuvre ne montre pas Lodestar ; le choix d'une île magnétique vient seulement du nom (lodestone = pierre d'aimant).",
+  "La page « Lodestar Island » du One Piece Wiki n'a pas pu être lue ; sources secondaires seulement."
+ ],
+ "sources": [
+  "OP Fanpage, « Lodestar Island Mystery – The Log Pose Endpoint » : https://opfanpage.com/lodestar-island-mystery-the-log-pose-endpoint (consultée le 06/12/2026)",
+  "Sportskeeda, « The Lodestar Island is just as important in One Piece as Laugh Tale » : https://sportskeeda.com/anime/the-lodestar-island-just-important-one-piece-laugh-tale (06/12/2026)"
+ ]
+}

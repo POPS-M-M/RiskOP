@@ -1,0 +1,128 @@
+{
+ "nom": "Long Ring Long Land",
+ "numero": "51",
+ "prefixe": "ll",
+ "voisine": "Île de Karakuri, Water 7, Skypiea (carte du jeu)",
+ "canon": [
+  "[C] Chaîne de dix îles disposées en anneau, avec un chemin entre les îles qui n'émerge qu'une fois par an ; les dix îles forment en réalité une seule grande île (One Piece Wiki).",
+  "[C] « Les grandes plaines de cette île » ; animaux très longs, comme un cheval au long cou (One Piece Wiki ; animaux non représentés).",
+  "[C?] Maison perchée au sommet d'un très long poteau ; campement d'un équipage pirate et terrain de jeux ; arbres très hauts et minces (de mémoire).",
+  "[I] Taille et forme des îles, gués de sable, lagon central, yourtes, abris, piste ovale, peupliers, herbes hautes.",
+  "Exclus : personnages, animaux, emblèmes, pavillons, inscriptions."
+ ],
+ "signature": [
+  "Anneau de dix îles allongées autour d'un lagon",
+  "Gués de sable entre les îles",
+  "Maison perchée au sommet d'un très long poteau",
+  "Plaines à hautes herbes et peupliers élancés, campement et piste"
+ ],
+ "palette": [
+  [
+   "Plaines",
+   [
+    "#9ac460",
+    "#b4cc70",
+    "#a8b860"
+   ]
+  ],
+  [
+   "Gués et plages",
+   [
+    "#e8d8a8",
+    "#ecdcac",
+    "#d8c8a0"
+   ]
+  ],
+  [
+   "Lagon",
+   [
+    "#6ab4b0",
+    "#8ac4bc",
+    "#3d64b8"
+   ]
+  ],
+  [
+   "Poteau",
+   [
+    "#9a7a4a",
+    "#a8845a",
+    "#c8b070"
+   ]
+  ],
+  [
+   "Yourtes",
+   [
+    "#e8dcc4",
+    "#b89a6a",
+    "#c84a3a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "poteau",
+   "maison-poteau (vue du sud-ouest)"
+  ],
+  [
+   "anneau",
+   "anneau d'îles (vue du sud)"
+  ],
+  [
+   "campement",
+   "campement et piste (vue du sud)"
+  ],
+  [
+   "yourtes",
+   "yourtes (vue du sud)"
+  ],
+  [
+   "gue",
+   "gué (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'anneau de dix îles"
+  ],
+  [
+   "poteau",
+   "maison-poteau"
+  ],
+  [
+   "anneau",
+   "anneau et lagon"
+  ],
+  [
+   "campement",
+   "campement et piste"
+  ],
+  [
+   "yourtes",
+   "yourtes"
+  ],
+  [
+   "gue",
+   "gué entre deux îles"
+  ]
+ ],
+ "niveaux": [
+  "tentes et yourtes centrales",
+  "+ tentes et yourtes autour",
+  "+ abris de pâtres des autres îles",
+  "+ maison-poteau"
+ ],
+ "differences": [
+  "Relief : anneau d'îles plates ; Enies Lobby : anneau autour d'un gouffre ; Sabaody : archipel de mangroves.",
+  "Architecture : nomade (yourtes, tentes) ; Loguetown : ville.",
+  "Monument propre : la maison au sommet du poteau."
+ ],
+ "limites": [
+  "Le chemin qui n'émerge qu'une fois par an est montré émergé (gués de sable) [I].",
+  "Les animaux très longs, trait marquant de l'île, ne sont pas représentés (animaux exclus).",
+  "Maison-poteau et campement : de mémoire [C?] ; leur aspect et tout le reste du décor : [I]. Contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "One Piece Wiki, « Long Ring Long Land » : https://onepiece.fandom.com/wiki/Long_Ring_Long_Land (consultée le 06/12/2026)"
+ ]
+}

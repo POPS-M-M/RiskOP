@@ -1,0 +1,126 @@
+{
+ "nom": "Baterilla",
+ "numero": "53",
+ "prefixe": "bt",
+ "voisine": "Royaume de Sorbet, Rusukaina, Marineford (carte du jeu)",
+ "canon": [
+  "[C] Île de South Blue (One Piece Wiki).",
+  "[C] On y voit des palmiers et des cabanes de plage, comme une île tropicale réelle ; « on sait peu de chose d'autre sur cette île » (One Piece Wiki).",
+  "[I] Tout le reste : lagon et pontons, village de cabanes sur pilotis, paillotes, hangars de pêche, colline verte et maison blanche isolée (monument), cocoteraies, fleurs.",
+  "Exclus : personnages, emblèmes, inscriptions, navires identifiables ; la fouille de l'île par le Gouvernement n'est pas montrée."
+ ],
+ "signature": [
+  "Île tropicale couverte de palmiers",
+  "Village de cabanes sur pilotis et paillotes de plage",
+  "Lagon turquoise et pontons",
+  "Maison blanche isolée sur la colline"
+ ],
+ "palette": [
+  [
+   "Herbe",
+   [
+    "#7cc050",
+    "#94c860",
+    "#5aa040"
+   ]
+  ],
+  [
+   "Plage",
+   [
+    "#f4e4b4",
+    "#ead8a4",
+    "#c8a860"
+   ]
+  ],
+  [
+   "Lagon",
+   [
+    "#4ac0c8",
+    "#6ad0d0",
+    "#3d64b8"
+   ]
+  ],
+  [
+   "Cabanes",
+   [
+    "#8a5a36",
+    "#7a4e2e",
+    "#c8a860"
+   ]
+  ],
+  [
+   "Maison",
+   [
+    "#f3ede0",
+    "#2f7a8a",
+    "#f05a8a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "maison",
+   "maison de la colline (vue du sud)"
+  ],
+  [
+   "village",
+   "village de cabanes (vue du sud)"
+  ],
+  [
+   "lagon",
+   "lagon (vue du sud)"
+  ],
+  [
+   "plage",
+   "plage (vue du sud)"
+  ],
+  [
+   "colline",
+   "colline (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île tropicale"
+  ],
+  [
+   "maison",
+   "maison blanche de la colline"
+  ],
+  [
+   "village",
+   "village de cabanes"
+  ],
+  [
+   "lagon",
+   "lagon et pontons"
+  ],
+  [
+   "plage",
+   "plage et paillotes"
+  ],
+  [
+   "colline",
+   "colline"
+  ]
+ ],
+ "niveaux": [
+  "cabanes du cœur du village",
+  "+ cabanes et hangars autour",
+  "+ cabanes éparses et paillotes",
+  "+ maison blanche de la colline"
+ ],
+ "differences": [
+  "Relief : île tropicale basse et colline ; Baratie : lagon à îlots ; Archipel des Konomi : mandariniers.",
+  "Architecture : cabanes et paillotes ; Shells Town : ville et base.",
+  "Monument propre : la maison blanche de la colline [I]."
+ ],
+ "limites": [
+  "La source ne montre presque rien de l'île : seuls les palmiers, les cabanes de plage et la mer du Sud sont [C] ; tout le reste est [I], dont la maison de la colline.",
+  "Contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "One Piece Wiki, « Baterilla » : https://onepiece.fandom.com/wiki/Baterilla (consultée le 07/12/2026)"
+ ]
+}

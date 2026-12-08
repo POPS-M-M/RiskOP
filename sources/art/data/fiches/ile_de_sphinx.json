@@ -1,0 +1,130 @@
+{
+ "nom": "Île de Sphinx",
+ "numero": "35",
+ "prefixe": "sp",
+ "voisine": "Pays des Wa, Onigashima, Nouveau Marineford (carte du jeu)",
+ "canon": [
+  "[C] Île natale de Barbe Blanche dans le Nouveau Monde, longtemps très pauvre et pillée à répétition par les pirates ; il y a envoyé tout son trésor et l'île est aujourd'hui prospère (ComicBook.com).",
+  "[C] « Un petit village paisible, caché derrière une cascade », où Marco exerce la médecine (DaddyJim, ép. 890).",
+  "[C] Des constructions en ruine visibles du rivage ; un quartier désert, ajout de l'anime (DaddyJim, ép. 890).",
+  "[C?] Le cabinet du médecin : l'œuvre dit que Marco soigne au village, sans décrire de bâtiment ; cabinet [I].",
+  "[I] Plateau rocheux et falaise d'où tombe la cascade, rivière, champs et vergers (prospérité), port, phare.",
+  "Exclus : personnages, animaux identifiables (aucun sphinx ni créature), emblèmes, inscriptions, tombes de personnages, navires identifiables."
+ ],
+ "signature": [
+  "Haute falaise et cascade derrière le village",
+  "Village aux maisons enduites et tuiles rouges",
+  "Quartier de maisons en ruine sans toit",
+  "Champs en lanières et vergers",
+  "Phare sur le cap du plateau"
+ ],
+ "palette": [
+  [
+   "Falaise",
+   [
+    "#a08a70",
+    "#8a7660",
+    "#7c9a4e"
+   ]
+  ],
+  [
+   "Village",
+   [
+    "#efdcb4",
+    "#ead39a",
+    "#b85a3a"
+   ]
+  ],
+  [
+   "Champs",
+   [
+    "#9ab05a",
+    "#c4b45c",
+    "#7e9e4a"
+   ]
+  ],
+  [
+   "Ruines",
+   [
+    "#a9a79c",
+    "#8d8b82",
+    "#a89a7c"
+   ]
+  ],
+  [
+   "Eau",
+   [
+    "#5aa8c0",
+    "#e8f4f8",
+    "#9cc8d8"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "cascade",
+   "cascade (vue du sud)"
+  ],
+  [
+   "village",
+   "village (vue du sud)"
+  ],
+  [
+   "ruines",
+   "quartier en ruine (vue du sud)"
+  ],
+  [
+   "plateau",
+   "plateau (vue du nord)"
+  ],
+  [
+   "phare",
+   "phare (niveau 4, vue de l'ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île, sa falaise et sa cascade"
+  ],
+  [
+   "cascade",
+   "cascade et village"
+  ],
+  [
+   "village",
+   "village"
+  ],
+  [
+   "ruines",
+   "quartier en ruine"
+  ],
+  [
+   "plateau",
+   "plateau"
+  ],
+  [
+   "phare",
+   "phare"
+  ]
+ ],
+ "niveaux": [
+  "centre du village, cabinet du médecin",
+  "+ reste du village, port",
+  "+ fermes, quartier en ruine",
+  "+ phare"
+ ],
+ "differences": [
+  "Relief : plateau et falaise droite avec cascade ; Winner : montagne coupée ; Drum : montagnes enneigées.",
+  "Architecture : maisons enduites à tuiles ; Thriller Bark : gothique sombre.",
+  "Monuments propres : la cascade devant le village, le quartier en ruine."
+ ],
+ "limites": [
+  "Les sources consultées ne décrivent que la cascade, le village et des ruines : relief, champs, port et phare sont [I].",
+  "Le sphinx (animal de compagnie) et les tombes ne sont pas montrés (exclus)."
+ ],
+ "sources": [
+  "DaddyJim, « Épisode 890 » : https://daddyjim.com/one-piece/episode/Episode-890 (consultée le 06/12/2026)",
+  "ComicBook.com, « One Piece anime : Whitebeard's treasure / home island » : https://comicbook.com/anime/news/one-piece-anime-whitebeard-treasure-home-island (consultée le 06/12/2026)"
+ ]
+}

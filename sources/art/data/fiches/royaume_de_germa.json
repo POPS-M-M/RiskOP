@@ -1,0 +1,131 @@
+{
+ "nom": "Royaume de Germa",
+ "numero": "37",
+ "prefixe": "gm",
+ "voisine": "La Ruche, Île de Kuraigana, Flevance (carte du jeu)",
+ "canon": [
+  "[C] « Une nation sans sol » : le territoire est fait de plateformes à garde-corps bâties sur les coquilles d'escargots géants ; les navires se déplacent seuls et s'assemblent pour donner au royaume sa « forme correcte », dont la taille change avec le nombre de navires (Sportskeeda).",
+  "[C] Mâts et voiles sont abaissés pour que les bâtiments se raccordent.",
+  "[C] Le château royal est le repère central autour duquel les autres bâtiments s'assemblent ; il repose sur 36 plateformes.",
+  "[C] Bâtiments d'allure de châteaux : tours, tourelles, donjons, murs arrondis, flèches coniques ; brique ; quelques salles de métal et laboratoires futuristes.",
+  "[C] Ancienne capitale de l'empire de Germa (North Blue) ; aujourd'hui dans le Nouveau Monde.",
+  "[I] Disposition en nid d'abeille, nombre de plateformes (35 + celle du château), passerelles, casernes, couleurs ; les 36 plateformes du château sont rendues par une seule grande plateforme ronde.",
+  "Exclus : personnages, animaux identifiables (aucun escargot visible : seule la spirale des coquilles affleure), emblèmes (aucun « 66 »), inscriptions, navires identifiables."
+ ],
+ "signature": [
+  "Plateformes rondes à garde-corps séparées par la mer",
+  "Château de brique à murs arrondis et flèches rouges",
+  "Bâtiments de brique à tourelles et flèches coniques",
+  "Laboratoires de métal à coupoles",
+  "Mâts couchés et voiles ferlées"
+ ],
+ "palette": [
+  [
+   "Brique",
+   [
+    "#a8583e",
+    "#9a4e36",
+    "#b6684a"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#b0302a",
+    "#9c2a26",
+    "#c23c30"
+   ]
+  ],
+  [
+   "Métal",
+   [
+    "#8a9aaa",
+    "#7a8a9c",
+    "#a2b0bc"
+   ]
+  ],
+  [
+   "Coquilles",
+   [
+    "#8a6a4a",
+    "#c8a878",
+    "#6e5238"
+   ]
+  ],
+  [
+   "Ponts",
+   [
+    "#9a8670",
+    "#3c3e46",
+    "#ece4d0"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "chateau",
+   "château royal (niveau 4, vue du sud)"
+  ],
+  [
+   "plateformes",
+   "plateformes de ville (vue du sud)"
+  ],
+  [
+   "labo",
+   "laboratoires (vue du nord)"
+  ],
+  [
+   "mats",
+   "mâts abaissés (vue du nord)"
+  ],
+  [
+   "passerelles",
+   "passerelles (vue de l'est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "le royaume assemblé"
+  ],
+  [
+   "chateau",
+   "château royal"
+  ],
+  [
+   "plateformes",
+   "plateformes de ville"
+  ],
+  [
+   "labo",
+   "laboratoires"
+  ],
+  [
+   "mats",
+   "mâts abaissés"
+  ],
+  [
+   "passerelles",
+   "passerelles"
+  ]
+ ],
+ "niveaux": [
+  "plateformes proches du château",
+  "+ plateformes intermédiaires",
+  "+ plateformes du bord, mâts abaissés",
+  "+ château royal"
+ ],
+ "differences": [
+  "Relief : aucun sol, plateformes sur la mer ; Thriller Bark : navire-île à rempart ; Water 7 : ville sur l'eau à canaux.",
+  "Architecture : brique et flèches rouges, labos de métal ; Drum : pierre blanche et toits bleus.",
+  "Monuments propres : château central et plateformes à garde-corps."
+ ],
+ "limites": [
+  "Le royaume est un navire (flotte) : aucune coque identifiable n'est reprise, seules des plateformes rondes sur coquilles [C/I].",
+  "Les escargots géants ne sont pas montrés (animal identifiable) : seule la spirale de leur coquille affleure au ras de l'eau.",
+  "Les plateformes ne remplissent pas tout le contour : le contour, les zones de clic et les coordonnées du jeu restent inchangés."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Germa Kingdom in One Piece » : https://wiki.sportskeeda.com/one-piece/germa-kingdom-in-one-piece (consultée le 06/12/2026)"
+ ]
+}

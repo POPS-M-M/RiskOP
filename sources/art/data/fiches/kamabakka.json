@@ -1,0 +1,148 @@
+{
+ "nom": "Royaume de Kamabakka",
+ "numero": "19",
+ "prefixe": "km",
+ "voisine": "Archipel des Sabaody (maisons pastel) et Ohara (village autour d'un monument)",
+ "canon": [
+  "[C] Île Momoiro (« rose pêche » en japonais), dans Paradise, près du royaume de Lulusia ; « remplie d'animaux et de plantes roses » ; siège du royaume de Kamabakka, dont Ivankov est la « reine » (One Piece Wiki, « Momoiro Island », chap. 904, épisode 880).",
+  "[C] Après la destruction de Baltigo, l'Armée révolutionnaire y a installé sa base ; Dragon y a réuni ses commandants (chap. 904).",
+  "[C] « Pays rose bonbon », « où tout est rose et à froufrous » ; animaux roses à crinière blonde (résumé de l'épisode 419, daddyjim.com).",
+  "[C?] Palais royal du royaume : cité seulement dans un passage non canonique du wiki, architecture non décrite.",
+  "[I] Palais à coupole et tours en bulbe surmonté d'un cœur doré sur une colline au nord ; village de cottages à toits festonnés et volants blancs, fenêtres en cœur ; théâtre en plein air ; lagon rose ; champs de fleurs ; base révolutionnaire grise et sobre au niveau 4 ; port au sud.",
+  "Exclus : personnages, animaux (même génériques), emblème de l'Armée révolutionnaire, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Île entièrement rose : forêt d'arbres roses, palmiers roses",
+  "Palais rose à coupole et tours en bulbe, cœur doré",
+  "Village de cottages à volants de dentelle autour d'une allée",
+  "Théâtre en plein air à l'arche festonnée",
+  "Base révolutionnaire grise (niveau 4)"
+ ],
+ "palette": [
+  [
+   "Feuillage rose",
+   [
+    "#f070b0",
+    "#f890c8",
+    "#e05aa0"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#e0509a",
+    "#c8408a",
+    "#a85ac8"
+   ]
+  ],
+  [
+   "Murs",
+   [
+    "#fff0f6",
+    "#ffe0ee",
+    "#fff8e8"
+   ]
+  ],
+  [
+   "Or",
+   [
+    "#f0c040",
+    "#ffd860",
+    "#e0a830"
+   ]
+  ],
+  [
+   "Sol",
+   [
+    "#f0c4d6",
+    "#c890a8",
+    "#fbe4dc"
+   ]
+  ],
+  [
+   "Base",
+   [
+    "#8a8a90",
+    "#a0a0a6",
+    "#6a6a72"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "palais",
+   "palais sur sa colline (vue du sud)"
+  ],
+  [
+   "village",
+   "cottages autour de l'allée (vue du sud)"
+  ],
+  [
+   "theatre",
+   "théâtre en plein air (vue du sud-est)"
+  ],
+  [
+   "lagon",
+   "lagon rose et palmiers (vue de l'est)"
+  ],
+  [
+   "fleurs",
+   "champs de fleurs de l'ouest (vue de l'ouest)"
+  ],
+  [
+   "port",
+   "port et jetées (vue du sud)"
+  ],
+  [
+   "base",
+   "base révolutionnaire (niveau 4, vue du sud-ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île rose"
+  ],
+  [
+   "palais",
+   "palais royal"
+  ],
+  [
+   "village",
+   "village de cottages"
+  ],
+  [
+   "theatre",
+   "théâtre en plein air"
+  ],
+  [
+   "lagon",
+   "lagon rose"
+  ],
+  [
+   "base",
+   "base révolutionnaire"
+  ]
+ ],
+ "niveaux": [
+  "palais, village central, port",
+  "+ deuxième anneau du village, villas de la colline, théâtre",
+  "+ maisons dispersées dans la forêt et les fleurs",
+  "+ base révolutionnaire"
+ ],
+ "differences": [
+  "Relief : colline du palais au nord, plaine en anneaux de fleurs, lagon ; Sabaody : plateaux de racines sur une lagune ; Ohara : île verte autour d'un arbre géant.",
+  "Architecture : cottages à mansarde festonnée, volants de dentelle, fenêtres en cœur, tout en rose ; Sabaody : maisons cubiques pastel à fenêtres rondes et auvents rayés.",
+  "Monuments propres : palais à bulbes et cœur doré, théâtre en plein air, base révolutionnaire.",
+  "Végétation : arbres et palmiers roses, champs de fleurs roses, jaunes et blancs."
+ ],
+ "limites": [
+  "Le palais, le théâtre, les cottages et la base révolutionnaire sont interprétés [I] : l'architecture du royaume n'est pas décrite par les sources canoniques consultées.",
+  "Pas d'animaux roses (exclus), seulement la végétation rose.",
+  "Le cœur doré du palais est un ornement inventé [I]."
+ ],
+ "sources": [
+  "One Piece Wiki, « Momoiro Island » : https://onepiece.fandom.com/wiki/Momoiro_Island (consultée le 06/12/2026)",
+  "Résumé de l'épisode 419 : https://daddyjim.com/one-piece/episode/Episode-419 (consulté le 06/12/2026)"
+ ]
+}

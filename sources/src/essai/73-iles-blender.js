@@ -198,7 +198,7 @@ function blxProg(){
   const gl=W3.gl;if(BLX.gl&&BLX.gl.gl===gl)return BLX.gl;
   const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
   const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,BLX_VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,W3_FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
-  const U={};for(const n of ['eye','cr','cu','cf','off','oc','P','os','olo','fogc','fogd'])U[n]=gl.getUniformLocation(p,n);
+  const U={};for(const n of ['eye','cr','cu','cf','off','oc','P','os','olo','fogc','fogd','T'])U[n]=gl.getUniformLocation(p,n);
   /* contexte recréé après une perte : les modèles envoyés à l'ancien contexte n'existent plus (au premier usage, rien à oublier :
      des niveaux peuvent déjà être en cours de chargement) */
   if(BLX.gl)for(const [n,I] of Object.entries(BLX.isl)){I.g3={};if(I.ready3){I.ready3=false;blxRefresh(n);}}
@@ -236,7 +236,7 @@ function blxYs(name,t){const I=BLX.isl[name];if(!I)return 0;const L=Math.max(1,M
 /* dessin des îles Blender visibles ; niveau voulu selon la taille à l'écran, sinon le plus proche déjà prêt (secours) */
 function blxDraw3(c,list,PK,near,far,fog,fd){
   const P=blxProg(),gl=P.gl,U=P.U,now=blxNow();let tris=0;
-  gl.useProgram(P.p);gl.uniform3fv(U.eye,c.eye);gl.uniform3fv(U.cr,c.r);gl.uniform3fv(U.cu,c.u);gl.uniform3fv(U.cf,c.f);gl.uniform4f(U.P,1/c.tx,1/c.ty,near,far);gl.uniform3fv(U.fogc,fog);gl.uniform1f(U.fogd,fd);
+  gl.useProgram(P.p);gl.uniform3fv(U.eye,c.eye);gl.uniform3fv(U.cr,c.r);gl.uniform3fv(U.cu,c.u);gl.uniform3fv(U.cf,c.f);gl.uniform4f(U.P,1/c.tx,1/c.ty,near,far);gl.uniform3fv(U.fogc,fog);gl.uniform1f(U.fogd,fd);gl.uniform1f(U.T,W3.T||0);
   for(const t of list){const m=W3.models.get(t.id),I=BLX.isl[m.bx];if(!I)continue;m.ys=Math.max(m.ysd||0,blxYs(m.bx,t));   /* étiquette du nom : sous le modèle le plus détaillé arrivé */const k=PK.get(t.id)||9,L=R3_LOD;
     const want=!L.on?'lod0':k<L.p1?'lod2':k<L.p2?'lod1':'lod0';blxWant3(m.bx,want);
     if(L.on){if(k>=.8*L.p1)blxWant3(m.bx,'lod1');if(k>=.8*L.p2)blxWant3(m.bx,'lod0');}   /* préchargement */

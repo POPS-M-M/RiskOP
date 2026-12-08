@@ -1,0 +1,128 @@
+{
+ "nom": "Baratie",
+ "numero": "44",
+ "prefixe": "ba",
+ "voisine": "Archipel des Gecko, Archipel des Konomi, Shells Town (carte du jeu)",
+ "canon": [
+  "[C] Restaurant flottant : grand navire de forme ovale à fond rond, mâts ordinaires, une tête de poisson en proue, détachable (Sportskeeda).",
+  "[C] Quatre niveaux : grande salle au pont inférieur, cuisine au pont du milieu, logements des cuisiniers au pont supérieur ; ailerons repliés sous la coque ; canons sur les flancs.",
+  "[C] Deux petits bateaux annexes : un de ravitaillement, un pour les courses.",
+  "[C] Mouillé dans la région de Sambas, East Blue, assez près de l'entrée de Grand Line.",
+  "[I] Le territoire de jeu : lagon entouré d'îlots de sable à palmiers (comme l'aperçu 2.5D), cabanes de pêcheurs, réserves, pontons.",
+  "Exclus : personnages, animaux, emblèmes, inscriptions, figure de proue (la tête de poisson n'est pas reprise), autres navires identifiables."
+ ],
+ "signature": [
+  "Restaurant ovale à deux étages de salles blanches et toits verts",
+  "Deux mâts aux voiles ferlées, cheminées de cuisine, canons",
+  "Lagon et îlots de sable à palmiers",
+  "Pontons tournés vers le restaurant"
+ ],
+ "palette": [
+  [
+   "Coque",
+   [
+    "#8a5a36",
+    "#7a4e2e",
+    "#9a6a42"
+   ]
+  ],
+  [
+   "Salles",
+   [
+    "#f4ecdc",
+    "#ece0c8",
+    "#3a4a5a"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#3a7a5a",
+    "#2e6a4e",
+    "#c8a860"
+   ]
+  ],
+  [
+   "Îlots",
+   [
+    "#e8d8a8",
+    "#a8c878",
+    "#f0e2b8"
+   ]
+  ],
+  [
+   "Lagon",
+   [
+    "#e2d6a8",
+    "#c8bc90",
+    "#4a9a3a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "baratie",
+   "restaurant (niveau 4, vue de l'est)"
+  ],
+  [
+   "pont",
+   "ponts et cuisine (vue de dessus)"
+  ],
+  [
+   "ilots",
+   "îlots des réserves (vue du nord)"
+  ],
+  [
+   "annexes",
+   "bateaux annexes (vue de l'est)"
+  ],
+  [
+   "lagon",
+   "lagon (vue du nord)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "le lagon et le restaurant"
+  ],
+  [
+   "restaurant",
+   "restaurant flottant"
+  ],
+  [
+   "pont",
+   "ponts du restaurant"
+  ],
+  [
+   "ilots",
+   "îlots"
+  ],
+  [
+   "annexes",
+   "bateaux annexes"
+  ],
+  [
+   "lagon",
+   "lagon"
+  ]
+ ],
+ "niveaux": [
+  "îlots proches du restaurant",
+  "+ îlots intermédiaires, barques",
+  "+ îlots du bord",
+  "+ restaurant et annexes"
+ ],
+ "differences": [
+  "Relief : lagon et îlots plats ; Konomi : îles à mandariniers ; Germa : plateformes.",
+  "Architecture : restaurant flottant ovale ; Water 7 : ville sur l'eau.",
+  "Monument propre : le restaurant flottant."
+ ],
+ "limites": [
+  "Le Baratie est un navire : la tête de poisson de la proue, trop identifiable, n'est pas reprise ; proue arrondie simple [I].",
+  "Les îlots et le lagon sont [I] (la source ne décrit que le restaurant en mer) : contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Baratie in One Piece » : https://wiki.sportskeeda.com/one-piece/baratie-in-one-piece (consultée le 06/12/2026)"
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "nom": "Thriller Bark",
+ "numero": "34",
+ "prefixe": "th",
+ "voisine": "Lulusia, Royaume de Kamabakka, Enies Lobby (carte du jeu)",
+ "canon": [
+  "[C] « Le plus grand navire pirate du monde », ancienne île de West Blue (Sportskeeda, « Thriller Bark in One Piece »).",
+  "[C] Il se trouve dans le Triangle de Florian, mer de Paradise entre Water 7 et l'île des Hommes-Poissons, couverte d'un brouillard si épais qu'il cache le soleil (Sportskeeda, « Florian Triangle One Piece »).",
+  "[C] Un grand mur extérieur entoure l'île, avec une porte qui s'ouvre et se ferme ; à l'intérieur, un vieux mur de pierre en ruine à tours longe une douve.",
+  "[C] Manoir de style gothique entouré d'une forêt morte ; la grande tour centrale est le mât du navire ; un pont (jardin) relie la tour au manoir ; quatre chaînes relient le mur extérieur au mât.",
+  "[C] La forêt morte couvre la majeure partie de l'île ; un cimetière se trouve au-delà de la forêt.",
+  "[I] Emplacements, proportions, couleurs, nombre et forme des dépendances, masures et loges ; tour-mât décalée à l'est pour dégager le badge 3D.",
+  "Exclus : personnages, zombies, emblèmes, inscriptions, figure de proue, navires identifiables, symboles religieux (tombes sans croix)."
+ ],
+ "signature": [
+  "Tour-mât cerclée de fer, vergues en croix, hune et flèche",
+  "Quatre chaînes tendues du rempart au mât",
+  "Manoir gothique à flèches et fenêtres en ogive",
+  "Rempart-bordage de bois noirci tout autour, grande porte à deux tours",
+  "Forêt d'arbres morts, cimetière à stèles"
+ ],
+ "palette": [
+  [
+   "Pierre",
+   [
+    "#7a7480",
+    "#6a6472",
+    "#86808a"
+   ]
+  ],
+  [
+   "Ardoise",
+   [
+    "#3e4a4c",
+    "#4a5654",
+    "#34403e"
+   ]
+  ],
+  [
+   "Bois",
+   [
+    "#4e3a2e",
+    "#5a4434",
+    "#3e2e24"
+   ]
+  ],
+  [
+   "Sol",
+   [
+    "#4e4a3c",
+    "#5c5a44",
+    "#6e6a62"
+   ]
+  ],
+  [
+   "Fenêtres",
+   [
+    "#e0b860",
+    "#1e1c22",
+    "#3a3a3e"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "mat",
+   "tour-mât (niveau 4, vue de l'est)"
+  ],
+  [
+   "manoir",
+   "manoir gothique (vue du sud)"
+  ],
+  [
+   "porte",
+   "porte du rempart (vue du sud-ouest)"
+  ],
+  [
+   "cimetiere",
+   "cimetière (vue du sud)"
+  ],
+  [
+   "foret",
+   "forêt morte (vue du nord)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "le navire-île, son rempart et sa tour-mât"
+  ],
+  [
+   "mat",
+   "tour-mât et chaînes"
+  ],
+  [
+   "manoir",
+   "manoir gothique et pont-jardin"
+  ],
+  [
+   "porte",
+   "porte du rempart"
+  ],
+  [
+   "cimetiere",
+   "cimetière"
+  ],
+  [
+   "foret",
+   "forêt morte"
+  ]
+ ],
+ "niveaux": [
+  "cœur de la cour (dépendances du manoir), manoir",
+  "+ reste de la cour, loges de la porte",
+  "+ masures de la forêt, cimetière",
+  "+ tour-mât"
+ ],
+ "differences": [
+  "Relief : plat, ceinturé d'un rempart-bordage ; Kuraigana : château sombre sur île en ruine ; Lodestar : piton noir.",
+  "Architecture : gothique (flèches, ogives) ; Enies Lobby : tribunaux ; Kamabakka : cottages roses.",
+  "Monuments propres : tour-mât et ses quatre chaînes, douve circulaire, cimetière."
+ ],
+ "limites": [
+  "Le brouillard du Triangle de Florian n'est rendu que par la palette grise : le jeu partage sa mer et sa lumière entre toutes les îles.",
+  "L'île est un navire [C], mais aucune proue, figure ni forme de coque identifiable n'est reprise : seul le rempart de bois rappelle le bordage [I].",
+  "La porte en forme de bouche n'est pas reprise (copie de décor officiel) : simple double porte [I].",
+  "Les sources consultées ne situent pas les bâtiments les uns par rapport aux autres : tout le plan est [I]."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Thriller Bark in One Piece » : https://wiki.sportskeeda.com/one-piece/thriller-bark-in-one-piece (consultée le 06/12/2026)",
+  "Sportskeeda Wiki, « Florian Triangle One Piece » : https://wiki.sportskeeda.com/one-piece/florian-triangle-one-piece (consultée le 06/12/2026)"
+ ]
+}

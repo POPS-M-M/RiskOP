@@ -1,0 +1,128 @@
+{
+ "nom": "Île de Karakuri",
+ "numero": "43",
+ "prefixe": "kr",
+ "voisine": "Jaya, Long Ring Long Land, Water 7 (carte du jeu)",
+ "canon": [
+  "[C] Île de Paradise, dans Baldimore, le « pays du futur », spécialisé dans la technologie avancée (cyborgs, structures mécaniques) ; patrie de Vegapunk ; Tsukimi y a construit ses automates (Sportskeeda).",
+  "[C] La plus haute montagne porte deux boulons géants plantés dedans, qui marquent le système de chauffage souterrain (clin d'œil au monstre de Frankenstein).",
+  "[C] Le laboratoire de Vegapunk, plein d'expériences inachevées et d'inventions ; son explosion (« cauchemar de Baldimore ») a détruit la montagne aux boulons.",
+  "[C?] Île d'hiver enneigée (de mémoire ; la source consultée ne parle pas du climat).",
+  "[I] Emplacements, formes, couleurs : labo de métal riveté, ville aux engrenages de façade et tuyaux de cuivre, ateliers, port. L'île est montrée avant l'explosion.",
+  "Exclus : personnages, animaux et cyborgs, emblèmes, inscriptions, navires identifiables."
+ ],
+ "signature": [
+  "Montagne enneigée traversée de deux boulons géants",
+  "Laboratoire de métal à coupole et cheminées de cuivre",
+  "Maisons à engrenages de façade",
+  "Sapins enneigés"
+ ],
+ "palette": [
+  [
+   "Neige",
+   [
+    "#f4f6fa",
+    "#e4e8f0",
+    "#8a8a92"
+   ]
+  ],
+  [
+   "Acier",
+   [
+    "#8a929c",
+    "#6e7680",
+    "#a4acb6"
+   ]
+  ],
+  [
+   "Cuivre",
+   [
+    "#c07a40",
+    "#a8683a",
+    "#d8925a"
+   ]
+  ],
+  [
+   "Murs",
+   [
+    "#d8c8a8",
+    "#c8b490",
+    "#b8c0c8"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#5a6470",
+    "#4a525c",
+    "#6a5a50"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "boulons",
+   "montagne et boulons (vue de l'est)"
+  ],
+  [
+   "labo",
+   "laboratoire de Vegapunk (niveau 4, vue de l'est)"
+  ],
+  [
+   "ville",
+   "Baldimore (vue du sud)"
+  ],
+  [
+   "port",
+   "port (vue du sud-ouest)"
+  ],
+  [
+   "montagne",
+   "montagne (vue de l'ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île et sa montagne à boulons"
+  ],
+  [
+   "boulons",
+   "les deux boulons géants"
+  ],
+  [
+   "labo",
+   "laboratoire"
+  ],
+  [
+   "ville",
+   "ville mécanique"
+  ],
+  [
+   "port",
+   "port"
+  ],
+  [
+   "montagne",
+   "montagne"
+  ]
+ ],
+ "niveaux": [
+  "cœur de la ville",
+  "+ reste de la ville, port",
+  "+ ateliers isolés",
+  "+ laboratoire de Vegapunk"
+ ],
+ "differences": [
+  "Relief : montagne unique aux boulons ; Drum : cylindres plats ; Flevance : tout blanc sans neige.",
+  "Architecture : maisons mécaniques à engrenages ; Egghead : ville futuriste lisse.",
+  "Monuments propres : boulons géants, laboratoire."
+ ],
+ "limites": [
+  "Le climat d'hiver est [C?] : la source consultée n'en parle pas.",
+  "L'île est montrée avant l'explosion du laboratoire (montagne et boulons intacts) [I]."
+ ],
+ "sources": [
+  "Sportskeeda Wiki, « Karakuri Island in One Piece » : https://wiki.sportskeeda.com/one-piece/karakuri-island-in-one-piece (consultée le 06/12/2026)"
+ ]
+}

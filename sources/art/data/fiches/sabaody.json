@@ -1,0 +1,150 @@
+{
+ "nom": "Archipel des Sabaody",
+ "numero": "18",
+ "prefixe": "sb",
+ "voisine": "Marineford et Île des Hommes-Poissons (même région, au pied de la Red Line)",
+ "canon": [
+  "[C] Forêt de mangroves géantes sortie du milieu de l'océan, pas un véritable archipel ; dernière île de Paradise, près de la Red Line ; le Log Pose n'y fonctionne pas (One Piece Wiki, « Sabaody Archipelago »).",
+  "[C] 79 arbres de l'espèce Yarukiman, les plus grandes mangroves du monde ; chaque arbre est un « grove » où vivent les habitants ; des ponts construits entre les racines relient les groves (même source).",
+  "[C] Quartiers par numéros : 1-29 zone de non-droit, 30-39 parc Sabaody (grande roue, tour de chute, montagnes russes ; Sabao Dome au grove 33), 40-49 zone touristique et boutiques, 50-59 zone portuaire, 60-69 base de la Marine (grove 66), 70-79 hôtels ; maison des ventes au grove 1, bar au grove 13 (même source).",
+  "[C] Tout fonctionne avec les bulles produites par les arbres : chambres d'hôtel en bulles, Bon Chari ; les navires y sont enduits de la résine des arbres pour aller sous la mer (même source).",
+  "[C?] Numéros des groves peints en grand sur les troncs (de mémoire, non vérifié).",
+  "[I] 8 groves représentatifs (1, 13, 24, 33, 44, 55, 66, 73) au lieu de 79 ; plateaux de racines, lagune peu profonde, ponts de planches, maisons pastel à auvents rayés, boutiques, tavernes, cales d'enduit ; la base de la Marine apparaît au niveau 4.",
+  "Exclus : personnages, Dragons Célestes, Poissons volants, emblème de la Marine, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Mangroves géantes à racines arquées, couronnes en parasol",
+  "Bulles qui montent des arbres",
+  "Groves numérotés reliés par des ponts de planches au-dessus d'une lagune",
+  "Grande roue, montagnes russes et Sabao Dome du parc",
+  "Maison des ventes du grove 1, cales d'enduit du port"
+ ],
+ "palette": [
+  [
+   "Écorce",
+   [
+    "#8a6a4e",
+    "#7a5c42",
+    "#9c7c5a"
+   ]
+  ],
+  [
+   "Feuillage",
+   [
+    "#8cbc4a",
+    "#a4c858",
+    "#78aa42"
+   ]
+  ],
+  [
+   "Bulles",
+   [
+    "#c8f0ff",
+    "#e8faff",
+    "#a0e0f8"
+   ]
+  ],
+  [
+   "Maisons pastel",
+   [
+    "#f4b8c8",
+    "#f8e0a0",
+    "#b8e4c8"
+   ]
+  ],
+  [
+   "Toits et auvents",
+   [
+    "#c85a50",
+    "#4a7ab0",
+    "#e0a040"
+   ]
+  ],
+  [
+   "Lagune",
+   [
+    "#58b8c0",
+    "#6a8a70",
+    "#8a9a78"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "parc",
+   "grande roue, montagnes russes, Sabao Dome (vue de l'est)"
+  ],
+  [
+   "groves",
+   "troncs et couronnes au centre (vue du sud)"
+  ],
+  [
+   "touristique",
+   "boutiques du grove 44 (vue du sud)"
+  ],
+  [
+   "encheres",
+   "maison des ventes du grove 1 (vue de l'ouest)"
+  ],
+  [
+   "port",
+   "cales d'enduit et navires du grove 55 (vue du sud-est)"
+  ],
+  [
+   "hotels",
+   "hôtels à bulles du grove 73 (vue de l'est)"
+  ],
+  [
+   "marine",
+   "base de la Marine du grove 66 (niveau 4, vue du sud-ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'archipel et ses huit groves"
+  ],
+  [
+   "parc",
+   "parc Sabaody (grove 33)"
+  ],
+  [
+   "groves",
+   "troncs numérotés et ponts (vue rasante)"
+  ],
+  [
+   "encheres",
+   "maison des ventes (grove 1)"
+  ],
+  [
+   "port",
+   "cales d'enduit sous bulles (grove 55)"
+  ],
+  [
+   "marine",
+   "base de la Marine (grove 66)"
+  ]
+ ],
+ "niveaux": [
+  "groves 1, 13, 33, 44 : ventes, non-droit, parc, boutiques",
+  "+ port d'enduit, hôtels à bulles, bords des groves",
+  "+ grove 24 et deuxième rang des groves",
+  "+ base de la Marine du grove 66"
+ ],
+ "differences": [
+  "Relief : huit plateaux de racines séparés par une lagune, reliés par des ponts ; Marineford : forteresse sur une baie en croissant ; Île des Hommes-Poissons : île sous une bulle géante.",
+  "Architecture : maisons pastel à fenêtres rondes, auvents rayés, stands forains, tavernes colorées ; Marineford : bâtiments militaires blancs ; Hommes-Poissons : coquillages et coraux.",
+  "Monuments propres : mangroves Yarukiman numérotées, grande roue, montagnes russes, Sabao Dome, maison des ventes, cales d'enduit, hôtels à bulles.",
+  "Les bulles transparentes n'existent qu'en 2.5D ; en 3D elles sont figurées par des anneaux clairs et les nacelles et chambres-bulles sont opaques."
+ ],
+ "limites": [
+  "79 groves dans l'œuvre, 8 ici [I] : numéros choisis dans les bons quartiers (1, 13, 24, 33, 44, 55, 66, 73), mais le 24 et le 73 ne sont pas cités par la source.",
+  "Les numéros peints sur les troncs sont [C?] (de mémoire) ; leurs chiffres sont simplifiés en segments.",
+  "Bulles transparentes seulement en 2.5D ; en 3D (glTF sans transparence) elles deviennent des anneaux clairs, et les nacelles de la grande roue et les chambres-bulles des hôtels sont opaques.",
+  "Vu de dessus en 3D, les couronnes des mangroves cachent une partie des maisons : c'est voulu (signature de l'île), mais la ville du niveau 1 se lit surtout de biais.",
+  "La Red Line n'est pas modélisée (hors du contour de l'île)."
+ ],
+ "sources": [
+  "One Piece Wiki, « Sabaody Archipelago » : https://onepiece.fandom.com/wiki/Sabaody_Archipelago (consultée le 06/12/2026)"
+ ]
+}

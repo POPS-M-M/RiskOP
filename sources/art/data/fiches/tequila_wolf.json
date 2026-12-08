@@ -1,0 +1,130 @@
+{
+ "nom": "Tequila Wolf",
+ "numero": "46",
+ "prefixe": "tw",
+ "voisine": "Shells Town, Loguetown, Archipel des Gecko (carte du jeu)",
+ "canon": [
+  "[C] Un pont immense, en construction depuis plus de 700 ans (TVmaze, résumé de l'épisode « The Crew's Whereabouts! The Bridge That Connects Islands and Man-Eating Plants »).",
+  "[C] De la neige sur le pont : Robin y est trouvée « dans la neige, sur Tequila Wolf » (même résumé).",
+  "[C] Situé dans East Blue ; construit pour le Gouvernement mondial par un travail forcé depuis l'époque du Siècle oublié (ComicBook.com, SBS 111).",
+  "[C?] Pont de pierre très large et massif sur hautes arches, qui relie des îles ; chantier à son extrémité (de mémoire).",
+  "[I] Tracé est-ouest au nord du territoire, îlot enneigé où il prend appui, carrière, baraquements, tours de guet, maisons sur le tablier, bout inachevé avec piles nues, échafaudages et grue.",
+  "Exclus : personnages (aucun ouvrier ni garde représenté), emblèmes du Gouvernement, inscriptions, navires identifiables."
+ ],
+ "signature": [
+  "Pont de pierre gigantesque sur arches, enneigé",
+  "Bout inachevé : piles nues sous échafaudages, grue sur le tablier",
+  "Maisons de chantier serrées sur le tablier",
+  "Îlot enneigé : carrière, baraquements, sapins"
+ ],
+ "palette": [
+  [
+   "Pont",
+   [
+    "#a8a49a",
+    "#948f84",
+    "#bcb8ae"
+   ]
+  ],
+  [
+   "Neige",
+   [
+    "#f2f5f8",
+    "#dfe6ee",
+    "#c8ccd0"
+   ]
+  ],
+  [
+   "Carrière",
+   [
+    "#7e7a72",
+    "#a8a49a",
+    "#8a8a86"
+   ]
+  ],
+  [
+   "Bois",
+   [
+    "#7a5634",
+    "#6a5442",
+    "#8a5a36"
+   ]
+  ],
+  [
+   "Mer froide",
+   [
+    "#7a8a90",
+    "#9aa6ac",
+    "#6a7a84"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "pont",
+   "pont et maisons du tablier (vue du sud)"
+  ],
+  [
+   "chantier",
+   "bout inachevé (vue de l'est)"
+  ],
+  [
+   "carriere",
+   "carrière (vue du sud-ouest)"
+  ],
+  [
+   "baraques",
+   "baraquements (vue du sud)"
+  ],
+  [
+   "escalier",
+   "tour d'escalier (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "le pont et l'îlot enneigé"
+  ],
+  [
+   "pont",
+   "tablier et arches"
+  ],
+  [
+   "chantier",
+   "bout inachevé"
+  ],
+  [
+   "carriere",
+   "carrière"
+  ],
+  [
+   "baraques",
+   "baraquements"
+  ],
+  [
+   "escalier",
+   "tour d'escalier"
+  ]
+ ],
+ "niveaux": [
+  "baraquements près de la tour d'escalier",
+  "+ baraquements et tours de guet de l'îlot, maisons de l'est du tablier",
+  "+ maisons de l'ouest du tablier",
+  "+ pont, piles inachevées, tour d'escalier"
+ ],
+ "differences": [
+  "Relief : îlot enneigé plat ; Drum : montagnes enneigées.",
+  "Architecture : pont de pierre géant ; Water 7 : ville de canaux ; Enies Lobby : îles reliées par des ponts sur un anneau.",
+  "Monument propre : le pont inachevé."
+ ],
+ "limites": [
+  "Le pont ne peut pas dépasser le contour de l'île : il est coupé au bord ouest du territoire [I].",
+  "Tracé, aspect, maisons du tablier, carrière et îlots sont [I] ou [C?] : les sources ne décrivent que « un pont immense, enneigé, en construction depuis 700 ans ».",
+  "Le travail forcé n'est pas représenté par des personnages : contour, zones de clic et coordonnées inchangés."
+ ],
+ "sources": [
+  "TVmaze, One Piece, épisode « The Crew's Whereabouts! The Bridge That Connects Islands and Man-Eating Plants » : https://www.tvmaze.com/episodes/256544/one-piece-6x36-the-crews-whereabouts-the-bridge-that-connects-islands-and-man-eating-plants (consultée le 06/12/2026)",
+  "ComicBook.com, « One Piece SBS 111 … Tequila Wolf » : https://comicbook.com/anime/news/one-piece-sbs-111-roger-laugh-tale-tequila-wolf (consultée le 06/12/2026)"
+ ]
+}

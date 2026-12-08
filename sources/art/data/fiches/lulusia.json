@@ -1,0 +1,128 @@
+{
+ "nom": "Lulusia",
+ "numero": "31",
+ "prefixe": "lu",
+ "voisine": "Royaume de Kamabakka (Paradise)",
+ "canon": [
+  "[C] Royaume de Paradise où se cachait un chef de l'Armée révolutionnaire (ComicBook.com, « One Piece Anime Reveals the Annihilation of Lulusia » ; DaddyJim, « Lulusia Kingdom »).",
+  "[C] Le pays, couvert de nuages, a été anéanti par des rayons tombés du ciel ; il n'en reste qu'un cratère géant au milieu de l'océan (ComicBook.com).",
+  "[C] Aucune source consultée ne décrit la ville ou le palais d'avant la destruction.",
+  "[I] L'île est montrée avant sa destruction (même choix que pour God Valley) ; tout le décor est interprété : capitale en terrasses sur une colline, palais à coupoles de cuivre vert, grand escalier, rivière, forêt et campagne à l'ouest, port au nord, fort de guet au niveau 4.",
+  "Exclus : personnages, emblèmes, inscriptions, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Capitale en paliers concentriques sur une colline",
+  "Palais blanc à grande coupole de cuivre vert",
+  "Grand escalier qui monte de l'ouest",
+  "Forêt et rivière à l'ouest"
+ ],
+ "palette": [
+  [
+   "Pierre claire",
+   [
+    "#e4dccb",
+    "#c8bea8",
+    "#f2ece0"
+   ]
+  ],
+  [
+   "Cuivre",
+   [
+    "#5aa88a",
+    "#3e8a70",
+    "#d8b040"
+   ]
+  ],
+  [
+   "Toits",
+   [
+    "#4a6a7a",
+    "#5a6470",
+    "#3e7a6a"
+   ]
+  ],
+  [
+   "Campagne",
+   [
+    "#8ab05a",
+    "#a0b864",
+    "#3e7a3a"
+   ]
+  ],
+  [
+   "Rivière",
+   [
+    "#3a6a8a",
+    "#e0d4a8",
+    "#b8b090"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "capitale",
+   "ville en terrasses (vue du sud)"
+  ],
+  [
+   "palais",
+   "palais à coupoles (vue de l'est)"
+  ],
+  [
+   "escalier",
+   "grand escalier (vue de l'ouest)"
+  ],
+  [
+   "campagne",
+   "forêt et rivière (vue du sud)"
+  ],
+  [
+   "fort",
+   "fort de guet (niveau 4, vue de l'ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île avant sa destruction"
+  ],
+  [
+   "capitale",
+   "ville en terrasses"
+  ],
+  [
+   "palais",
+   "palais"
+  ],
+  [
+   "escalier",
+   "grand escalier"
+  ],
+  [
+   "campagne",
+   "campagne et forêt"
+  ],
+  [
+   "port",
+   "port"
+  ]
+ ],
+ "niveaux": [
+  "deux paliers hauts, port",
+  "+ palier bas",
+  "+ fermes de la campagne",
+  "+ fort de guet"
+ ],
+ "differences": [
+  "Relief : colline en paliers concentriques au centre-est, forêt à l'ouest ; Kamabakka : île rose aux champs de fleurs.",
+  "Architecture : pierre claire et toits bleu-vert, palais à coupoles ; Île de Dawn : château à tours coniques dans une enceinte.",
+  "Monuments propres : paliers et murs de soutènement, grand escalier, palais à coupoles, fort de guet."
+ ],
+ "limites": [
+  "Décor entièrement interprété [I] : l'œuvre montre surtout la destruction de l'île.",
+  "L'île est montrée intacte : le cratère de l'œuvre n'est pas représenté (le jeu garde l'île jouable)."
+ ],
+ "sources": [
+  "ComicBook.com, « One Piece Anime Reveals the Annihilation of Lulusia » : https://comicbook.com/anime/news/lulusia-one-piece-anime (consultée le 06/12/2026)",
+  "DaddyJim, « Lulusia Kingdom » : https://daddyjim.ai/one-piece/group/Lulusia-Kingdom (06/12/2026)"
+ ]
+}

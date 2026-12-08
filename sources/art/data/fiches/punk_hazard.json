@@ -1,0 +1,129 @@
+{
+ "nom": "Punk Hazard",
+ "numero": "28",
+ "prefixe": "ph",
+ "voisine": "Lodestar et Dressrosa (Nouveau Monde)",
+ "canon": [
+  "[C] Une mer de feu entoure l'île d'un côté, des icebergs de l'autre ; la mer de feu est pleine d'os de poissons morts autour des terres brûlantes (Sportskeeda, « Punk Hazard in One Piece »).",
+  "[C] La moitié glacée a d'énormes montagnes de glace et des vents glacials ; elle contient un port plein de navires capturés ; la rivière vers le port est bloquée par des icebergs (même source).",
+  "[C] Un lac central, trou où entre l'eau de mer, sépare les deux moitiés ; la frontière extérieure est lourdement clôturée et la base militaire est à l'intérieur ; la chaleur du volcan a fait fondre et déformer les bâtiments voisins ; nombreux laboratoires et installations souterraines côté glace ; gaz toxique partout sauf autour du centre de recherche ; entrée signalée par un panneau à rayures (même source).",
+  "[I] Orientation (feu à l'est, glace à l'ouest), forme du laboratoire (dôme et ailes), faille prolongeant le lac, tailles et couleurs ; port au niveau 4.",
+  "Exclus : personnages, dragon artificiel (animal identifiable), os de poissons, gaz (invisible en jeu), emblèmes, inscriptions, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Île coupée en deux : neige et glace à l'ouest, terre brûlée et volcan à l'est",
+  "Lac central qui sépare les deux moitiés",
+  "Laboratoire à dôme dans une base clôturée",
+  "Bâtiments fondus près du volcan, mer de feu le long du rivage",
+  "Navires capturés pris dans la glace"
+ ],
+ "palette": [
+  [
+   "Glace",
+   [
+    "#f2f6fa",
+    "#d4e4f0",
+    "#a8d4ec"
+   ]
+  ],
+  [
+   "Terre brûlée",
+   [
+    "#5a3a2c",
+    "#7a4a30",
+    "#3e2e28"
+   ]
+  ],
+  [
+   "Lave",
+   [
+    "#ff6a1a",
+    "#ffb030",
+    "#c8501e"
+   ]
+  ],
+  [
+   "Base",
+   [
+    "#e8e8e4",
+    "#9a9ea4",
+    "#3a4a5a"
+   ]
+  ],
+  [
+   "Danger",
+   [
+    "#f0c020",
+    "#1e1e22",
+    "#4a4e54"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "labo",
+   "laboratoire et base clôturée (vue du sud)"
+  ],
+  [
+   "volcan",
+   "volcan (vue du sud-est)"
+  ],
+  [
+   "fondue",
+   "bâtiments fondus (vue du sud)"
+  ],
+  [
+   "glace",
+   "montagnes de glace (vue du nord)"
+  ],
+  [
+   "port",
+   "port des navires capturés (niveau 4, vue de l'ouest)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île de feu et de glace"
+  ],
+  [
+   "labo",
+   "laboratoire"
+  ],
+  [
+   "volcan",
+   "volcan"
+  ],
+  [
+   "fondue",
+   "bâtiments fondus"
+  ],
+  [
+   "glace",
+   "montagnes de glace"
+  ],
+  [
+   "port",
+   "navires capturés"
+  ]
+ ],
+ "niveaux": [
+  "laboratoire et base autour",
+  "+ casernes côté glace, base fondue",
+  "+ bâtiments fondus épars",
+  "+ port des navires capturés"
+ ],
+ "differences": [
+  "Relief : moitié montagnes de glace, moitié volcan, lac au centre ; Drum : île enneigée entière ; Lodestar : piton noir.",
+  "Architecture : base militaire et laboratoire à dôme, bâtiments fondus ; Egghead : laboratoires futuristes.",
+  "Monuments propres : laboratoire à dôme, clôture et panneau à rayures, volcan, mer de feu, navires pris dans la glace."
+ ],
+ "limites": [
+  "Orientation feu / glace choisie [I] ; la source ne dit pas quel côté est à l'est.",
+  "La mer de feu est une bande orange posée sur la mer (le jeu dessine la mer lui-même) ; les os de poissons et le gaz ne sont pas montrés.",
+  "La page « Punk Hazard » du One Piece Wiki n'a pas pu être lue ; une seule source secondaire."
+ ],
+ "sources": [
+  "Sportskeeda, « Punk Hazard in One Piece » : https://www.sportskeeda.com/one-piece/punk-hazard-in-one-piece (consultée le 06/12/2026)"
+ ]
+}

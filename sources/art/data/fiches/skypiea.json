@@ -1,0 +1,148 @@
+{
+ "nom": "Skypiea",
+ "numero": "23",
+ "prefixe": "sk",
+ "voisine": "Egghead (îles de nuages) et Elbaph (arbres géants)",
+ "canon": [
+  "[C] Skypiea repose sur une immense masse de nuages fossilisés ; zones dans l'ordre de visite : Porte du Ciel, île des Anges, plage des Anges, rue Lovely, maison de Gan Fall, Upper Yard, village caché dans les nuages, Wagomuland (One Piece Wiki, « Shandian Village »).",
+  "[C] Upper Yard : l'autre moitié de Jaya, montée au ciel il y a 400 ans, bien plus grande que l'île des Anges ; arbres et animaux devenus géants ; autel sacrificiel ; route lactée (Milky Road) vers l'île des Anges (même source).",
+  "[C] Giant Jack, haricot géant, se dresse au centre de l'île et perce les ruines de l'ancienne cité de Shandora ; la cloche d'or de Shandora repose sur un nuage voisin (même source).",
+  "[C] Village shandia : habitations en forme de tipi, routes bordées de mâts totems (même source) ; infrastructure de Skypiea en grande partie faite de nuages (Sportskeeda, « Cloud End »).",
+  "[C?] Maisons rondes en nuage de l'île des Anges (de mémoire ; la page « Skypiea » du wiki n'a pas pu être lue).",
+  "[I] Disposition des zones, tailles, cloche posée sur un nuage en haut du haricot, Porte du Ciel au niveau 4 sur le bord est.",
+  "Exclus : personnages, animaux géants identifiables, navire Maxim, emblèmes, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Mer blanche de nuages cernée de bourrelets",
+  "Giant Jack, haricot géant qui monte très haut",
+  "Cloche d'or sur un nuage",
+  "Upper Yard : jungle d'arbres géants et ruines de Shandora",
+  "Île des Anges aux maisons de nuage, village de tipis"
+ ],
+ "palette": [
+  [
+   "Nuages",
+   [
+    "#ffffff",
+    "#f2f6fa",
+    "#dde6f0"
+   ]
+  ],
+  [
+   "Mer blanche",
+   [
+    "#e4eef8",
+    "#d4e2f0",
+    "#c8d8ea"
+   ]
+  ],
+  [
+   "Jungle",
+   [
+    "#4a9a3a",
+    "#5aac44",
+    "#3a8a34"
+   ]
+  ],
+  [
+   "Pierre de Shandora",
+   [
+    "#c8b08a",
+    "#b89c78",
+    "#d8c4a0"
+   ]
+  ],
+  [
+   "Or",
+   [
+    "#f0c030",
+    "#d8a020",
+    "#b08040"
+   ]
+  ],
+  [
+   "Tipis et totems",
+   [
+    "#e8d4b0",
+    "#c8784a",
+    "#2a6aa8"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "haricot",
+   "Giant Jack (vue du sud)"
+  ],
+  [
+   "upper",
+   "Upper Yard et jungle (vue de l'ouest)"
+  ],
+  [
+   "shandora",
+   "ruines de Shandora (vue du sud)"
+  ],
+  [
+   "anges",
+   "île des Anges (vue du sud)"
+  ],
+  [
+   "shandia",
+   "village shandia (vue du sud-ouest)"
+  ],
+  [
+   "route",
+   "route lactée (vue du sud-est)"
+  ],
+  [
+   "porte",
+   "Porte du Ciel (niveau 4, vue de l'est)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "l'île céleste"
+  ],
+  [
+   "haricot",
+   "Giant Jack"
+  ],
+  [
+   "cloche",
+   "cloche d'or sur son nuage"
+  ],
+  [
+   "shandora",
+   "ruines de Shandora"
+  ],
+  [
+   "anges",
+   "île des Anges"
+  ],
+  [
+   "shandia",
+   "village shandia"
+  ]
+ ],
+ "niveaux": [
+  "Upper Yard, Giant Jack, cloche, ruines, centre de l'île des Anges",
+  "+ bord de l'île des Anges, centre du village shandia et ses totems",
+  "+ bord du village shandia",
+  "+ Porte du Ciel"
+ ],
+ "differences": [
+  "Relief : mer de nuages plate, Upper Yard surélevée, haricot de 30 unités ; Egghead : nuage d'île sous un œuf géant et ville futuriste ; Elbaph : grand arbre et forêt.",
+  "Architecture : maisons rondes blanches en nuage, tipis, ruines de pierre dorée ; Egghead : dômes et fusées.",
+  "Monuments propres : Giant Jack, cloche d'or, autel sacrificiel, ruines, Porte du Ciel en nuages, mâts totems."
+ ],
+ "limites": [
+  "La page « Skypiea » du wiki n'a pas pu être lue ; sources secondaires pour la mer blanche et l'île des Anges.",
+  "Maisons rondes en nuage [C?] ; disposition et tailles [I].",
+  "Giant Jack et la cloche sont à l'échelle du jeu (30 unités), bien plus petits que dans l'œuvre."
+ ],
+ "sources": [
+  "One Piece Wiki, « Shandian Village » : https://onepiece.fandom.com/wiki/Shandian_Village (consultée le 06/12/2026)",
+  "Sportskeeda, « Cloud End » : https://wiki.sportskeeda.com/one-piece/cloud-end-one-piece (consultée le 06/12/2026)"
+ ]
+}
