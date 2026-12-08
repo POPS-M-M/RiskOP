@@ -196,8 +196,8 @@ def baratie_poisson(B, x, y, ang, rnd, niveau_fin=None):
         t = k / 32 * 2 * math.pi; box(b1, R, math.cos(t) * 6.3 - .04, math.cos(t) * 6.3 + .04, math.sin(t) * 3.55 - .04, math.sin(t) * 3.55 + .04, 4.55, 5.0, MUR[0], .02)
     # cuisine (pont du milieu) [C] : volume plus étroit, cheminées
     etage(b1, R, 4.1, 2.55, 4.55, 2.0, MUR[1], 22)
-    ovale(b1, R, 4.45, 2.85, 6.55, TOIT2[0])
-    vs = C.bm_ico(b1.bm, F.p(0, -.2, 6.5), 1, 2, (2.6, 3.9, 1.1)); b1.paint(vs, TOIT2[0], .03)   # toit bombé
+    ell(b1, F, 0, 0, 6.5, 2.95, 4.5, 1.25, TOIT2[0], 3, .03, zmin=6.45)        # toit bombé de la cuisine, d'un seul tenant
+    ell(b1, F, 0, 0, 6.5, 3.0, 4.55, .18, TOIT2[1], 2, .02)                    # avant-toit
     for u, v in ((-1.4, -2.0), (1.4, -2.0)):
         vs = C.bm_cyl(b1.bm, F.p(u, v, 6.4), F.p(u, v, 8.2), .28, .24, 10); b1.paint(vs, H('#e8e0d0'), .02)
         vs = C.bm_cyl(b1.bm, F.p(u, v, 8.2), F.p(u, v, 8.5), .36, .36, 10); b1.paint(vs, H('#5a5a60'), .02)
