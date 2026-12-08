@@ -9,6 +9,10 @@ import os, sys, json, time, traceback, importlib
 import bpy
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
+import site
+try:
+    if site.getusersitepackages() not in sys.path: sys.path.append(site.getusersitepackages())   # Pillow installé --user
+except Exception: pass
 ART = os.path.abspath(os.path.join(HERE, '..'))
 LOG = os.path.join(ART, 'out', 'toon25.log')
 G = {'file': [], 'etape': 'arret', 'slug': None, 'stop': False, 'jobs': [], 'fait': {}, 't': 0}
