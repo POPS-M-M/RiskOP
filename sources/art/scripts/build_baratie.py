@@ -1,6 +1,8 @@
 """Baratie — scène Blender détaillée (île 44), plan ba_plan.py, kit rk_restaurant.py ; palmiers de rk_lib.
-Canon [C] / [I] : voir ba_plan.py et art/data/fiches/baratie.json.
-Exclus : personnages, animaux, emblèmes, inscriptions, figure de proue (pas de tête de poisson), navires identifiables.
+Refonte du 08/12/2026 (demande de l'utilisateur : « pas fidèle à One Piece ») : le restaurant-navire en forme de poisson
+(rk_restaurant.baratie_poisson), présent dès le niveau 1 et au centre du territoire ; tête de poisson en proue [C].
+Canon [C] / [C?] / [I] : voir ba_plan.py, rk_restaurant.py et art/data/fiches/baratie.json.
+Exclus : personnages, animaux, emblèmes, inscriptions (pas d'enseigne), autres navires identifiables.
 Usage : python3 build_baratie.py → art/blender/islands/baratie.blend
 """
 import sys, os, math, random, time
@@ -24,9 +26,10 @@ def couleur(x, y, h, z_, q):
 
 RI.sol('BA_sol', P, couleur, 31.0)
 bx, by, bc = P.BARATIE
-top = RS.baratie(B[4], bx, by, bc, rnd)
-for k, s in enumerate((-1, 1)):                                               # deux annexes amarrées [C]
-    RS.annexe(B[4], bx + s * 6.6, by + s * 1.4, bc + .1 * s, rnd, RS.TOIT[k])
+top = RS.baratie_poisson(B, bx, by, bc, rnd, niveau_fin=4)                     # niveau 1 : le restaurant ; niveau 4 : ailerons déployés [C?]
+for k, (du, dv) in enumerate(((-6.8, -5.0), (6.6, -7.5))):                    # deux annexes amarrées le long des flancs [C] (niveau 2)
+    ax = bx + du * -math.sin(bc) + dv * math.cos(bc); ay = by + du * math.cos(bc) + dv * math.sin(bc)
+    RS.annexe(B[2], ax, ay, bc + .05 * (k * 2 - 1), rnd, RS.TOIT2[k])
 for k in (0, 2, 3, 4, 5):                                                     # pontons des îlots vers le lagon [I]
     cx, cy, cr = P.ILOTS[k]; a = math.atan2(by - cy, bx - cx)
     RS.ponton(BP, (cx + math.cos(a) * cr * .8, cy + math.sin(a) * cr * .8), (cx + math.cos(a) * (cr + 3), cy + math.sin(a) * (cr + 3)))
