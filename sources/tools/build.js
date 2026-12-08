@@ -146,7 +146,14 @@ if(essai){
        Chaque règle Course est conditionnée à CS.on ; le module est src/essai/78-course.js. Remplacements repris de la copie de test
        de la phase 2 (rapport du 22/11/2026), où le mode classique est resté identique sur 10 parties sur 10. */
 if(essai){
-  if(h.indexOf('<head>')<0)throw new Error('<head> introuvable');h=h.replace('<head>','<head><script id="cs0">window.CS={on:false,only:true};</script>');   /* première occurrence : la page ; la seconde est un modèle de texte */
+  if(h.indexOf('<head>')<0)throw new Error('<head> introuvable');h=h.replace('<head>','<head><script id="cs0">window.CS={on:false,only:true};</script>');
+  /* 29. version test seulement (08/12/2026) : la carte bouge sur tous les PC, même quand Windows a ses « effets d'animation » coupés
+         (le navigateur annonce alors prefers-reduced-motion). Le joueur peut figer la carte lui-même : bouton « Animations » (76-carte-vivante.js),
+         choix gardé dans localStorage 'rk-mvt' ('0' = figée, appliqué à l'ouverture suivante). Les règles de mise en page CSS ne sont pas concernées. */
+  h=h.replace('<head>','<head><script id="mvt0">(function(){var f=false;try{f=localStorage.getItem(\'rk-mvt\')===\'0\';}catch(_){}window.RK_MVT_SYS=false;'
+    +'if(typeof matchMedia!==\'function\')return;var mm=matchMedia.bind(window);try{window.RK_MVT_SYS=mm(\'(prefers-reduced-motion: reduce)\').matches;}catch(_){}'
+    +'window.matchMedia=function(q){var r=mm(q);if(/prefers-reduced-motion/.test(String(q))){var red=/reduce/.test(String(q)),v=red?f:!f;'
+    +'return {matches:v,media:r.media,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false;}};}return r;};})();</script>');   /* première occurrence : la page ; la seconde est un modèle de texte */
   rep('players=[0,1,2,3].map(i=>({\n    id:i,','players=crews.map((_,i)=>i).map(i=>({\n    id:i,');
   rep('inc:humans[i]?1:DIFF[dk].inc,\n    ai:{t:1.5+Math.random()*2,aggr:DIFF[dk].aggr*','inc:humans[i]||opts.noBonus?1:DIFF[dk].inc,\n    ai:{dk:(opts.dks&&opts.dks[i])||dk,t:1.5+Math.random()*2,aggr:DIFF[(opts.dks&&opts.dks[i])||dk].aggr*');
   rep('{length:4},()=>Array(4)','{length:players.length},()=>Array(players.length)',9);

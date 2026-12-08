@@ -30,3 +30,13 @@ function vivMouettes(c){
   w3DrawArr(c,A.subarray(0,o),false);VIV.oiseaux=n;VIV.iles=L.length;}
 {const w3Draw_viv=w3Draw;w3Draw=function(c,now){w3Draw_viv(c,now);try{vivMouettes(c);}catch(err){console.warn('mouettes',err);VIV.on=false;}};}
 window.__VIV=VIV;   /* accès pour les tests automatisés */
+/* bouton « Animations » (08/12/2026) : la carte bouge sur tous les PC (le réglage d'animations de Windows est ignoré, voir tools/build.js, point 29) ;
+   le joueur peut la figer ici. Figée : la mer, la houle, les nuages et les mouettes s'arrêtent tout de suite ; le reste au lancement suivant. */
+W3.fige=(()=>{try{return localStorage.getItem('rk-mvt')==='0';}catch(_){return false;}})();
+function mvtBtn(){let b=document.getElementById('mvt-btn');
+  if(!b){b=document.createElement('button');b.id='mvt-btn';b.type='button';
+    b.addEventListener('click',e=>{e.stopPropagation();W3.fige=!W3.fige;try{localStorage.setItem('rk-mvt',W3.fige?'0':'1');}catch(_){}mvtBtn();if(typeof dirty!=='undefined')dirty=true;});
+    document.body.appendChild(b);
+    const st=document.createElement('style');st.textContent='#mvt-btn{position:fixed;right:14px;bottom:126px;z-index:9999;font:600 12px system-ui,sans-serif;padding:7px 11px;border-radius:9px;border:1px solid #f2c75c;background:#000c;color:#f2c75c;cursor:pointer}#mvt-btn[aria-pressed="false"]{border-color:#8aa;color:#cde}body.rtrun #mvt-btn,body.tacrun #mvt-btn{bottom:auto;top:154px;right:14px}';document.head.appendChild(st);}
+  b.textContent='Animations : '+(W3.fige?'figées':'oui');b.title='Mer, nuages, mouettes et navires animés. Pour moins de mouvement, choisir « figées ». Sans effet sur la partie.';b.setAttribute('aria-pressed',W3.fige?'false':'true');}
+mvtBtn();
