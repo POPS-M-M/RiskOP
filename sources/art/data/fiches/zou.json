@@ -1,0 +1,148 @@
+{
+ "nom": "Zou",
+ "numero": "1",
+ "prefixe": "zu",
+ "voisine": "Île de Drum (arbres en boules) et Royaume de Germa (île mobile) ; aucune autre île sur un animal",
+ "canon": [
+  "[C] Zou est le dos de Zunesha, éléphant géant qui marche dans la mer ; ses pattes sont très hautes, ce qui rend l'escalade difficile ; oreilles déchirées, yeux enfoncés, peau fragile ; il aspire l'eau de mer avec sa trompe et la projette sur son dos (« pluie d'éruption », deux fois par jour) (One Piece Wiki, « Zou »).",
+  "[C] Porte d'entrée près du bord de la croupe, à côté de la queue, dans une muraille qui entoure le pays ; tours de guet avec cloches d'accueil (même source).",
+  "[C] Forêt de la Baleine près de la nuque, arbre central « la Baleine » au tronc en forme de baleine à fanons courbée vers le haut ; quartier des Gardiens à sa base ; Kurau au bord de la Forêt de la Baleine, près du centre du dos, conçue pour la pluie d'éruption (drains, aqueducs) ; bâtiments anciens encastrés dans la roche (même source).",
+  "[C] Forêt de la croupe droite ; Marais profond et sombre sur l'arrière-train ; arbres aux feuillages en boules d'écailles (même source).",
+  "[C?] On monte par une patte avant (de mémoire, non vérifié).",
+  "[I] Zunesha tourné vers le sud comme le prototype ; proportions ; escalier en colimaçon autour de la patte avant droite puis échelle de corde sur le flanc ; positions et nombre de maisons ; Forteresse du flanc droit non montrée (sous le ventre).",
+  "Exclus : personnages (Minks, Gardiens), inscriptions et emblèmes (nom du duché au-dessus de la porte), Poneglyphe, navires identifiables, copie de tout décor officiel."
+ ],
+ "signature": [
+  "Zunesha : éléphant géant facetté, pattes dans la mer, oreilles déchirées, trompe plongée dans l'eau",
+  "Arbre « la Baleine » qui se dresse près de la nuque",
+  "Muraille et Porte d'entrée à deux tours de guet près de la queue",
+  "Kurau, maisons dans la roche et aqueducs",
+  "Marais sombre et forêts en boules"
+ ],
+ "palette": [
+  [
+   "Peau",
+   [
+    "#8f8a9c",
+    "#6e6a7e",
+    "#a8a2b2"
+   ]
+  ],
+  [
+   "Ivoire et oreilles",
+   [
+    "#f2e8d0",
+    "#c49aa6",
+    "#e6dcc4"
+   ]
+  ],
+  [
+   "Roche et pierre",
+   [
+    "#b8ae98",
+    "#d8ccb0",
+    "#c2b494"
+   ]
+  ],
+  [
+   "Feuillages",
+   [
+    "#4f9a48",
+    "#68aa4c",
+    "#2f7a46"
+   ]
+  ],
+  [
+   "Chaume et bois",
+   [
+    "#d8b060",
+    "#8a6440",
+    "#6b4a30"
+   ]
+  ],
+  [
+   "Eau et toits",
+   [
+    "#5aa8d8",
+    "#3a4a3a",
+    "#c86a3a"
+   ]
+  ]
+ ],
+ "zones": [
+  [
+   "baleine",
+   "arbre « la Baleine » (vue du sud)"
+  ],
+  [
+   "kurau",
+   "Kurau et ses aqueducs (vue du sud)"
+  ],
+  [
+   "porte",
+   "Porte d'entrée et tours de guet (vue du nord)"
+  ],
+  [
+   "marais",
+   "Marais de l'arrière-train (vue de l'est)"
+  ],
+  [
+   "gardiens",
+   "quartier des Gardiens (vue de l'est)"
+  ],
+  [
+   "foret",
+   "Forêt de la croupe droite (vue de l'ouest)"
+  ],
+  [
+   "tete",
+   "tête, oreilles et trompe (vue du sud)"
+  ]
+ ],
+ "vues_blender": [
+  [
+   "generale",
+   "Zunesha et le pays sur son dos"
+  ],
+  [
+   "baleine",
+   "arbre « la Baleine »"
+  ],
+  [
+   "kurau",
+   "Kurau et ses aqueducs"
+  ],
+  [
+   "porte",
+   "Porte d'entrée et tours de guet"
+  ],
+  [
+   "tete",
+   "tête, oreilles déchirées, trompe"
+  ],
+  [
+   "patte",
+   "montée par la patte avant droite"
+  ]
+ ],
+ "niveaux": [
+  "cœur de Kurau, Gardiens",
+  "+ couronne de Kurau, tours",
+  "+ maisons des aqueducs",
+  "+ hameaux des bords"
+ ],
+ "differences": [
+  "Relief : aucun sol d'île ; le pays est le dos bombé d'un éléphant debout dans la mer (pattes, tête, trompe, queue) ; Germa (île mobile) est un archipel plat sur des escargots stylisés hors champ.",
+  "Architecture : maisons taillées dans des blocs de roche, terrasses et gargouilles, huttes de chaume des Gardiens ; Drum : maisons enneigées à toits pentus.",
+  "Monuments propres : arbre « la Baleine », muraille et Porte à tours de guet, aqueducs et bassin de Kurau, escalier de la patte."
+ ],
+ "limites": [
+  "Échelle : Zunesha est réduit pour tenir dans le rayon de l'île du jeu (31) ; dans l'œuvre il est bien plus grand que le pays sur son dos.",
+  "La Forteresse du flanc droit et l'intérieur des pattes ne sont pas modélisés.",
+  "Les Minks et les Gardiens (personnages) sont exclus ; le quartier des Gardiens n'est figuré que par des huttes.",
+  "Le tracé des aqueducs et la position des maisons sont des interprétations [I]."
+ ],
+ "sources": [
+  "One Piece Wiki, « Zou » : https://onepiece.fandom.com/wiki/Zou (consultée le 08/12/2026)"
+ ]
+}

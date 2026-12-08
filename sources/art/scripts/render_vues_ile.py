@@ -107,6 +107,27 @@ def vues(slug):
             'jungle': ((14, 2, 3), (100, 30), 36, 45),
             'port': (P.at_coast(P.PORTE_A, .85) + (2,), (180, 26), 30, 45),
         }
+    if slug == 'whole_cake':
+        import wc_plan as P
+        return {
+            'generale': ((0, 1, 2), (60, 42), 100, 45),
+            'chateau': ((P.CHATEAU[0], P.CHATEAU[1], 8), (200, 24), 36, 45),
+            'sweet_city': ((P.CITY[0], P.CITY[1], 2), (120, 40), 32, 45),
+            'bois': ((P.CASCADE[0] - 2, P.CASCADE[1] + 2, 3), (240, 28), 30, 45),
+            'lac': ((P.LAC[0] + 4, P.LAC[1], 1), (70, 30), 34, 45),
+            'meringue': (P.at_coast(math.radians(135), .9) + (1,), (150, 28), 30, 45),
+        }
+    if slug == 'zou':
+        import zu_plan as P
+        bx, by = P.BALEINE
+        return {
+            'generale': ((0, 1, 13), (60, 42), 112, 45),
+            'baleine': ((bx, by, 29), (20, 18), 44, 45),
+            'kurau': ((P.KURAU[0], P.KURAU[1], 21), (-60, 40), 34, 45),
+            'porte': ((P.PORTE[0], P.PORTE[1], 21), (-90, 26), 34, 45),
+            'tete': ((0, 26, 12), (95, 12), 62, 45),
+            'patte': ((P.PATTES[0][0], P.PATTES[0][1], 6), (140, 10), 42, 45),
+        }
     if slug == 'baterilla':
         import bt_plan as P
         return {
