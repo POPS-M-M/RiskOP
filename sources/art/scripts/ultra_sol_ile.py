@@ -64,14 +64,29 @@ def hauteurs(ext, PX=2048):
         mw = o.matrix_world; b0 = len(V)
         V += [mw @ v.co for v in o.data.vertices]; F += [tuple(b0 + i for i in p.vertices) for p in o.data.polygons]
     bvh = BVHTree.FromPolygons(V, F)
-    H = PX // 2; HZ = np.full((H, H), -3.0, np.float32); pu = 2 * ext / H; t0 = time.time()
+    # emprise des constructions et du décor du niveau 1 (invisibles à la caméra, mais leur ombre de contact noircit le sol
+    # juste dessous) : ces pixels sont traités comme des trous et remplis par la couleur voisine
+    V2, F2 = [], []
+    dg = bpy.context.evaluated_depsgraph_get()
+    if bpy.data.collections.get('RK_DECOR'):
+        for o in bpy.data.collections['RK_DECOR'].all_objects:
+            if o.type != 'MESH': continue
+            me = o.evaluated_get(dg).to_mesh(); mw = o.matrix_world; b0 = len(V2)
+            V2 += [mw @ v.co for v in me.vertices]; F2 += [tuple(b0 + i for i in p.vertices) for p in me.polygons]
+            o.evaluated_get(dg).to_mesh_clear()
+    bvd = BVHTree.FromPolygons(V2, F2) if F2 else None
+    H = PX // 2; HZ = np.full((H, H), -3.0, np.float32); DM = np.zeros((H, H), np.float32); pu = 2 * ext / H; t0 = time.time()
     for j in range(H):
         yb = ext - (j + .5) * pu
         for i in range(H):
-            hit = bvh.ray_cast(Vector((-ext + (i + .5) * pu, yb, 500.0)), Vector((0, 0, -1)))
+            o_ = Vector((-ext + (i + .5) * pu, yb, 500.0))
+            hit = bvh.ray_cast(o_, Vector((0, 0, -1)))
             if hit[0] is not None: HZ[j, i] = hit[0].z
-    print('hauteurs du sol : %.2f → %.2f, %.0f s' % (float(HZ.min()), float(HZ.max()), time.time() - t0), flush=True)
-    return HZ
+            if bvd is not None:
+                hd = bvd.ray_cast(o_, Vector((0, 0, -1)))
+                if hd[0] is not None and hd[0].z > HZ[j, i] + .05: DM[j, i] = 1
+    print('hauteurs du sol : %.2f → %.2f, emprise du décor %.1f %%, %.0f s' % (float(HZ.min()), float(HZ.max()), DM.mean() * 100, time.time() - t0), flush=True)
+    return HZ, DM
 
 
 def _flou(x, r):
@@ -101,12 +116,13 @@ def finir(slug, ext, HZ, S, PX, Q=88, dt=0.0, img=None):
     import numpy as np
     import rk_common as C
     out = os.path.join(C.ART, 'out', slug); man_p = os.path.join(out, 'manifest.json'); png = os.path.join(out, 'sol_ultra.png')
+    HZ, DM = HZ
     Z0, Z1 = float(HZ.min()), float(HZ.max()) + .01
     im = bpy.data.images.load(png, check_existing=False)
     w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a)
     a = a.reshape(h, w, 4)[::-1].copy()   # Blender : ligne 0 en bas → ligne 0 en haut (nord)
     bpy.data.images.remove(im)
-    cov = (a[..., 3] > .03).astype(np.float32); rgb = a[..., :3] * cov[..., None]
+    cov = ((a[..., 3] > .03) & (_agrandir(DM, PX) < .25)).astype(np.float32); rgb = a[..., :3] * cov[..., None]
     acc = np.zeros_like(rgb); done = np.zeros(cov.shape, bool)
     for r in (2, 6, 16, 40, 100):   # push-pull : flous de plus en plus larges, normalisés par la couverture
         bc = _flou(cov, r); br = np.stack([_flou(rgb[..., k], r) for k in range(3)], -1)
