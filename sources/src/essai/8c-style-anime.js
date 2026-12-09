@@ -54,7 +54,7 @@ function toonProg(){const gl=W3.gl;if(TOON.gl&&TOON.gl.gl===gl)return TOON.gl;
         gl.uniform4f(U.P,1/c.tx,1/c.ty,near,far);gl.uniform3fv(U.fogc,fog);gl.uniform1f(U.fogd,fd);gl.uniform3f(U.ink,.10,.065,.09);
         gl.uniform1f(U.ow,TOON.px*2*c.ty/(gl.drawingBufferHeight||800));gl.uniform1f(U.omax,TOON.omax);
         gl.enable(gl.CULL_FACE);gl.cullFace(TOON.cull==='BACK'?gl.BACK:gl.FRONT);}
-      const n=G.fin[Math.max(1,Math.min(4,blxLvl(t)||1))];gl.uniform3f(P.U.off,t.x,t.y,0);
+      const n=G.fin[Math.max(1,Math.min(4,blxLvl(t)||1))];gl.uniform3f(P.U.off,t.x,t.y,blxMonte(I));
       gl.bindBuffer(gl.ARRAY_BUFFER,G.hvb);gl.enableVertexAttribArray(P.lp);gl.vertexAttribPointer(P.lp,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(P.ln);gl.vertexAttribPointer(P.ln,3,gl.FLOAT,false,24,12);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.drawElements(gl.TRIANGLES,n,G.type,0);}}
   catch(e){TOON.fail=true;TOON.err=String(e&&e.message||e);console.warn('trait d\'encre désactivé :',TOON.err);}

@@ -72,7 +72,7 @@ function ultTex(name){
       const n=G.fin[Math.max(1,Math.min(4,blxLvl(t)||1))],own=t.owner>=0?r3c(COLORS[t.owner]):null;
       if(own){gl.uniform3f(U.oc,own[0],own[1],own[2]);gl.uniform1f(U.olo,Math.max(.15,own[0]*.3+own[1]*.59+own[2]*.11));gl.uniform1f(U.os,t.owner===ME?.30:.15);}else gl.uniform1f(U.os,0);
       const fa=Math.min(1,(nowU-T.t0)/450);if(fa<1)dirty=true;gl.uniform1f(U.us,fa*fa*(3-2*fa));   /* apparition en fondu */
-      gl.uniform3f(U.off,t.x,t.y,0);gl.uniform1f(U.ext,T.ext);gl.uniform1f(U.h0,T.h[0]);gl.uniform1f(U.h1,T.h[1]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,T.t);gl.activeTexture(gl.TEXTURE0);
+      gl.uniform3f(U.off,t.x,t.y,blxMonte(I));gl.uniform1f(U.ext,T.ext);gl.uniform1f(U.h0,T.h[0]);gl.uniform1f(U.h1,T.h[1]);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,T.t);gl.activeTexture(gl.TEXTURE0);
       gl.bindBuffer(gl.ARRAY_BUFFER,G.vb);gl.enableVertexAttribArray(P.lp);gl.vertexAttribPointer(P.lp,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(P.lc);gl.vertexAttribPointer(P.lc,4,gl.FLOAT,false,28,12);
       if(G.draw==='el'){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.drawElements(gl.TRIANGLES,n,G.type,0);}else gl.drawArrays(gl.TRIANGLES,0,n);
       tris+=n/3;}}

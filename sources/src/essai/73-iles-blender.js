@@ -24,7 +24,7 @@
         propriétaire ; celle-ci et le niveau de ville (plages d'indices BASE, VILLE_2, _3, _4) s'appliquent au dessin. Un changement
         de propriétaire ne reconstruit que drapeaux et liserés (quelques centaines de sommets). */
 const BLX={off:false,isl:{},base:'iles/',err:'',loaded:0,format:0,verif:{ok:0,taille:0,rejets:[]},
-  cfg:{essais:3,delais:[700,2500],maxDl:4,libere:45000,inactif:30000,tranche:6,budget25:96e6,budget3:64e6,recent:2000},
+  cfg:{essais:3,delais:[700,2500],maxDl:4,libere:45000,inactif:30000,tranche:6,budget25:96e6,budget3:128e6,recent:8000},
   dl:{n:0,q:[]},cuis:[],gl:null,stat:{req:0,essais:0,liberes25:0,liberes3:0,cuits:0}};
 /* empreinte SHA-256 (hexadécimal) ; null si l'API n'est pas disponible (contexte non sécurisé) : seule la taille est alors vérifiée */
 async function blxSha(buf){if(typeof crypto==='undefined'||!crypto.subtle)return null;const d=new Uint8Array(await crypto.subtle.digest('SHA-256',buf));let s='';for(const x of d)s+=(x<16?'0':'')+x.toString(16);return s;}
@@ -39,7 +39,7 @@ function blxB64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.le
 
 /* ---------- fichiers : état par fichier, nouveaux essais, file de téléchargement bornée (P1, P5) ---------- */
 function blxSlot(){return new Promise(r=>{if(BLX.dl.n<BLX.cfg.maxDl){BLX.dl.n++;r();}else BLX.dl.q.push(r);});}
-function blxFree(){const r=BLX.dl.q.shift();if(r)r();else BLX.dl.n--;}
+function blxFree(){const r=BLX.dl.q.pop();if(r)r();else BLX.dl.n--;}
 async function blxOnce(I,nom){
   await blxSlot();BLX.stat.req++;
   try{
@@ -176,6 +176,10 @@ function blxMesh(nodes){
   /* plage d'un niveau = fin de son groupe ; un niveau sans calque garde la plage du niveau inférieur */
   for(let L=2;L<=4;L++)if(fin[L]<fin[L-1])fin[L]=fin[L-1];
   return {P,N,C,I,nv,ni,fin,vgrp};}
+/* versions d'origine (avant les enveloppes de mesure de 75-mesure-ressources.js) : recopiées dans le travailleur de cuisson (8d) */
+const BLX_ORIG={blxGlb,blxMesh,w3Lit};
+/* lecture + cuisson d'un niveau 3D ; remplacée par la cuisson hors du fil principal (8d-cuisson-fond.js) quand elle est disponible */
+async function blxPrep(name,lod,buf){const mesh=blxMesh(blxGlb(buf));return {mesh,B:await blxCuire(name,lod,mesh)};}
 /* cuisson en tranches : même éclairage que w3Bake (fonction w3Lit partagée), sans la teinte du propriétaire ;
    4e composante = poids « sol » (faces tournées vers le haut) qui reçoit la teinte au dessin */
 function blxCuire(name,lod,mesh){
@@ -211,8 +215,8 @@ function blxWant3(name,lod){
   const G=I.g3[lod]={st:'en cours'},gl0=W3.gl;
   (async()=>{try{
       await blxHeights(name);
-      const buf=await blxFetch(name,I.m.glb[lod].fichier);const mesh=blxMesh(blxGlb(buf));
-      const t0=blxNow(),B=await blxCuire(name,lod,mesh),t1=blxNow();
+      const buf=await blxFetch(name,I.m.glb[lod].fichier);
+      const t0=blxNow(),{mesh,B}=await blxPrep(name,lod,buf),t1=blxNow();
       if(W3.gl!==gl0||I.g3[lod]!==G)return;   /* contexte perdu ou niveau libéré pendant la cuisson */
       const P=blxProg(),gl=W3.gl;let ib=null,type=gl.UNSIGNED_SHORT,vb,ni=mesh.ni,arr=B.O,draw='el';
       if(mesh.nv<=65535){ib=new Uint16Array(mesh.I);}else if(P.u32){ib=mesh.I;type=gl.UNSIGNED_INT;}
@@ -225,7 +229,7 @@ function blxWant3(name,lod){
       if(B.hull&&typeof toonUpHull==='function')toonUpHull(G,B.hull);   /* trait d'encre (style animé, 8c-style-anime.js) */
       BLX.stat.cuits++;BLX.cuis.push({ile:name,lod,ms:Math.round(t1-t0),sommets:mesh.nv,triangles:ni/3});
       if(typeof mesEv==='function')mesEv('cuisson 3D Blender (en tranches)',name,t0,t1,lod+' · '+mesh.nv+' sommets · '+(G.octets/1048576).toFixed(2)+' Mo envoyés');
-      if(!I.ready3){I.ready3=true;BLX.loaded++;blxRefresh(name);}
+      if(!I.ready3){I.ready3=true;I.tPret=blxNow();BLX.loaded++;blxRefresh(name);}
       dirty=true;}
     catch(err){G.st='echec';
       /* plus aucun niveau possible : rendu d'origine */
@@ -237,21 +241,25 @@ function blxYs(name,t){const I=BLX.isl[name];if(!I)return 0;const L=Math.max(1,M
 /* dessin des îles Blender visibles ; niveau voulu selon la taille à l'écran, sinon le plus proche déjà prêt (secours) */
 function blxDraw3(c,list,PK,near,far,fog,fd){
   const P=blxProg(),gl=P.gl,U=P.U,now=blxNow();let tris=0;
+  let base=true;for(const J of Object.values(BLX.isl))if(!J.ready3&&!J.fail3){base=false;break;}   /* tant qu'une île n'a pas sa forme simple, pas de préchargement des détails */
   gl.useProgram(P.p);gl.uniform3fv(U.eye,c.eye);gl.uniform3fv(U.cr,c.r);gl.uniform3fv(U.cu,c.u);gl.uniform3fv(U.cf,c.f);gl.uniform4f(U.P,1/c.tx,1/c.ty,near,far);gl.uniform3fv(U.fogc,fog);gl.uniform1f(U.fogd,fd);gl.uniform1f(U.T,W3.T||0);
   for(const t of list){const m=W3.models.get(t.id),I=BLX.isl[m.bx];if(!I)continue;m.ys=Math.max(m.ysd||0,blxYs(m.bx,t));   /* étiquette du nom : sous le modèle le plus détaillé arrivé */const k=PK.get(t.id)||9,L=R3_LOD;
-    const want=!L.on?'lod0':k<L.p1?'lod2':k<L.p2?'lod1':'lod0';blxWant3(m.bx,want);
-    if(L.on){if(k>=.8*L.p1)blxWant3(m.bx,'lod1');if(k>=.8*L.p2)blxWant3(m.bx,'lod0');}   /* préchargement */
+    const want=!L.on?'lod0':k<L.p1?'lod2':k<L.p2?'lod1':'lod0';if(!I.ready3&&want!=='lod2')blxWant3(m.bx,'lod2');   /* forme simple d'abord : l'île apparaît vite, le détail suit */
+    blxWant3(m.bx,want);
+    if(L.on&&base){if(k>=.8*L.p1){blxWant3(m.bx,'lod1');I.u3.lod1=now;}if(k>=.8*L.p2){blxWant3(m.bx,'lod0');I.u3.lod0=now;}}   /* préchargement (marqué utile : sinon libéré puis recuit en boucle) */
     const order=want==='lod0'?['lod0','lod1','lod2']:want==='lod1'?['lod1','lod2','lod0']:['lod2','lod1','lod0'];
     let G=null;for(const l of order){const g=I.g3[l];if(g&&g.st==='pret'){G=g;I.u3[l]=now;I.vu3=l;break;}}I.u3[want]=now;
     if(!G)continue;
     const lvl=Math.max(1,Math.min(4,blxLvl(t)||1)),n=G.fin[lvl];
     const own=t.owner>=0?r3c(COLORS[t.owner]):null;
     if(own){gl.uniform3f(U.oc,own[0],own[1],own[2]);gl.uniform1f(U.olo,Math.max(.15,own[0]*.3+own[1]*.59+own[2]*.11));gl.uniform1f(U.os,t.owner===ME?.30:.15);}else gl.uniform1f(U.os,0);
-    gl.uniform3f(U.off,t.x,t.y,0);
+    gl.uniform3f(U.off,t.x,t.y,blxMonte(I));
     gl.bindBuffer(gl.ARRAY_BUFFER,G.vb);gl.enableVertexAttribArray(P.lp);gl.vertexAttribPointer(P.lp,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(P.lc);gl.vertexAttribPointer(P.lc,4,gl.FLOAT,false,28,12);
     if(G.draw==='el'){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.drawElements(gl.TRIANGLES,n,G.type,0);}else gl.drawArrays(gl.TRIANGLES,0,n);
     tris+=n/3;}
   return tris;}
+/* apparition : l'île sort de l'eau en 0,6 s au lieu d'apparaître d'un coup (décalage vertical au dessin seulement) */
+function blxMonte(I){const t=I&&I.tPret;if(!t||(typeof REDUCE!=='undefined'&&REDUCE))return 0;const u=(blxNow()-t)/600;if(u>=1)return 0;dirty=true;const e=1-u;return -3.2*e*e*e;}
 /* rafraîchit l'île dans les deux modes (bascule « avant / après » du banc de mesure, ou modèles arrivés) */
 function blxRefresh(only){
   for(const name of Object.keys(BLX.isl)){if(only&&name!==only)continue;const t=terrs.find(q=>q.name===name);if(!t)continue;
