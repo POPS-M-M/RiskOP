@@ -383,7 +383,29 @@ def ic_fin(C):
     return (0, 0, 1.35), 3.4
 
 
-ICONES = [('ville', ic_ville), ('armee', ic_armee), ('commandant', ic_commandant), ('carte', ic_carte), ('diplomatie', ic_diplomatie), ('fin', ic_fin)]
+def ic_entrainement(C):
+    """entraînement : poteau de frappe en bois (makiwara) entouré de corde, gros haltère de fonte devant"""
+    tour('socle_e', C, 'bois', [(0, 0), (.95, 0), (1.0, .08), (.92, .2), (0, .2)], (0, .25, 0), n=40)
+    boite('poteau', C, 'bois2', .34, .28, 2.5, (0, .25, 1.42), bev=.04)
+    for k in range(7):
+        boite('corde%d' % k, C, 'sable', .4, .34, .085, (0, .25, 1.98 + k * .095), bev=.02, ep=.025)
+    boite('bras_g', C, 'bois2', .9, .16, .16, (-.55, .25, 1.35), (0, math.radians(-18), 0), bev=.03)
+    boite('bras_d', C, 'bois2', .9, .16, .16, (.55, .25, 1.35), (0, math.radians(18), 0), bev=.03)
+    # haltère : barre d'acier, deux disques de fonte de chaque côté, bagues dorées
+    M = Matrix.Translation((0, -.75, .46)) @ Matrix.Rotation(math.radians(-14), 4, 'Z')
+    parts = [tube('barre', C, 'acier', [(-1.15, 0, 0), (1.15, 0, 0)], .07, n=16, ep=.025)]
+    for sx in (-1, 1):
+        for j, (x, r, w) in enumerate([(.62, .46, .1), (.78, .38, .1)]):
+            parts.append(tour('disque%d%d' % (sx + 1, j), C, 'noir', [(0, -w), (r, -w), (r + .03, 0), (r, w), (0, w)], (0, 0, 0), n=40, ep=.03))
+            parts[-1].matrix_world = Matrix.Translation((sx * x, 0, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')
+        parts.append(tour('bague%d' % (sx + 1), C, 'or', [(0, -.05), (.12, -.05), (.12, .05), (0, .05)], (0, 0, 0), n=20, ep=.02))
+        parts[-1].matrix_world = Matrix.Translation((sx * .5, 0, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')
+    for p in parts:
+        p.matrix_world = M @ p.matrix_world
+    return (0, -.2, 1.2), 3.7
+
+
+ICONES = [('ville', ic_ville), ('armee', ic_armee), ('commandant', ic_commandant), ('carte', ic_carte), ('diplomatie', ic_diplomatie), ('fin', ic_fin), ('entrainement', ic_entrainement)]
 
 
 def scene():

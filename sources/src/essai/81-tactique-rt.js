@@ -501,9 +501,12 @@ function rtAI(R,sd){
         if(ready||R.t-P.t0>RT.APPROCHE||my.some(q=>rtContacts(R,q).length||R.t-q.lastCombat<1)||d<9){P.ph='assaut';}}}}
   for(const g of mine){if(g.state==='deroute'||(g.q[0]&&g.q[0].k==='retraite'))continue;
     if(g.sd===R.side&&g.ctrl==='manuel'&&!R.toutAuto)continue;
-    if(g.hero){if(rtSkillOk(R,g)&&(g.sd!==R.side||RT.skillAuto||R.toutAuto)){const b=rtSkillBest(R,g);if(b&&b.v>=5){rtCast(R,g,b.x,b.y);continue;}}
-      const f=near(g,foes.filter(f=>rtD(g,f)<6));if(f){rtSet(R,g,{k:'attaque',id:f.id});continue;}
-      const mates=mine.filter(q=>!q.hero);if(att&&mates.length){const m=near(g,mates.filter(q=>dO(q)<dO(g)+1))||near(g,mates);if(m&&rtD(g,m)>3)rtSet(R,g,{k:'avancer',x:m.cx,y:m.cy});else if(!g.q.length)rtSet(R,g,{k:'avancer',x:O.x,y:O.y});}
+    if(g.hero){const tac=g.tac||'soutien';   /* tactique choisie dans l'Entraînement (8k-entrainement.js) : fonce, soutien (comportement d'origine), garde */
+      if(rtSkillOk(R,g)&&(g.sd!==R.side||RT.skillAuto||R.toutAuto)){const b=rtSkillBest(R,g);if(b&&b.v>=(tac==='fonce'?3:5)){rtCast(R,g,b.x,b.y);continue;}}
+      const f=near(g,foes.filter(f=>rtD(g,f)<(tac==='fonce'?12:tac==='garde'?3.5:6)));if(f){rtSet(R,g,{k:'attaque',id:f.id});continue;}
+      const mates=mine.filter(q=>!q.hero);
+      if(tac==='fonce'&&foes.length){const f2=near(g,foes);if(f2){rtSet(R,g,{k:'avancer',x:f2.cx,y:f2.cy});continue;}}
+      if(tac==='garde'&&mates.length){const m=near(g,mates);if(m&&rtD(g,m)>2.5)rtSet(R,g,{k:'aller',x:m.cx,y:m.cy});continue;}if(att&&mates.length){const m=near(g,mates.filter(q=>dO(q)<dO(g)+1))||near(g,mates);if(m&&rtD(g,m)>3)rtSet(R,g,{k:'avancer',x:m.cx,y:m.cy});else if(!g.q.length)rtSet(R,g,{k:'avancer',x:O.x,y:O.y});}
       else if(!att&&Math.hypot(g.ax-g.post[0],g.ay-g.post[1])>2)rtSet(R,g,{k:'aller',x:g.post[0],y:g.post[1]});
       continue;}
     const U=RT_U[g.kind];
@@ -808,7 +811,7 @@ function rtUI(R){
     h+='<button data-rt="sel:'+g.id+'" style="--rt-camp:'+F.c+'" class="rt-card'+(on?' on':'')+(a?'':' off')+(g.hero?' hero':'')+' st-'+g.state+'" title="'+esc((g.hero||U.n)+' · '+rtOrdTxt(R,g))+'">'
       +'<i class="rt-badge '+(g.ctrl==='manuel'?'man':'aut')+'">'+(g.ctrl==='manuel'?'MANUEL':'AUTO')+'</i>'
       +'<span class="rt-pic">'+(img?'<img src="'+img+'" alt="">':'<em>'+U.ic+'</em>')+'</span>'
-      +'<span class="rt-ct"><b>'+esc(g.hero||U.n)+'</b><span>'+(g.hero?Math.ceil(Math.max(0,g.hp))+'<small>/'+Math.round(g.hp0)+'</small>':Math.ceil(g.n-1e-6)+'<small>/'+Math.ceil(g.n0-1e-6)+'</small>')+'</span></span>'
+      +'<span class="rt-ct"><b>'+esc(g.hero||U.n)+'</b><span>'+(g.hero?Math.ceil(Math.max(0,g.hp)-1e-6)+'<small>/'+Math.ceil(g.hp0-1e-6)+'</small>':Math.ceil(g.n-1e-6)+'<small>/'+Math.ceil(g.n0-1e-6)+'</small>')+'</span></span>'
       +(g.hero?'<i class="rt-mb hp"><b style="width:'+Math.round(100*Math.max(0,g.hp)/g.hp0)+'%"></b></i>':'<i class="rt-mb"><b style="width:'+Math.round(g.m)+'%" class="'+(g.m<30?'bas':g.m<60?'moy':'')+'"></b><u style="left:30%"></u><u style="left:60%"></u></i>')
       +'<small>'+(a?(g.hero?'':esc(RT_ETAT[g.state])+' · ')+esc(rtOrdTxt(R,g)):esc(rtOrdTxt(R,g)))+'</small></button>';});
   put('rt-cards',h);
