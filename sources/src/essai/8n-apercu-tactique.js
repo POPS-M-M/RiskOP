@@ -18,13 +18,13 @@ function apReset(force){
 }
 function apBilan(R){const L=sd=>R.G.filter(g=>g.sd===sd&&!g.hero),n=sd=>Math.round(L(sd).reduce((a,g)=>a+(g.sorti?0:Math.max(0,g.n)),0)),n0=sd=>Math.round(L(sd).reduce((a,g)=>a+g.n0,0));
   const H=R.G.filter(g=>g.sd===0&&g.hero);
-  return {w:R.end?R.end.w:1,why:R.end?R.end.why:'',t:R.end?R.end.t:R.t,m:n(0),m0:n0(0),e:n(1),e0:n0(1),h:H.filter(g=>rtAlive(g)).length,h0:H.length};}
+  return {et:R.etoiles?R.etoiles.txt:'',w:R.end?R.end.w:1,why:R.end?R.end.why:'',t:R.end?R.end.t:R.t,m:n(0),m0:n0(0),e:n(1),e0:n0(1),h:H.filter(g=>rtAlive(g)).length,h0:H.length};}
 function apMin(t){t=Math.round(t);return Math.floor(t/60)+' min '+String(t%60).padStart(2,'0');}
 function apTexte(){const el=document.getElementById('ent-ap-r');if(!el)return;const r=AP.res;
   if(!r){el.innerHTML='<small class="ent-n">Aperçu indisponible (il faut une île à vous et le rendu 3D).</small>';return;}
   el.innerHTML='<b class="'+(r.w===0?'ap-ok':'ap-ko')+'">'+(r.w===0?'Victoire':'Défaite')+'</b> en '+apMin(r.t)
-    +' · vos troupes '+r.m+' / '+r.m0+' · adversaire '+r.e+' / '+r.e0+(r.h0?' · commandants debout '+r.h+' / '+r.h0:'')
-    +'<small class="ent-n">'+entE(r.why)+'</small>';}
+    +(r.et?' '+r.et:'')+' · vos troupes '+r.m+' / '+r.m0+' · adversaire '+r.e+' / '+r.e0+(r.h0?' · commandants debout '+r.h+' / '+r.h0:'')
+    +'<small class="ent-n">'+entE(r.why.replace(/^[★☆]+ \d+ % · /,''))+'</small>';}
 /* dessin vu de dessus : votre camp à gauche, l'objectif (cercle doré) à droite */
 function apDraw(){
   const cv=document.getElementById('ent-ap'),R=AP.R;if(!cv)return false;const x=cv.getContext('2d');
@@ -34,8 +34,10 @@ function apDraw(){
   const M=R.M,W=M.W,H=M.H,cs=Math.min(Wc/W,Hc/H),ox=(Wc-cs*W)/2,oy=(Hc-cs*H)/2;
   const P=(i,j)=>[ox+(W-1-i+.5)*cs,oy+(j+.5)*cs],Pw=(wx,wy)=>{const [i,j]=M.ij(wx,wy);return P(i,j);};
   for(const r of M.T)for(const c of r){const [px,py]=P(c.i,c.j);
-    x.fillStyle=!M.pass(c)?(c.k==='eau'||c.wet?'#1f4a66':'#4a4036'):c.k==='couvert'?'#3d6a34':c.haut?'#9a8a5a':'#7d8a52';
+    x.fillStyle=c.k==='mur'?'#b98a4e':c.k==='tour'?'#7a6a58':!M.pass(c)?(c.k==='eau'||c.wet?'#1f4a66':'#4a4036'):c.k==='couvert'?'#3d6a34':c.haut?'#9a8a5a':'#7d8a52';
     x.fillRect(px-cs/2+.5,py-cs/2+.5,cs-1,cs-1);}
+  const B=M.base;if(B)for(const T of B.tours){const [px,py]=Pw(T.x,T.y);x.beginPath();x.arc(px,py,cs*.42,0,6.283);x.fillStyle=T.abat?'#555':'#e8c35a';x.fill();
+    if(!T.abat){x.fillStyle='#2b2b2b';x.fillRect(px-cs*.45,py-cs*.72,cs*.9,3);x.fillStyle='#7bd88f';x.fillRect(px-cs*.45,py-cs*.72,cs*.9*T.pv/T.pv0,3);}}
   const O=R.obj,[qx,qy]=Pw(O.x,O.y),rr=RT.OBJR*cs/M.S;
   x.strokeStyle='rgba(245,197,24,.9)';x.lineWidth=2;x.beginPath();x.arc(qx,qy,rr,0,6.283);x.stroke();
   x.fillStyle='rgba(245,197,24,'+(.12+.3*Math.min(1,R.hold/RT.HOLD))+')';x.fill();
