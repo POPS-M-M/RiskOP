@@ -38,8 +38,8 @@ function portBuild(t,m){
     if(rnd()<.55){const b=(.28+rnd()*.12)*sc;G.box(p[0]-b/2,p[1]-b/2,zd,b,b,b,r3c(rnd()<.5?'#9c7442':'#86633a'),r3c('#b48a55'));}
     else G.cyl(p[0],p[1],zd,.16*sc,.38*sc,r3c('#6b4a2a'),8,r3c('#7d5a34'));}
   /* navire amarré le long du ponton (île tenue), si l'eau est assez libre */
-  let ship=null;if(t.owner>=0){const rS=Math.max(rR+3.6*sc,r1-4.2*sc),side=(t.id%2?1:-1),lS=side*(w+1.45*sc),q=P(rS,lS,0);
-    const free=[-3.6,0,3.8].every(u=>{const x=c*(rS+u*sc)+px*lS,y=s*(rS+u*sc)+py*lS;return H(x,y)<.02;});
+  let ship=null;if(t.owner>=0){const rS=Math.max(r1-3.4*sc,rc+5.2*sc),side=(t.id%2?1:-1),lS=side*(w+1.45*sc),q=P(rS,lS,0);
+    const free=[-3.9,-1.5,1,3.4].every(u=>{const x=c*(rS-u*sc)+px*lS,y=s*(rS-u*sc)+py*lS;return H(x,y)<.02;});
     if(free){const col=r3c(COLORS[t.owner]||'#c9b48a'),fac=typeof pxCrewId==='function'?pxCrewId(t.owner):'pirate';
       b3Ship(G,q[0],q[1],a+Math.PI,col,fac,sc,0);ship=1;
       /* amarres */for(const u of [-2.6,2.8]){const A=P(rS-u*sc,side*(w+.42*sc),1.0*sc),B=P(rS-u*sc,side*w,zd+.25*sc);G.quad(A,B,[B[0],B[1],B[2]+.04],[A[0],A[1],A[2]+.04],rope);}}}
@@ -58,4 +58,4 @@ function portsDraw(c){
     if(al<.995){const A=e.arr.slice();for(let v=0;v<A.length;v+=7){A[v+3]*=al;A[v+4]*=al;A[v+5]*=al;A[v+6]=al;}w3DrawArr(c,A,true);}else w3DrawArr(c,e.arr,false);}
   PORT.st.vus=vus;}
 {const ld0=pxLandings;pxLandings=function(c,now){try{portsDraw(c);}catch(e){console.warn('ports désactivés :',e);PORT.on=false;}return ld0(c,now);};}
-window.__PORT=PORT;
+PORT.build=portBuild;window.__PORT=PORT;
