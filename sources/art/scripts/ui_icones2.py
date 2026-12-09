@@ -77,7 +77,7 @@ def mat(nom, img=None):
         col = _mix(T, sp, col, (1, 1, 1))
     emi = N.new('ShaderNodeEmission'); T.links.new(col, emi.inputs[0])
     if nom == 'verre':
-        tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .16
+        tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .1
         T.links.new(tr.outputs[0], mx.inputs[1]); T.links.new(emi.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], out.inputs[0])
         for a, v in (('surface_render_method', 'BLENDED'), ('blend_method', 'BLEND')):
             try: setattr(m, a, v)
@@ -267,9 +267,7 @@ def ic_commandant(C):
 
 
 def _img_carte(nom, w=512, h=384):
-    im = bpy.data.images.get(nom)
-    if im: bpy.data.images.remove(im)
-    im = bpy.data.images.new(nom, w, h)
+    im = bpy.data.images.get(nom) or bpy.data.images.new(nom, w, h)
     import numpy as np
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); u = xx / w; v = yy / h
     rnd = np.random.default_rng(3)
@@ -321,9 +319,7 @@ def ic_carte(C):
 
 
 def _img_traite(nom, w=384, h=512):
-    im = bpy.data.images.get(nom)
-    if im: bpy.data.images.remove(im)
-    im = bpy.data.images.new(nom, w, h)
+    im = bpy.data.images.get(nom) or bpy.data.images.new(nom, w, h)
     import numpy as np
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); u = xx / w; v = 1 - yy / h
     col = np.stack([np.full_like(u, .97), np.full_like(u, .89), np.full_like(u, .68)], -1)
