@@ -4,7 +4,7 @@
    - Survol d'une île voisine (île à vous choisie, ou glisser depuis elle) : bulle « 15 contre 18 · défaite probable »,
      avec la chance calculée par le même calcul que le jeu (attTotal / defTotal, hasard ±10 % de chaque côté),
      et la plus petite part (25-100 %) qui gagne si la part choisie perd.
-   - Petite barre « Envoi 25/50/75/100 % » sous l'île à vous choisie (la part reste réglable sans ouvrir Armée).
+   - Petite barre « Envoi depuis <île> 25/50/75/100 % » au-dessus des boutons du bas quand une île à vous est choisie (la part reste réglable sans ouvrir Armée).
    - Ordre donné avec moins d'une chance sur trois : avertissement.
    localStorage rk-assaut=0 coupe le module. */
 const ASA={on:localStorage.getItem('rk-assaut')!=='0',mx:-1,my:-1,k:'',v:null};
@@ -31,14 +31,14 @@ function asaEval(from,to,pct){
     if(asaChance(attTotal(ME,v,t,false,from,undefined,ui.stance|0),defTotal(t,v,false))>=.6){mieux=q;break;}}
   return {p,n:Math.floor(sumU(u)),d:Math.floor(tr(t)),A,D,mieux};
 }
-function asaMot(p){return p>=.95?['victoire assurée','ok']:p>=.6?['victoire probable','ok']:p>=.4?['issue incertaine','mid']:p>0.05?['défaite probable','ko']:['défaite assurée','ko'];}
+function asaMot(p){return p>=.999?['victoire assurée','ok']:p>=.6?['victoire probable','ok']:p>=.4?['issue incertaine','mid']:p>.001?['défaite probable','ko']:['défaite assurée','ko'];}
 function asaCss(){
   if(document.getElementById('asa-css'))return;
   const s=document.createElement('style');s.id='asa-css';
   s.textContent='#asa-tip{position:fixed;z-index:60;pointer-events:none;background:#17171b;border:1px solid #2c2c33;border-left:4px solid var(--c,#f5c518);border-radius:8px;padding:6px 10px;color:#eee;font:600 12.5px/1.35 system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.5);max-width:260px}'
     +'#asa-tip b{color:var(--c,#f5c518)}#asa-tip .s{display:block;color:#aaa;font-weight:500;font-size:11.5px}'
     +'#asa-tip.ok{--c:#7bd88f}#asa-tip.mid{--c:#f5c518}#asa-tip.ko{--c:#ff7a6a}'
-    +'#asa-bar{position:fixed;z-index:30;display:flex;gap:3px;align-items:center;transform:translate(0,-50%);background:rgba(16,16,19,.92);border:1px solid #2c2c33;border-radius:9px;padding:3px 5px;font:600 11.5px system-ui,sans-serif;color:#ccc;box-shadow:0 4px 12px rgba(0,0,0,.45)}'
+    +'#asa-bar{position:fixed;z-index:30;display:flex;gap:3px;align-items:center;left:50%;bottom:122px;transform:translate(-50%,0);background:rgba(16,16,19,.92);border:1px solid #2c2c33;border-radius:9px;padding:3px 5px;font:600 11.5px system-ui,sans-serif;color:#ccc;box-shadow:0 4px 12px rgba(0,0,0,.45)}'
     +'#asa-bar button{background:#1b1b20;border:1px solid #333;color:#ddd;border-radius:6px;padding:2px 6px;font:700 11.5px system-ui,sans-serif;cursor:pointer}'
     +'#asa-bar button.on{background:#f5c518;color:#1a1a1a;border-color:#f5c518}#asa-bar span{padding:0 3px}'
     +'body.rtrun #asa-tip,body.rtrun #asa-bar,body.opb-attente #asa-bar,body.opb-attente #asa-tip{display:none!important}';
@@ -51,12 +51,6 @@ function asaVisible(){
   for(const id of ['op-ent','op-livre','ville-ov'])
     {const e=document.getElementById(id);if(e&&e.offsetParent!==null&&getComputedStyle(e).display!=='none'&&e.classList.contains('open'))return false;}
   return true;
-}
-function asaScreen(t){
-  try{if(typeof W3!=='undefined'&&W3.on!==false&&typeof w3Proj==='function'&&document.querySelector('.mapwrap.w3')){
-      const p=w3Proj(t.x,t.y,0);if(!p)return null;const r=canvas.getBoundingClientRect();
-      return {x:r.left+p.sx*r.width/canvas.width,y:r.top+p.sy*r.height/canvas.height};}}catch(_){}
-  return null;
 }
 function asaTick(){
   const tip=asaEl('asa-tip'),bar=asaEl('asa-bar');
@@ -75,7 +69,7 @@ function asaTick(){
       else if(v.boss){h='<b>'+esc(terrs[to].name)+'</b> : un boss garde l’île';cl='mid';}
       else if(v.why){h=esc(v.why);cl='ko';}
       else{const [m,c]=asaMot(v.p);cl=c;
-        h='<b>'+m+'</b> · '+v.n+' contre '+v.d+' ('+pc+')<span class="s">Force '+Math.round(v.A)+' contre '+Math.round(v.D)+' · chance '+Math.round(v.p*100)+' %'
+        h='<b>'+m+'</b> · '+v.n+' contre '+v.d+' ('+pc+')<span class="s">Force '+Math.round(v.A)+' contre '+Math.round(v.D)+' · chance '+(v.p>0&&v.p<1?Math.min(99,Math.max(1,Math.round(v.p*100))):Math.round(v.p*100))+' %'
           +(v.mieux?' · à '+Math.round(v.mieux*100)+' % : victoire probable':(v.p<.4?' · même à 100 % : trop faible':''))+'</span>';}
       tip.className=cl;tip.innerHTML=h;tip.style.display='block';
       const w=tip.offsetWidth,hh=tip.offsetHeight;
@@ -85,12 +79,10 @@ function asaTick(){
   /* barre d'envoi sous l'île choisie */
   const s=ui.sel>=0?terrs[ui.sel]:null;
   if(s&&s.owner===ME&&!(TM.on&&TM.phase!=='plan')){
-    const p=asaScreen(s);
-    if(p&&p.y>60&&p.y<innerHeight-40&&p.x<innerWidth-230){
-      const cur=Math.round(ui.pct*100),key=cur+'|'+Math.floor(sumU(s.u));
-      if(bar.dataset.k!==key){bar.dataset.k=key;
-        bar.innerHTML='<span>Envoi</span>'+[25,50,75,100].map(v=>'<button type="button" data-asa="'+v+'" class="'+(v===cur?'on':'')+'">'+v+'</button>').join('')+'<span>%</span>';}
-      bar.style.display='flex';bar.style.left=(p.x+46)+'px';bar.style.top=p.y+'px';return;}
+    const cur=Math.round(ui.pct*100),key=s.id+'|'+cur+'|'+Math.floor(sumU(s.u));
+    if(bar.dataset.k!==key){bar.dataset.k=key;
+      bar.innerHTML='<span>Envoi depuis <b style="color:#f5c518">'+esc(s.name)+'</b> ('+Math.floor(sumU(s.u))+')</span>'+[25,50,75,100].map(v=>'<button type="button" data-asa="'+v+'" class="'+(v===cur?'on':'')+'">'+v+'</button>').join('')+'<span>%</span>';}
+    bar.style.display='flex';return;
   }
   bar.style.display='none';
 }

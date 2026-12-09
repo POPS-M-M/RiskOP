@@ -30,7 +30,7 @@ const GFX_VS='attribute vec2 k;attribute vec4 a0;attribute vec4 a1;attribute vec
 const GFX_FS='precision mediump float;varying vec2 uv;varying vec4 col;varying float md;varying float vz;varying vec2 q;varying float fy;varying float st;uniform sampler2D T;uniform vec3 fogc;uniform float fogd,lb,tm;'
  +'void main(){float f=clamp((vz-fogd)/(fogd*1.6),0.,.7);'
  /* sprite : pixels de la planche ; pieds un peu assombris (contact), teinte chaude du soleil (col.r = hauteur de l'assombrissement) */
- +'if(md<.5){vec4 t=texture2D(T,uv,lb);if(t.a<.01)discard;float ao=mix(.72,1.,smoothstep(0.,col.r,fy));vec3 c=t.rgb*ao*vec3(1.03,1.,.95);c=mix(c,vec3(1.,.97,.9)*t.a,clamp(col.g-1.,0.,.9));c=mix(c,fogc*t.a,f);gl_FragColor=vec4(c,t.a)*col.a;}'
+ +'if(md<.5){vec4 t=texture2D(T,uv,lb);if(t.a<.01)discard;float ao=mix(.72,1.,smoothstep(0.,col.r,fy));vec3 c=t.rgb*ao*vec3(1.03,1.,.95);if(col.b<.999){float l=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(l)*vec3(.8,.86,1.02),(1.-col.b));}c=mix(c,vec3(1.,.97,.9)*t.a,clamp(col.g-1.,0.,.9));c=mix(c,fogc*t.a,f);gl_FragColor=vec4(c,t.a)*col.a;}'
  /* ombre de contact : tache douce */
  +'else if(md<1.5){float d=length(q);float a=exp(-d*d*3.4)*(1.-smoothstep(.85,1.,d))*col.a;if(a<.004)discard;gl_FragColor=vec4(vec3(.04,.03,.06)*a,a);}'
  /* marqueur de camp : arc fin, plein devant les pieds, discret derrière */
@@ -74,7 +74,7 @@ function gfxProg(){
     const br=f.anim==='garde'?1+.012*Math.sin(ts*2.4+(f.ph||0)*6.28):1;
     let L=-cx*u,Rr=(w-cx)*u,u0=ax/AW,u1=(ax+w)/AW;if(f.flip){const l=L;L=-Rr;Rr=-l;const uu=u0;u0=u1;u1=uu;}
     const B=-(h-cy)*u*br,T=cy*u*br;
-    spr.push([p.z,X,f.x,f.y,f.z,0,u0,ay/AH,u1,(ay+h)/AH,L,Rr,B,T,.11*hs,1+(f.flash||0),1,al]);
+    spr.push([p.z,X,f.x,f.y,f.z,0,u0,ay/AH,u1,(ay+h)/AH,L,Rr,B,T,.11*hs,1+(f.flash||0),1-(f.tn||0),al]);   /* f.tn : teinte froide et désaturée (adversaire aux mêmes planches que vous, 9 déc.) */
     if(hpx>=3){const fw=f.dec?f.ow:.17*hs*(cm?1.15:1);
       gnd.push([0,X,f.x,f.y,f.z+.012,1,0,0,1,1,-fw*1.25,fw*1.25,-fw*.75,fw*.75,0,0,0,.55*al]);
       if(hpx>=8)sh.push([0,X,f.x,f.y,f.z+.010,4,u0,ay/AH,u1,(ay+h)/AH,L,Rr,0,T-B,0,0,0,.30*al]);

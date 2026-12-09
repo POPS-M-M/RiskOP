@@ -607,6 +607,8 @@ const rtAnDur=(g,an)=>an==='attaque'?tacAnDur(g.asset,'attaque')+.08:an==='prepa
 function rtAnims(R){for(const g of R.G)for(const s of g.sol)if(s.an&&s.an!=='cri'&&!s.dead&&R.t-s.at>rtAnDur(g,s.an))s.an=null;}
 function rtFigs(R,c){
   const rT=R.rT,al0=R.alpha;
+  /* 9 déc. : quand les deux camps portent les mêmes planches (Habitants, équipage contre équipage), l'adversaire est désaturé et refroidi */
+  const C2=R.spec&&R.spec.camps,meme=!!(C2&&C2[0]&&C2[1]&&rtAsset(C2[0].fac,'guerrier')===rtAsset(C2[1].fac,'guerrier'));
   for(const g of R.G){if(g.sorti)continue;const col=g.sd===R.side?'#4a8fe0':'#e0484f';
     for(const s of g.sol){if(s.dead&&rT>s.dieT+1.3)continue;
       let x=s.px+(s.x-s.px)*al0,y=s.py+(s.y-s.py)*al0;const z0=R.M.z(x,y);let an='garde',t=rT+s.ph*3,al=1,z=z0,flash=0,bob=0;
@@ -621,7 +623,7 @@ function rtFigs(R,c){
       if(rT>=s.hitT&&rT-s.hitT<.18)flash=.35*(1-(rT-s.hitT)/.18);
       /* regard : retournement seulement au-delà d'un seuil (pas de clignotement face caméra) */
       const dot=Math.cos(s.face)*c.r[0]+Math.sin(s.face)*c.r[1];if(dot<-.18)s.fl=true;else if(dot>.18)s.fl=false;else if(s.fl===undefined)s.fl=dot<0;
-      trpPush({asset:g.asset,x,y,z:z+bob,anim:an,t,flip:s.fl,al,own:s.dead?undefined:col,hs:g.hero?RT.hsCmd:RT.hs,cmd:!!g.hero,flash,ph:s.ph});}}
+      trpPush({asset:g.asset,x,y,z:z+bob,anim:an,t,flip:s.fl,al,own:s.dead?undefined:col,hs:g.hero?RT.hsCmd:RT.hs,cmd:!!g.hero,flash,ph:s.ph,tn:meme&&!g.hero&&g.sd!==R.side?.55:0});}}
 }
 function rtTiles(R){
   const M=R.M,L=[],h=M.S*.48,u=M.U,C=RT_COL,rT=R.rT,T=(x,y,z,st,col,a,sz)=>L.push([x,y,z,(sz||1)*h,u[0],u[1],st,col[0],col[1],col[2],a]);
