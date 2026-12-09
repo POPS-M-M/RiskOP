@@ -37,6 +37,7 @@ function opbBuild(){
   document.body.appendChild(bou);
 }
 function opbAct(k){
+  if(k!=='carte')OPBAR.carte=false;
   if(k==='ville'){const b=opbNav('[data-vilgo]');if(b)b.click();return;}
   if(k==='commandant'){const b=opbNav('[data-opl="leg"]');if(b)b.click();return;}
   if(k==='diplomatie'){const b=opbNav('[data-opl="dip"]');if(b)b.click();return;}
@@ -76,7 +77,7 @@ function opbInfo(){
     +'<div class="opi-l"><span class="opi-ic" style="background:'+ec+'">'+ei+'</span><span>État : <b>'+et+'</b></span></div>'
     +'<div class="opi-l opi-s"><span>'+(TYPES[t.type]?TYPES[t.type].n:'')+(R?' · '+R.n:'')+(t.city?' · ville '+t.city.lvl:'')+'</span></div>';
   let L=[];
-  if(sel&&mine){if(document.body.classList.contains('op-side-off')&&ui.tab!=='army'){ui.tab='army';try{renderPanel(true);}catch(_){}}L=opbSideBtns();}
+  if(sel&&mine&&ui.tab==='army')L=opbSideBtns();
   const bt=(o,i)=>'<button type="button" data-opq="'+i+'"'+(o.dis?' disabled':'')+' class="'+(o.on?'on':'')+'"'+(o.tip?' title="'+opbEsc(o.tip)+'"':'')+'>'+opbEsc(o.lab)+'</button>';
   const g=k=>L.map((o,i)=>[o,i]).filter(([o])=>k(o.a)).map(([o,i])=>bt(o,i)).join('');
   if(L.length)h+='<div class="opi-sep">Ordres</div><div class="opi-r">'+g(a=>a==='recruit')+g(a=>a==='fort')+'</div>'
@@ -117,7 +118,7 @@ setInterval(()=>{try{opbTick();}catch(e){console.warn('interface :',e);}},250);
  st.textContent=[
   '#op-camp,#op-info,#op-actions,#op-boussole,#op-tour{display:none}',
   /* ce qui disparaît de l'écran principal (toujours accessible ailleurs) */
-  I+' .hud .brand,'+I+' #players,'+I+' #phase,'+I+' #selcard,'+I+' #op-livre-nav,'+I+' #b-side{display:none!important}',
+  I+' .hud .brand,'+I+' #players,'+I+' #phase,'+I+' #selcard,'+I+' #op-livre-nav,'+I+'.op-side-off #b-side{display:none!important}',
   I+' #cs-hud{display:none!important}',
   I+'.opb-carte #cs-hud{display:block!important;left:14px!important;top:178px!important;max-height:calc(100vh - 178px - 150px)!important;width:290px!important}',
   I+'.opb-carte #players{display:flex!important;position:fixed!important;left:320px!important;right:280px!important;top:10px!important;margin:0!important;z-index:41;flex-wrap:wrap;justify-content:center}',
@@ -149,7 +150,7 @@ setInterval(()=>{try{opbTick();}catch(e){console.warn('interface :',e);}},250);
   /* panneau Informations, à droite */
   I+' #op-info{display:block;position:fixed;right:10px;top:64px;width:262px;z-index:41;padding:10px 12px 10px;background:'+PARCH+';color:#2a1a0c;border:3px solid #3a2110;border-radius:12px;'
    +'box-shadow:inset 0 0 0 2px #c9a35a,inset 0 -4px 0 rgba(160,110,30,.25),0 8px 18px rgba(0,0,0,.5);font:600 14px/1.3 system-ui,sans-serif}',
-  I+' #op-info[hidden],'+I+':not(.op-side-off) #op-info,'+I+'.op-livre #op-info{display:none}',
+  I+' #op-info[hidden],'+I+':not(.op-side-off) #op-info,'+I+'.op-livre #op-info,'+I+'.vil #op-info{display:none}',
   I+' #op-info .opi-h{display:flex;align-items:center;gap:8px;padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid rgba(58,33,16,.35)}',
   I+' #op-info .opi-h b{font:400 20px/1 var(--f-display);letter-spacing:.4px;color:#2a1a0c}',
   I+' #op-info .opi-i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#2a1a0c;color:#fff6df;font:italic 800 15px/1 Georgia,serif}',
@@ -160,7 +161,7 @@ setInterval(()=>{try{opbTick();}catch(e){console.warn('interface :',e);}},250);
   I+' #op-info .opi-ic{flex:none;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:#5a3417;color:#fff;font-size:13px;border:1.5px solid #2a1a0c}',
   I+' #op-info .opi-s{color:#6b5330;font-size:12px;font-weight:600}',
   I+' #op-info .opi-sep{margin:8px 0 3px;font:800 11px/1 system-ui;text-transform:uppercase;letter-spacing:.07em;color:#8e5b00}',
-  I+' #op-info .opi-r{display:flex;flex-wrap:wrap;gap:5px}',I+' #op-info .opi-pct button{flex:1}',
+  I+' #op-info .opi-r{display:flex;flex-wrap:wrap;gap:5px}',I+' #op-info .opi-pct button{flex:1;white-space:nowrap;padding:6px 4px!important}',
   I+' #op-info .opi-aide{margin-top:5px;font-size:12px;color:#6b5330;font-weight:600}',
   I+' #op-info .opi-bas{margin-top:9px}',
   I+' #op-info button[data-opq],'+I+' #op-info .opi-bas button{font:800 12.5px/1.15 system-ui,sans-serif;padding:6px 10px;border-radius:9px;background:linear-gradient(180deg,#4a2c14,#2e1a0a);color:#fff6df;border:1.5px solid #2a1a0c;cursor:pointer}',
@@ -189,7 +190,8 @@ setInterval(()=>{try{opbTick();}catch(e){console.warn('interface :',e);}},250);
   I+' .zoomctl{top:auto!important;bottom:130px!important;right:12px!important;left:auto!important;z-index:41}',
   /* vue de la ville : sa barre remonte au-dessus des boutons ; panneau de l'île ouvert : les boutons se décalent */
   I+'.vil #vil .vil-bar,'+I+'.vil #vil .vil-aide{bottom:122px!important}',
-  I+':not(.op-side-off) #op-actions{right:404px}',
+  I+':not(.op-side-off):not(.op-livre) #side{top:64px!important;bottom:122px!important;height:auto!important;max-height:none!important;border:3px solid #3a2110!important;border-radius:12px!important;box-shadow:inset 0 0 0 2px #8a5a2b,0 8px 18px rgba(0,0,0,.55)!important}',
+  I+':not(.op-side-off) .zoomctl{right:404px!important}',
   /* avant la partie, en combat, dans le Livre : rien de tout cela */
   I+'.opb-attente #op-camp,'+I+'.opb-attente #op-info,'+I+'.opb-attente #op-actions,'+I+'.opb-attente #op-boussole,'+I+'.opb-attente #op-tour{display:none!important}',
   I+'.op-livre #op-actions,'+I+'.op-livre #op-boussole{visibility:hidden}',
