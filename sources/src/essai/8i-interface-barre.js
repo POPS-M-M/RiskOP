@@ -16,6 +16,7 @@ function opbBarre(){let b=document.getElementById('op-barre');if(!b){b=document.
   b.innerHTML='<div class="opb-act"></div><div class="opb-fin"></div>';b.addEventListener('pointerdown',e=>e.stopPropagation());document.body.appendChild(b);}return b;}
 function opbRanger(){
   const on=OPBAR.on&&typeof OPUI!=='undefined'&&OPUI.on&&document.body&&!document.body.classList.contains('rtrun');
+  document.body.classList.toggle('opb-attente',!!on&&!started);
   document.body.classList.toggle('op-img',!!on);
   const b=opbBarre(),nav=document.getElementById('op-livre-nav'),fin=document.getElementById('b-end');
   for(const [e,box] of [[nav,b.querySelector('.opb-act')],[fin,b.querySelector('.opb-fin')]]){if(!e)continue;
@@ -53,5 +54,55 @@ setInterval(()=>{try{opbRanger();}catch(e){console.warn('barre d\'actions :',e);
   I+' #cs-hud{max-height:calc(100vh - var(--opui-top,214px) - 330px)!important;width:280px}',
   /* combats : la barre se range */
   'body.rtrun #op-barre,body.tacrun #op-barre{display:none!important}'
+].join('\n');document.head.appendChild(st);}
+/* ---------- petite fiche : les ordres de l'île sans ouvrir le panneau ----------
+   Constat en jouant : avec le panneau fermé, Fortifier, Recruter et le choix 25/50/75/100 % n'étaient plus visibles
+   (ils vivent dans le panneau de droite). On les recopie dans la petite fiche : chaque bouton clique le vrai bouton du panneau,
+   donc mêmes règles, mêmes coûts, mêmes refus. */
+function opbSideBtns(){const s=document.getElementById('side');if(!s)return [];
+  const L=[];for(const b of s.querySelectorAll('[data-act="fort"],.mqrec .mqu [data-act="recruit"],[data-act="pct"]')){
+    if(b.closest('.mqf'))continue;const a=b.dataset.act;let lab=b.textContent.trim();
+    if(a==='recruit'){const u=b.closest('.mqu'),n=u&&u.querySelector('b');lab=(n?n.textContent.trim()+' ':'')+lab;}
+    if(a==='fort')lab='Fortifier '+lab.replace(/^\S*\s*/,'').replace(/^Fortifier\s*·\s*/,'');
+    L.push({a,v:b.dataset.v,lab,dis:b.disabled,on:b.classList.contains('on'),tip:b.title||''});}
+  return L;}
+function opbFiche(){
+  const el=document.getElementById('selcard');if(!el)return;let q=el.querySelector('.opq');
+  const t=(typeof ui!=='undefined'&&ui.sel>=0&&started&&!over)?terrs[ui.sel]:null;
+  if(!document.body.classList.contains('op-img')||el.hidden||!t||t.owner!==ME){if(q)q.remove();opbPlace(null);return;}
+  if(document.body.classList.contains('op-side-off')&&ui.tab!=='army'){ui.tab='army';try{renderPanel(true);}catch(_){}}
+  const L=opbSideBtns();if(!L.length){if(q)q.remove();opbPlace(t);return;}
+  const bt=(o,i)=>'<button type="button" data-opq="'+i+'"'+(o.dis?' disabled':'')+' class="'+(o.on?'on':'')+'"'+(o.tip?' title="'+o.tip.replace(/"/g,'&quot;')+'"':'')+'>'+o.lab+'</button>';
+  const g=k=>L.map((o,i)=>[o,i]).filter(([o])=>k(o.a)).map(([o,i])=>bt(o,i)).join('');
+  const h='<div class="opq-r">'+g(a=>a==='recruit')+g(a=>a==='fort')+'</div>'
+    +'<div class="opq-l">Envoyer</div><div class="opq-r opq-pct">'+g(a=>a==='pct')+'</div>'
+    +'<div class="opq-h">puis cliquez une île voisine</div>';
+  if(!q){q=document.createElement('div');q.className='opq';el.insertBefore(q,el.querySelector('.go'));}
+  if(q.__h!==h){q.innerHTML=h;q.__h=h;q.__L=L;}
+  opbPlace(t);}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#selcard [data-opq]');if(!b)return;
+  e.stopPropagation();const q=b.closest('.opq'),o=q&&q.__L&&q.__L[+b.dataset.opq];if(!o)return;
+  const s=document.getElementById('side'),src=s&&s.querySelector('[data-act="'+o.a+'"][data-v="'+o.v+'"]');if(src&&!src.disabled)src.click();
+  setTimeout(()=>{try{opbFiche();}catch(_){}},60);},true);
+/* la petite fiche ne cache plus l'île choisie : si l'île tombe dessous, la fiche passe à droite */
+function opbPlace(t){const B=document.body;if(!t||!W3.act||typeof w3Proj!=='function'){B.classList.remove('opb-dr');return;}
+  const el=document.getElementById('selcard'),cv=W3.cv||canvas;if(!el||!cv||!canvas.width)return;
+  const p=w3Proj(t.x,t.y,2);if(!p){B.classList.remove('opb-dr');return;}
+  const r=cv.getBoundingClientRect(),x=r.left+p.sx*r.width/canvas.width,y=r.top+p.sy*r.height/canvas.height,h=el.offsetHeight||130;
+  const L={x0:0,x1:10+340+40,y0:innerHeight-166-h-40,y1:innerHeight-120};
+  B.classList.toggle('opb-dr',x>L.x0&&x<L.x1&&y>L.y0&&y<L.y1);}
+setInterval(()=>{try{opbFiche();}catch(e){console.warn('fiche rapide :',e);}},250);
+{const st=document.createElement('style');const I='body.op-ui.op-img';st.textContent=[
+  I+'.opb-attente #op-barre{display:none!important}',
+  I+'.opb-dr #selcard{left:auto!important;right:64px!important}',
+  I+' #selcard .opq{display:grid;gap:4px;margin:2px 0 2px}',
+  I+' #selcard .opq-r{display:flex;flex-wrap:wrap;gap:5px}',
+  I+' #selcard .opq-l{font:800 11px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#8e5b00!important;margin-top:2px}',
+  I+' #selcard .opq-h{font-size:11px;color:#6b5330!important}',
+  I+' #selcard .opq button{font:700 12px/1.15 system-ui,sans-serif;padding:5px 9px}',
+  I+' #selcard .opq button.on{background:linear-gradient(180deg,#ffe066,#f0a90f)!important;color:#2a1a0c!important}',
+  I+' #selcard .opq button[disabled]{opacity:.45;cursor:not-allowed}',
+  I+' #selcard .opq-pct button{flex:1}',
+  I+' #op-barre .opb-fin #b-end{white-space:nowrap;font-size:22px!important}'
 ].join('\n');document.head.appendChild(st);}
 window.__OPB=OPBAR;
