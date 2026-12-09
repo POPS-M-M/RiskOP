@@ -112,10 +112,10 @@
   ]
  ],
  "niveaux": [
-  "Haute Ville, château, village de Fuchsia",
-  "+ ville basse (premier cercle)",
-  "+ ville basse près du mur, fermes",
-  "+ port de la capitale"
+  "Château, Haute Ville, ville basse dans le mur, village de Fuchsia, grand port (jetées, digue, phare) [I]",
+  "+ maisons et entrepôts du port",
+  "+ faubourg du port",
+  "+ fermes"
  ],
  "differences": [
   "Relief : grande île verte, montagne boisée à l'ouest, capitale sur une colline au nord-est ; Loguetown : grande ville portuaire ; Konomi : archipel aux mandariniers.",

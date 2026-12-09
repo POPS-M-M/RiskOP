@@ -63,7 +63,7 @@ def height(x, y):
     if angd(th, GOA_PORT) < .32 and q > .8: h = min(h, .45 + 1.6 * ss(.96, .8, q))         # quais du grand port, au ras de l'eau
     fk = 0 if port else falaise_k(th)
     if fk > 0:                                                                            # falaise : bord haut, chute à pic
-        hr = h * (1 - fk) + fk * max(h, 2.6 + .7 * math.sin(th * 9) + .4 * math.sin(th * 23))
+        hr = h * (1 - fk) + fk * max(h, 3.6 + .9 * math.sin(th * 9) + .5 * math.sin(th * 23))
         if q < .972: b = ss(.84, .972, q); return h * (1 - b) + hr * b
         return hr + (-1.8 - hr) * ss(.972, .996, q)
     k = ss(.88, .985, q) if not port else ss(.93, .99, q); edge = .3 if port else -.3
@@ -119,8 +119,9 @@ def batiments(seed=2626):
         if obstacle(x, y) or any(obstacle(x + math.cos(b) * s, y + math.sin(b) * s) for b in (0, 1.57, 3.14, 4.71)): continue
         if any(math.hypot(x - px, y - py) < s + ps + (.07 if t in ('basse', 'village') else .12 if t == 'noble' else .35) for px, py, ps in pris): continue
         pris.append((x, y, s))
-        lv = {'noble': 1, 'village': 1, 'basse': 2, 'ferme': 3, 'entrepot': 4}[t]
-        if t == 'basse' and d_goa(x, y) > 8.8: lv = 3
+        # niveaux (09/12/2026) : la capitale est déjà une ville dense au niveau 1 (Haute Ville + ville basse dans le mur) ;
+        # le port et ses maisons viennent au niveau 2, le faubourg au 3, les fermes au 4 [I]
+        lv = {'noble': 1, 'village': 1, 'basse': 1, 'ferme': 4, 'entrepot': 2}[t]
         if z_ == 'port_goa': lv = 2
         if z_ == 'faubourg': lv = 3
         cx, cy = (GOA if t in ('noble', 'basse') and z_ not in ('port_goa',) else (0, 0) if z_ == 'port_goa' else FUCHSIA[:2] if t == 'village' else (x + 1, y))
