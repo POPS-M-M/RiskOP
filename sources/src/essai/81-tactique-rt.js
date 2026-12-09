@@ -834,7 +834,7 @@ function rtUI(R){
   put('rt-info',inf);$i('rt-info').style.display=inf?'':'none';
   /* fin */
   const en=$i('rt-end');
-  if(R.end){if(!en.dataset.on){en.dataset.on='1';const w=R.end.w===R.side,row=sd=>{const L=R.G.filter(q=>q.sd===sd&&!q.hero),by={};for(const q of L){const k=RT_U[q.kind].n;by[k]=by[k]||[0,0];by[k][0]+=Math.ceil(q.n-1e-6);by[k][1]+=q.n0;}
+  if(R.end){if(!en.dataset.on){en.dataset.on='1';const w=R.end.w===R.side,row=sd=>{const L=R.G.filter(q=>q.sd===sd&&!q.hero),by={};for(const q of L){const k=RT_U[q.kind].n;by[k]=by[k]||[0,0];by[k][0]+=Math.ceil(q.n-1e-6);by[k][1]+=Math.ceil(q.n0-1e-6);}
         const hh=R.G.filter(q=>q.sd===sd&&q.hero);return '<tr><th>'+esc(rtCampN(sd))+'</th><td>'+Object.entries(by).map(([k,v])=>k+' <b>'+v[0]+'</b> / '+v[1]).join(' · ')+'</td><td>'+hh.map(h=>esc(h.hero)+' : '+(h.blesse?'blessé':Math.ceil(h.hp)+' / '+Math.round(h.hp0))).join(' · ')+'</td></tr>';};
       const real=R.spec&&!R.spec.demo,wh=R.G.find(q=>q.hero&&q.sd===R.end.w),wi=wh?rtPor(wh.asset,'cri',.62,150):'';
       en.className=w?'gagne':'perdu';
