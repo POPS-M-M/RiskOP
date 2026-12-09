@@ -30,7 +30,8 @@ def mat_toon(nom, c):
     cr.elements[0].position = 0.0; cr.elements[0].color = (.58, .52, .78, 1)      # ombre teintée violette
     cr.elements[1].position = .30; cr.elements[1].color = (1, 1, 1, 1)
     e = cr.elements.new(.80); e.color = (1.12, 1.10, 1.04, 1)                       # reflet léger
-    mul.inputs[7].default_value = (*c, 1)
+    lin = [((v + .055) / 1.055) ** 2.4 for v in c]   # couleurs écrites en sRGB -> linéaire
+    mul.inputs[7].default_value = (*lin, 1)
     L.new(dif.outputs[0], s2r.inputs[0]); L.new(s2r.outputs[0], ramp.inputs[0]); L.new(ramp.outputs[0], mul.inputs[6])
     L.new(mul.outputs[2], emi.inputs[0]); L.new(emi.outputs[0], out.inputs[0])
     return m
@@ -144,8 +145,7 @@ def ic_commandant(C):
     cyl('calotte', C, 'feutre', .62, .5, .7, (0, 0, .33), n=32)
     sphere('dome', C, 'feutre', .5, (0, 0, .68), (1, 1, .55))
     cyl('galon', C, 'or', .635, .62, .14, (0, 0, .1), n=32, ep=.02)
-    p = sphere('plume', C, 'plume', .5, (.55, .2, .75), (1.5, .32, .1)); p.rotation_euler = (math.radians(70), math.radians(-20), math.radians(-60))
-    sphere('crane', C, 'plume', .17, (0, -.6, .42), (1, .5, 1.05))
+    p = sphere('plume', C, 'rouge', .5, (.6, .25, .7), (1.9, .3, .07)); p.rotation_euler = (math.radians(70), math.radians(-20), math.radians(-60))
     return 3.4
 
 
@@ -172,7 +172,7 @@ def ic_carte(C):
     bm = bmesh.new(); W, H, NX = 3.0, 2.1, 24
     vs = []
     for i in range(NX + 1):
-        x = -W / 2 + W * i / NX; z = .03 * math.sin(i / NX * math.pi * 2)
+        x = -W / 2 + W * i / NX; z = 0.0
         vs.append((bm.verts.new((x, -H / 2, z)), bm.verts.new((x, H / 2, z))))
     for i in range(NX): bm.faces.new([vs[i][0], vs[i + 1][0], vs[i + 1][1], vs[i][1]])
     uv = bm.loops.layers.uv.new()
