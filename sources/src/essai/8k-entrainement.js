@@ -48,7 +48,8 @@ function entPor(n){const H=RT_H[n];if(!H)return '';try{return rtPor(H.asset,'gar
 const entE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function entHTML(){
   const p=players[ME];if(!p)return '';const e=entX(p),mine=chActive(chOwnedBy(ME)),x=typeof opX==='function'?opX(p):null;
-  let h='<header><h2>ENTRAÎNEMENT</h2><button type="button" data-ent="x" aria-label="Fermer">✕</button></header><div class="ent-c">';
+  let h='<header><h2>LIVRE DE BORD</h2><nav>'+[['eco','฿','Économie'],['leg','♛','Équipage'],['ent','⚔','Entraînement'],['rel','◎','Monde']].map(([k,i,l])=>'<button type="button" data-ent="nav" data-k="'+k+'" class="'+(k==='ent'?'on':'')+'"><span>'+i+'</span> '+l+'</button>').join('')
+    +'</nav><small>Échap : retour à la carte</small><button type="button" class="x" data-ent="x" aria-label="Fermer">✕</button></header><div class="ent-c">';
   /* commandants */
   h+='<section class="ent-cmds"><h3>Commandants · '+mine.length+'</h3>';
   if(!mine.length)h+='<p class="ent-n">Aucun commandant pour l\'instant : recrutez-en dans « Commandant ».</p>';
@@ -75,7 +76,7 @@ function entHTML(){
   h+='<section class="ent-prat"><h3>Combat d\'entraînement</h3><p class="ent-n">Un combat fixe pour préparer les vrais : vos commandants (niveau, attaque équipée, tactique) et votre formation, contre une troupe d\'entraînement'
     +(ENT.adv()?' menée par <b>'+entE(ENT.adv())+'</b> (niveau 2)':'')+', sur '+entE((entIle()||{name:'votre île'}).name)+'. Aucune perte, aucun gain : la partie est en pause pendant le combat.</p>'
     +'<button type="button" class="ent-go ent-big" data-ent="prat"'+(entIle()?'':' disabled')+'>⚔ Lancer le combat d\'entraînement</button></section>';
-  h+='<p class="ent-n ent-dip">Propositions, guerre et paix avec les autres camps : <button type="button" class="ent-lien" data-ent="dip">Diplomatie</button>.</p></aside></div>';
+  h+='</aside></div>';   /* la Diplomatie reste dans la Ville (Capitainerie) */
   return h;}
 function entRender(){const el=document.getElementById('op-ent');if(!el||!ENT.open)return;const sc=el.querySelector('.ent-c'),y=sc?sc.scrollTop:0;el.innerHTML=entHTML();const s2=el.querySelector('.ent-c');if(s2)s2.scrollTop=y;}
 function entOuvrir(v){let el=document.getElementById('op-ent');
@@ -89,6 +90,7 @@ function entOuvrir(v){let el=document.getElementById('op-ent');
       if(a==='form'){const E=entX(p);if(E)E.form=b.dataset.k;return entRender();}
       if(a==='hk'){try{cmd({k:'haki',h:b.dataset.k});}catch(_){}return entRender();}
       if(a==='prat'){entOuvrir(false);return entPratique();}
+      if(a==='nav'){if(b.dataset.k==='ent')return;entOuvrir(false);try{oplGo(b.dataset.k);}catch(_){}return;}
       if(a==='dip'){entOuvrir(false);try{oplGo('dip');}catch(_){}return;}});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ENT.open)entOuvrir(false);});}
   ENT.open=v!==false;el.hidden=!ENT.open;document.body.classList.toggle('op-ent-on',ENT.open);if(ENT.open){try{if(typeof oplClose==='function')oplClose();}catch(_){}try{if(typeof VIL!=='undefined'&&VIL.on)vilClose();}catch(_){}entRender();}}
@@ -113,34 +115,40 @@ function entIdx(h,pid){if(h.c&&h.c.k==='c')return h.c.i;const n=h.hero||h.name;c
 try{const k=OPB_BT.findIndex(b=>b[0]==='diplomatie');if(k>=0)OPB_BT[k]=['entrainement','Entraînement','Commandants : niveau, attaques, tactique ; formation des troupes ; Haki'];}catch(_){}
 {const a0=opbAct;opbAct=function(k){if(k==='entrainement'){OPBAR.carte=false;entOuvrir(!ENT.open);return;}if(ENT.open)entOuvrir(false);return a0(k);};}
 {const t0=typeof opbTick==='function'?opbTick:null;if(t0)opbTick=function(){const r=t0.apply(this,arguments);const b=document.querySelector('#op-actions [data-opa="entrainement"]');if(b)b.classList.toggle('on',ENT.open);return r;};}
-{const st=document.createElement('style');const P='linear-gradient(180deg,#fbeccb,#efd7a4)';st.textContent=[
-  '#op-ent{position:fixed;left:50%;top:58px;bottom:128px;transform:translateX(-50%);width:min(1080px,calc(100vw - 40px));z-index:60;display:flex;flex-direction:column;background:'+P+';color:#2a1a0c;border:3px solid #3a2110;border-radius:14px;box-shadow:0 0 0 2px #c99a4a inset,0 18px 40px rgba(0,0,0,.45);font:500 13px/1.35 system-ui,sans-serif}',
+{const st=document.createElement('style');const G='#f5c518',INK='#2a1a0c',CARD='background:#17171b;border:1px solid #2c2c33;border-radius:14px';st.textContent=[
+  /* même direction que le Livre de bord (86-livre.js) : bandeau de bois, panneau sombre, cartes #17171b, titres jaunes OPBangers, boutons sombres / jaunes */
+  '#op-ent{position:fixed;left:60px;right:60px;top:40px;bottom:40px;z-index:60;display:flex;flex-direction:column;color:#fdf6e3;font:500 13px/1.4 Inter,system-ui,sans-serif;border:2px solid #060607;border-radius:18px;background:#101013;box-shadow:inset 0 0 0 1px rgba(245,197,24,.25),0 0 0 100vmax rgba(0,0,0,.55),0 20px 50px rgba(0,0,0,.6)}',
   '#op-ent[hidden]{display:none}',
-  '#op-ent header{display:flex;align-items:center;padding:10px 16px;border-bottom:2px solid rgba(58,33,16,.35)}',
-  '#op-ent h2{margin:0;font:400 26px/1 var(--f-display,system-ui);letter-spacing:1px;color:#2a1a0c}',
-  '#op-ent header button{margin-left:auto;background:#2a1a0c;color:#fff6df;border:0;border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer}',
-  '#op-ent .ent-c{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 300px;gap:14px;padding:12px 16px}',
-  '#op-ent h3{margin:0 0 8px;font:400 18px/1 var(--f-display,system-ui);color:#2a1a0c}',
-  '#op-ent .ent-cmds{display:flex;flex-direction:column;gap:10px}',
-  '#op-ent .ent-cmd{display:flex;gap:12px;background:rgba(255,250,235,.55);border:2px solid rgba(58,33,16,.4);border-radius:12px;padding:10px}',
-  '#op-ent .ent-por{flex:none;width:96px;height:110px;display:grid;place-items:end center;background:radial-gradient(circle at 50% 60%,#fff6df,#e2c28a);border:2px solid #3a2110;border-radius:10px;overflow:hidden}',
-  '#op-ent .ent-por img{max-width:100%;max-height:100%}','#op-ent .ent-por span{font-size:40px;place-self:center}',
-  '#op-ent .ent-b{flex:1;min-width:0}','#op-ent .ent-t{display:flex;align-items:baseline;gap:10px}','#op-ent .ent-t b{font:400 20px/1 var(--f-display,system-ui)}','#op-ent .ent-t span{color:#8e5b00;font-weight:800;font-size:12px;text-transform:uppercase}',
-  '#op-ent .ent-lv{display:flex;gap:4px;margin:6px 0}','#op-ent .ent-lv i{width:26px;height:8px;border-radius:4px;background:rgba(58,33,16,.2);border:1px solid rgba(58,33,16,.4)}','#op-ent .ent-lv i.on{background:linear-gradient(180deg,#ffe066,#f0a90f);border-color:#7a4a00}',
-  '#op-ent .ent-sep{margin:9px 0 4px;font:800 11px/1 system-ui;text-transform:uppercase;letter-spacing:.07em;color:#8e5b00}',
+  '#op-ent header{display:flex;align-items:center;gap:18px;height:60px;flex:none;padding:0 18px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#704522,#47280f);box-shadow:inset 0 0 0 1px rgba(245,197,24,.45)}',
+  '#op-ent header h2{margin:0;font:400 30px/1 "OPBangers",Impact,sans-serif;letter-spacing:1.5px;color:'+G+';-webkit-text-stroke:1.5px '+INK+';paint-order:stroke fill}',
+  '#op-ent header nav{display:flex;gap:4px}',
+  '#op-ent header nav button{height:40px;padding:0 16px;border-radius:10px;border:1.5px solid rgba(214,166,58,.5);background:#1b1b20;color:#fdf6e3;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}',
+  '#op-ent header nav button.on{background:'+G+';color:'+INK+';border:2px solid '+INK+';font-weight:800}',
+  '#op-ent header small{margin-left:auto;font:600 12px Inter,system-ui,sans-serif;color:#ffe7a3}',
+  '#op-ent header .x{width:38px;height:38px;border-radius:10px;border:2px solid '+INK+';background:#f8ecd0;color:'+INK+';font:800 15px Inter,sans-serif;cursor:pointer}',
+  '#op-ent .ent-c{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 340px;gap:14px;padding:16px 18px 18px}',
+  '#op-ent h3{margin:0 0 10px;font:400 20px/1 "OPBangers",Impact,sans-serif;letter-spacing:1px;color:'+G+'}',
+  '#op-ent .ent-cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px;align-content:start}','#op-ent .ent-cmds>h3,#op-ent .ent-cmds>.ent-n{grid-column:1/-1;margin-bottom:0}',
+  '#op-ent .ent-cmd{display:flex;gap:12px;'+CARD+';padding:14px}',
+  '#op-ent .ent-por{flex:none;width:96px;height:118px;display:grid;place-items:end center;background:radial-gradient(circle at 50% 70%,#3a2a18,#141417 75%);border:1.5px solid rgba(214,166,58,.5);border-radius:12px;overflow:hidden}',
+  '#op-ent .ent-por img{max-width:100%;max-height:100%}','#op-ent .ent-por span{font-size:40px;place-self:center;color:'+G+'}',
+  '#op-ent .ent-b{flex:1;min-width:0}','#op-ent .ent-t{display:flex;align-items:baseline;gap:10px}','#op-ent .ent-t b{font:400 22px/1 "OPBangers",Impact,sans-serif;letter-spacing:.8px;color:#fdf6e3}','#op-ent .ent-t span{color:'+G+';font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em}',
+  '#op-ent .ent-lv{display:flex;gap:4px;margin:7px 0}','#op-ent .ent-lv i{flex:1;max-width:34px;height:8px;border-radius:4px;background:#2a2a31}','#op-ent .ent-lv i.on{background:'+G+'}',
+  '#op-ent .ent-sep{margin:11px 0 5px;font:800 11px/1 Inter,system-ui;text-transform:uppercase;letter-spacing:.07em;color:#d6a63a}',
   '#op-ent .ent-atk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}',
-  '#op-ent .ent-atk button{text-align:left;padding:7px 9px;border-radius:10px;border:2px solid #3a2110;background:linear-gradient(180deg,#4a2c14,#2e1a0a);color:#fff6df;cursor:pointer}',
-  '#op-ent .ent-atk button b{display:block;font:800 13px/1.15 system-ui}','#op-ent .ent-atk button small{display:block;margin-top:3px;font-size:11px;opacity:.85}',
-  '#op-ent .ent-tac{display:flex;gap:6px;flex-wrap:wrap}','#op-ent .ent-tac button,#op-ent .ent-go{font:800 12.5px/1.15 system-ui;padding:7px 12px;border-radius:9px;background:linear-gradient(180deg,#4a2c14,#2e1a0a);color:#fff6df;border:1.5px solid #2a1a0c;cursor:pointer}',
-  '#op-ent .ent-go{display:block;margin-top:4px}',
-  '#op-ent button.on{background:linear-gradient(180deg,#ffe066,#f0a90f)!important;color:#2a1a0c!important}','#op-ent button[disabled]{opacity:.45;cursor:not-allowed}',
-  '#op-ent .ent-n{display:block;color:#6b5330;font-size:12px;font-weight:600;margin-top:4px}','#op-ent .ent-ok{display:block;color:#2e7d32;font-weight:800;margin-top:4px}',
-  '#op-ent .ent-side section{background:rgba(255,250,235,.55);border:2px solid rgba(58,33,16,.4);border-radius:12px;padding:10px;margin-bottom:10px}',
-  '#op-ent .ent-big{width:100%;margin-top:8px;font-size:15px!important;padding:11px 12px!important;background:linear-gradient(180deg,#ffe066,#f0a90f)!important;color:#2a1a0c!important;border:2.5px solid #2a1a0c!important;box-shadow:0 3px 0 #8e1414}',
-  '#op-ent .ent-lien{background:none;border:0;padding:0;color:#7a4a00;font-weight:800;text-decoration:underline;cursor:pointer}',
-  '#op-ent .ent-side{display:flex;flex-direction:column}','#op-ent .ent-prat{order:-1}',
-  '#op-ent .ent-hk{margin:6px 0 10px}','#op-ent .ent-dip{font-style:italic}',
-  '@media (max-width:820px){#op-ent .ent-c{grid-template-columns:1fr}#op-ent .ent-atk{grid-template-columns:1fr}}',
+  '#op-ent .ent-atk button{text-align:left;padding:8px 10px;border-radius:10px;border:1.5px solid #34343b;background:#1b1b20;color:#fdf6e3;cursor:pointer}',
+  '#op-ent .ent-atk button b{display:block;font:800 13px/1.15 Inter,system-ui}','#op-ent .ent-atk button small{display:block;margin-top:3px;font-size:11px;color:#b9b2a0}',
+  '#op-ent .ent-atk button.on small{color:'+INK+'}',
+  '#op-ent .ent-tac{display:flex;gap:6px;flex-wrap:wrap}',
+  '#op-ent .ent-tac button,#op-ent .ent-go{font:800 12.5px/1.15 Inter,system-ui;padding:8px 14px;border-radius:10px;background:#1b1b20;color:#fdf6e3;border:1.5px solid rgba(214,166,58,.5);cursor:pointer}',
+  '#op-ent .ent-go{display:block;margin-top:5px;background:linear-gradient(180deg,#ffe066,#f0a90f);color:'+INK+';border:2px solid '+INK+'}',
+  '#op-ent button.on{background:'+G+'!important;color:'+INK+'!important;border:2px solid '+INK+'!important}','#op-ent button[disabled]{opacity:.4;cursor:not-allowed}',
+  '#op-ent .ent-n{display:block;color:#b9b2a0;font-size:12px;margin-top:5px}','#op-ent .ent-n b{color:#fdf6e3}','#op-ent .ent-ok{display:block;color:#5fd27a;font-weight:800;margin-top:5px}',
+  '#op-ent .ent-side{display:flex;flex-direction:column;gap:14px}','#op-ent .ent-side section{'+CARD+';padding:14px}','#op-ent .ent-prat{order:-1}',
+  '#op-ent .ent-big{width:100%;margin-top:10px;font-size:15px!important;padding:12px!important;box-shadow:0 3px 0 #8e1414}',
+  '#op-ent .ent-hk{margin:6px 0 12px}','#op-ent .ent-hk>b{color:#fdf6e3}',
+  '@media (max-width:1100px){#op-ent{left:12px;right:12px}#op-ent .ent-c{grid-template-columns:1fr}#op-ent header small{display:none}}',
+  '@media (max-width:700px){#op-ent .ent-cmds{grid-template-columns:1fr}#op-ent .ent-atk{grid-template-columns:1fr}#op-ent header nav button{padding:0 8px}}',
   'body.rtrun #op-ent,body.tacrun #op-ent{display:none}'].join('\n');document.head.appendChild(st);}
 /* ---------- combat d'entraînement : bataille fixe de démonstration (aucune conséquence sur la partie) ---------- */
 function entIle(){try{const s=ui.sel>=0?terrs[ui.sel]:null;if(s&&s.owner===ME&&(s.nb||[]).length)return s;}catch(_){}const m=terrs.filter(t=>t.owner===ME&&(t.nb||[]).length);return m.find(t=>t.capital)||m[0]||null;}
