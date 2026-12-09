@@ -77,7 +77,7 @@ def mat(nom, img=None):
         col = _mix(T, sp, col, (1, 1, 1))
     emi = N.new('ShaderNodeEmission'); T.links.new(col, emi.inputs[0])
     if nom == 'verre':
-        tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .25
+        tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .16
         T.links.new(tr.outputs[0], mx.inputs[1]); T.links.new(emi.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], out.inputs[0])
         for a, v in (('surface_render_method', 'BLENDED'), ('blend_method', 'BLEND')):
             try: setattr(m, a, v)
@@ -137,11 +137,14 @@ def sphere(nom, C, col, r, loc=(0, 0, 0), sc=(1, 1, 1), rot=(0, 0, 0), ep=.035):
 def tube(nom, C, col, pts, r, n=16, ep=.03, sc=(1, 1)):
     """tube le long d'une ligne de points ; r : rayon ou liste de rayons ; sc : aplatissement de la section"""
     pts = [Vector(p) for p in pts]; R = r if isinstance(r, (list, tuple)) else [r] * len(pts)
-    bm = bmesh.new(); rings = []; up = Vector((0, 0, 1))
+    bm = bmesh.new(); rings = []; a = None
     for i, p in enumerate(pts):
         t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        if abs(t.dot(up)) > .95: up = Vector((1, 0, 0))
-        a = t.cross(up).normalized(); b = t.cross(a).normalized(); up = b
+        if a is None:   # premier repère, puis transport parallèle (pas de torsion)
+            up = Vector((0, 0, 1)) if abs(t.z) < .9 else Vector((1, 0, 0)); a = t.cross(up).normalized()
+        else:
+            a = (a - t * a.dot(t)).normalized()
+        b = t.cross(a).normalized()
         rings.append([bm.verts.new(p + (a * math.cos(2 * math.pi * j / n) * sc[0] + b * math.sin(2 * math.pi * j / n) * sc[1]) * R[i]) for j in range(n)])
     for x, y in zip(rings, rings[1:]):
         for j in range(n): bm.faces.new([x[j], x[(j + 1) % n], y[(j + 1) % n], y[j]])
@@ -377,9 +380,9 @@ def ic_fin(C):
         tour('fuseau%d' % k, C, 'bois2', [(.08, 0), (.06, .3), (.1, .55), (.06, .8), (.055, 1.15), (.1, 1.3), (.055, 1.45), (.06, 1.8), (.1, 2.05), (.06, 2.3), (.08, 2.32)], (x, y, .24), n=12, ep=.025)
     glass = [(.1, .24), (.5, .3), (.66, .55), (.62, .9), (.34, 1.22), (.07, 1.38), (.07, 1.42), (.34, 1.58), (.62, 1.9), (.66, 2.25), (.5, 2.5), (.1, 2.56)]
     tour('verre', C, 'verre', glass, n=48, ep=0)
-    tour('sable_b', C, 'sable', [(.0, .28), (.5, .32), (.6, .52), (.5, .68), (.25, .8), (0, .86)], n=40, ep=0)
-    tour('sable_h', C, 'sable', [(0, 1.44), (.3, 1.62), (.48, 1.86), (0, 1.86)], n=40, ep=0)
-    tube('filet', C, 'sable', [(0, 0, .86), (0, 0, 1.44)], .025, n=8, ep=0)
+    tour('sable_b', C, 'toit_o', [(.0, .28), (.5, .32), (.6, .52), (.5, .68), (.25, .8), (0, .86)], n=40, ep=0)
+    tour('sable_h', C, 'toit_o', [(0, 1.44), (.3, 1.62), (.48, 1.86), (0, 1.86)], n=40, ep=0)
+    tube('filet', C, 'toit_o', [(0, 0, .86), (0, 0, 1.44)], .025, n=8, ep=0)
     tube('reflet', C, 'blanc', [(-.4, -.45, 1.75), (-.5, -.5, 2.0), (-.48, -.45, 2.2)], .03, n=6, ep=0)
     return (0, 0, 1.35), 3.4
 
