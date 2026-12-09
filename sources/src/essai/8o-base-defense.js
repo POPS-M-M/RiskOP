@@ -133,4 +133,6 @@ BD.trace=function(nom,sd){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]],c
   const B=R.M.base||{},map=R.M.T.map(r=>r.map(c=>c===B.O?'O':c.k==='mur'?'#':c.k==='tour'?'T':c.k==='libre'?'.':c.k==='couvert'?',':c.k==='eau'?'~':'X').join('')).join('\n');
   let q=0;while(!R.end&&q++<1200){rtStep(R);if(q%100===0)L.push(R.t.toFixed(0)+' '+R.G.map(g=>(g.sd?'D':'A')+g.kind.slice(0,3)+':'+g.n.toFixed(0)+':'+g.state.slice(0,4)+':m'+g.m.toFixed(0)+':'+(g.q[0]?g.q[0].k.slice(0,4):'-')+'@'+R.M.ij(g.cx,g.cy).map(v=>v.toFixed(0)).join(',')).join(' '));}
   return {map,L,end:R.end&&R.end.why};};
+BD.voir=function(nom){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]];t.city=t.city||{lvl:2};   /* essai visuel : même combat que BD.essai, joué à l'écran */
+  rtStart({spec:{demo:true,t,f,stance:0,camps:[{pid:0,fac:'pirate',name:'A',u:{guerrier:36,archer:12,elite:6},heroes:[]},{pid:1,fac:'marine',name:'D',u:{guerrier:40,lancier:8,archer:12},heroes:[]}]},side:0});};
 window.__BD=BD;
