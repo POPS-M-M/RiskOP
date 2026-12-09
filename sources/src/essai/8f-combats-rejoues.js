@@ -65,11 +65,18 @@ const rjRe=R=>!!(R&&R.spec&&R.spec.replay);
     const note=en.querySelector('.rt-note');if(note)note.textContent='Combat rejoué d\'après le calcul de la partie : '+(w?R.names[0]+' prend '+R.t0name:R.names[1]+' garde '+R.t0name)+'. Les pertes exactes sont dans le rapport de bataille.';
     const h=en.querySelector('h2');if(h){const mien=(rjSide(r)===0)===w;h.textContent=mien?'Victoire !':'Défaite…';en.className=mien?'gagne':'perdu';}}
   return out;};}
+/* écrasement (09/12/2026) : un camp a au moins 6 fois plus de soldats et l'autre tiendrait en 2 figurines au plus,
+   sans boss ni commandant en face : la scène finirait à 0:00. On montre directement le rapport (rien ne change au résultat). */
+function rjEcrase(r){if(!r||r.bs||r.ld)return false;
+  const s=a=>(Array.isArray(a)?a:[+a||0]).reduce((q,v)=>q+Math.max(0,+v||0),0),A=s(r.au),D=s(r.du),kf=Math.max(1,Math.ceil((A+D)/90)),lo=Math.min(A,D),hi=Math.max(A,D);
+  if(D<.5&&A>=.5&&r.win)return true;   /* île vide prise */
+  return lo>=.5&&hi>=6*lo&&Math.ceil(lo/kf-1e-6)<=2;}
 /* branchement : avant l'ancienne scène 3D (62-combat3d.js) */
 {const b0=brShow;brShow=function(r){
   try{
     if(RJ.on&&r&&!r.rt&&started&&!over&&MODE==='solo'&&typeof W3!=='undefined'&&W3.act&&!W3.fail&&!(typeof TAC!=='undefined'&&TAC.run)){
       if(RT.run||RJ.cur||RT.ask){if(RJ.q.length<3){RJ.q.push(r);return;}return brShow_o(r);}
+      if(rjEcrase(r)){RJ.ecrases=(RJ.ecrases||0)+1;return brShow_o(r);}   /* écrasement : pas de bataille à regarder, seulement le rapport */
       if(rjLance(r))return;}
   }catch(e){console.warn('combat rejoué :',e);RJ.cur=null;}
   return b0(r);};}

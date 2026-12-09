@@ -808,7 +808,7 @@ function rtUI(R){
     h+='<button data-rt="sel:'+g.id+'" style="--rt-camp:'+F.c+'" class="rt-card'+(on?' on':'')+(a?'':' off')+(g.hero?' hero':'')+' st-'+g.state+'" title="'+esc((g.hero||U.n)+' · '+rtOrdTxt(R,g))+'">'
       +'<i class="rt-badge '+(g.ctrl==='manuel'?'man':'aut')+'">'+(g.ctrl==='manuel'?'MANUEL':'AUTO')+'</i>'
       +'<span class="rt-pic">'+(img?'<img src="'+img+'" alt="">':'<em>'+U.ic+'</em>')+'</span>'
-      +'<span class="rt-ct"><b>'+esc(g.hero||U.n)+'</b><span>'+(g.hero?Math.ceil(Math.max(0,g.hp))+'<small>/'+Math.round(g.hp0)+'</small>':Math.ceil(g.n-1e-6)+'<small>/'+Math.round(g.n0)+'</small>')+'</span></span>'
+      +'<span class="rt-ct"><b>'+esc(g.hero||U.n)+'</b><span>'+(g.hero?Math.ceil(Math.max(0,g.hp))+'<small>/'+Math.round(g.hp0)+'</small>':Math.ceil(g.n-1e-6)+'<small>/'+Math.ceil(g.n0-1e-6)+'</small>')+'</span></span>'
       +(g.hero?'<i class="rt-mb hp"><b style="width:'+Math.round(100*Math.max(0,g.hp)/g.hp0)+'%"></b></i>':'<i class="rt-mb"><b style="width:'+Math.round(g.m)+'%" class="'+(g.m<30?'bas':g.m<60?'moy':'')+'"></b><u style="left:30%"></u><u style="left:60%"></u></i>')
       +'<small>'+(a?(g.hero?'':esc(RT_ETAT[g.state])+' · ')+esc(rtOrdTxt(R,g)):esc(rtOrdTxt(R,g)))+'</small></button>';});
   put('rt-cards',h);
