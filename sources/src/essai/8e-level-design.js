@@ -12,11 +12,9 @@
    localStorage rk-ld=0 (bouton « Carte ») : disposition d'avant, pour comparer. */
 const LD={on:(()=>{try{return localStorage.getItem('rk-ld')!=='0';}catch(_){return true;}})(),
   caps:{revo:'Royaume de Kamabakka'},
-  liens:[['Île des Hommes-Poissons','Marineford'],['Royaume de Kamabakka','Île de Drum'],['Impel Down','Weatheria'],['Jaya','Île de Karakuri'],['Elbaph','Onigashima'],
-    /* 9 déc. : départs pirates du Nouveau Monde à 2 routes seulement (Marine et Révolution en ont 4) ; Karai Bari et Green Bit,
-       à 3 îles l'un de l'autre, se mangeaient vers 20-28 min de jeu (banc cloud, graines 31-34). Une 3e route courte chacun,
-       vers l'extérieur (80 et 84 unités, à plus de 45 unités de toute autre île, même région). */
-    ['Karai Bari','La Ruche'],['Green Bit','Zou']],
+  /* 9 déc. : essayé aussi Karai Bari–La Ruche et Green Bit–Zou (3e route pour les départs pirates) : retiré, ces routes rapprochaient
+     les deux équipages (3 → 2 îles) et le banc ne bougeait pas (Marine 9, Révolution 5, équipages 6 sur 20). */
+  liens:[['Île des Hommes-Poissons','Marineford'],['Royaume de Kamabakka','Île de Drum'],['Impel Down','Weatheria'],['Jaya','Île de Karakuri'],['Elbaph','Onigashima']],
   /* règles « Autorité » (par défaut) avec la Révolution à Kamabakka : la Révolution gagnait 15 parties sur 20 et la Marine 0.
      Réglage retenu sur le banc du PC (40 parties, graines 501-520 et 601-620) : îles tenues par la Révolution sans effet sur l'Autorité
      (au lieu de -0,003/s chacune), bases de la Marine ×1,75 (0,0061/s au lieu de 0,0035) → Révolution 16, Marine 11, équipages 11
@@ -66,6 +64,18 @@ function ldAcces(p){
   const cand=new Map();
   for(const id of tg)for(const z of [id,...terrs[id].nb]){const o=terrs[z].owner;if(o<0||o===p.id)continue;if(terrs.some(m=>m.owner===p.id&&m.nb.includes(z)))cand.set(o,(cand.get(o)||0)+1);}
   let best=-1,bs=0;for(const [o,n] of cand)if(rel[p.id][o]==='peace'&&n>bs){bs=n;best=o;}
+  /* 9 déc. : Ponéglyphe restant loin (banc cloud : Amazon Lily, Sabaody ou Cap des Jumeaux tenus par la Révolution, à 3-4 îles d'un
+     équipage du Nouveau Monde) : aucune île voisine, donc aucun camp « bloquant » trouvé, et l'équipage restait en paix avec tous
+     ceux qui tenaient le chemin. On suit le plus court chemin et on vise le premier camp en paix qui le tient.
+     Banc cloud, 20 parties (graines 1-20, Autorité, IA seule) : avant Marine 10 (dont 8 au chrono), Révolution 5, équipages 4, aucun 1 ;
+     après Marine 3 (1 au chrono), Révolution 4, équipages 12 (Ohara 6, Karai Bari 2, Green Bit 4), aucun 1. */
+  if(best<0&&tg.length){
+    const goal=new Set();for(const id of tg){goal.add(id);for(const z of terrs[id].nb)goal.add(z);}
+    const par=new Map(),q=[];for(const t of terrs)if(t.owner===p.id){par.set(t.id,-1);q.push(t.id);}
+    let end=-1;while(q.length&&end<0){const u=q.shift();for(const v of terrs[u].nb){if(par.has(v))continue;par.set(v,u);if(goal.has(v)){end=v;break;}q.push(v);}}
+    const path=[];for(let x=end;x>=0&&terrs[x].owner!==p.id;x=par.get(x))path.unshift(x);
+    for(const x of path){const o=terrs[x].owner;if(o<0)continue;if(rel[p.id][o]==='peace')best=o;break;}
+  }
   if(best>=0)declareWar(p.id,best);}
 {const a0=aiThink;aiThink=function(p){const r=a0.apply(this,arguments);try{ldAcces(p);}catch(e){console.warn('level design (IA) :',e);}return r;};}
 window.__LD=LD;
