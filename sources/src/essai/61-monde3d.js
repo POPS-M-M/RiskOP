@@ -11,7 +11,7 @@ const W3_FOVY=36*Math.PI/180;
 /* ---------- caméra ---------- */
 function w3Cam(cx,cy,yaw,pitch,D0){
   const c=W3.cam,k=V.k;if(cx===undefined){cx=V.x+W/k/2;cy=V.y+H/k/2;}
-  const asp=canvas.width/canvas.height,ty=Math.tan(W3_FOVY/2),tx=ty*asp,D=D0||(W/k/2)/tx*1.02;if(yaw===undefined){yaw=c.yaw;pitch=c.pitch;}
+  const asp=canvas.width/canvas.height,ty=Math.tan(W3_FOVY/2),tx=ty*asp,D=D0||(W/k/2)/tx*1.02;if(yaw===undefined){yaw=c.yaw;pitch=W3.inclP?W3.inclP(c.pitch):c.pitch;}
   const cp=Math.cos(pitch),sp=Math.sin(pitch),hx=Math.sin(yaw),hy=-Math.cos(yaw);
   const f=[hx*cp,hy*cp,-sp],r=[Math.cos(yaw),Math.sin(yaw),0];
   let u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];if(u[2]<0)u=u.map(q=>-q);
