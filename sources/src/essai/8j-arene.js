@@ -120,7 +120,7 @@ function areProps(c){const A=areCur();if(!A)return;const t0=performance.now(),R=
   const grp=[];for(const g of R.G){if(!rtAlive(g))continue;const p=w3Proj(g.cx,g.cy,R.M.z(g.cx,g.cy)+.4,c);if(p)grp.push(p);}
   let n=0;for(const q of A.props){const p=w3Proj(q.x,q.y,q.z,c);if(!p||p.sx<-400||p.sx>cv.width+400||p.sy<-100||p.sy>cv.height+800)continue;
     let want=1;const Dc=R.camP?R.camP.D:20,pres=Math.min(1,Math.max(0,(p.z-Dc*.55)/(Dc*.3)));if(pres<1&&q.big)want=Math.max(.0,pres);   /* trop près de la caméra : s'efface */
-    if(want>ARE.fadeK&&q.big){const hw=q.w*.5*p.k,ht=q.h*p.k*Math.max(.3,c.u[2]);for(const g of grp)if(g.z>p.z+.3&&Math.abs(g.sx-p.sx)<hw&&g.sy<p.sy+6&&g.sy>p.sy-ht){want=ARE.fadeK;break;}}
+    if(want>ARE.fadeK&&q.big){const mg=1.3*p.k,hw=q.w*.5*p.k+mg,ht=q.h*p.k*Math.max(.3,c.u[2])+mg;for(const g of grp)if(g.z>p.z+.3&&Math.abs(g.sx-p.sx)<hw&&g.sy<p.sy+mg*.5&&g.sy>p.sy-ht)   /* marge : la taille d'un groupe autour de son centre */{want=ARE.fadeK;break;}}
     q.al+=(want-q.al)*.18;n++;
     if(q.al<.03)continue;trpPush({asset:A.asset,x:q.x,y:q.y,z:q.z,anim:q.n,t:0,flip:q.fl,al:q.al,hs:q.hs,dec:true,ow:Math.min(1.3,q.w*.36)});}
   ARE.st.props=n;ARE.st.ms=Math.round((performance.now()-t0)*10)/10;}
