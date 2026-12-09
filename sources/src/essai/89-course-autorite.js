@@ -99,7 +99,10 @@ function sec(){
     const nd=S.dec.filter(v=>v!==null).length;if(nd>Y.dec[i]){CS.aut(AUT.dec*(nd-Y.dec[i]),'déchiffrage pirate');Y.dec[i]=nd;}
     if(S.open!==null&&!Y.open[i]){Y.open[i]=true;CS.aut(AUT.open,'route de Laugh Tale ouverte');}}
   /* dérive : bases tenues par la Marine, îles de la Révolution */
-  {let d=0;if(m>=0&&players[m].alive)d+=AUT.base*CS.BASES.filter(b=>terrs[b[0]].owner===m).length;if(rv>=0&&players[rv].alive)d+=AUT.revoIsl*terrs.filter(t=>t.owner===rv).length;Y.aut=Math.max(0,Math.min(100,Y.aut+d));}
+  /* carte revue (8e-level-design.js, bouton « Carte ») : la Révolution part de Kamabakka, près des bases ; ses îles tenues ne font plus baisser
+     l'Autorité et les bases de la Marine la font monter ×LD_BASE (banc du PC, voir 8e) */
+  const ldr=typeof LD!=='undefined'&&LD.on&&LD.aut;
+  {let d=0;if(m>=0&&players[m].alive)d+=AUT.base*(ldr?LD.aut.base:1)*CS.BASES.filter(b=>terrs[b[0]].owner===m).length;if(rv>=0&&players[rv].alive)d+=AUT.revoIsl*(ldr?LD.aut.revoIsl:1)*terrs.filter(t=>t.owner===rv).length;Y.aut=Math.max(0,Math.min(100,Y.aut+d));}
   /* opérations finales */
   const fin=AUT.hold*K();
   if(rv>=0&&players[rv].alive){if(Y.rT>0){if(Y.aut<=AUT.revoLow){Y.rT+=1;if(Y.rT>=fin)return CS.victory(rv,'fait tomber le Gouvernement mondial.');}else{Y.rT=0;log('Le Gouvernement mondial reprend la main : l\'effondrement est évité.','#9ec5ff');}}
@@ -131,7 +134,7 @@ CS.finalV2=function(){if(!V2())return false;const m=seatOf('marine'),rv=seatOf('
   if(g.innerHTML!==html)g.innerHTML=html;};}
 CS.rulesV2=function(){return '<ul>'
  +'<li><b>Cinq sièges</b> : la Marine, l\'Armée révolutionnaire et trois équipages pirates rivaux. Les places que vous ne prenez pas sont jouées par l\'IA, sans bonus de ressources.</li>'
- +'<li><b>Autorité du Gouvernement mondial</b> (jauge publique, départ '+AUT.start+'/100) : la Marine la fait monter (bases tenues, îles reprises, agents arrêtés, Buster Call), la Révolution la fait tomber (îles libérées, villes prises, sabotages, insurrections, îles tenues), les pirates l\'abîment (victoires contre la Marine, déchiffrages, route de Laugh Tale ouverte).</li>'
+ +'<li><b>Autorité du Gouvernement mondial</b> (jauge publique, départ '+AUT.start+'/100) : la Marine la fait monter (bases tenues, îles reprises, agents arrêtés, Buster Call), la Révolution la fait tomber (îles libérées, villes prises, sabotages, insurrections'+(typeof LD!=='undefined'&&LD.on&&LD.aut&&!LD.aut.revoIsl?'':', îles tenues')+'), les pirates l\'abîment (victoires contre la Marine, déchiffrages, route de Laugh Tale ouverte).</li>'
  +'<li><b>Pirates</b> : les 4 Ponéglyphes de Route sont <b>cachés</b> (tirés au sort). On en découvre un en tenant son île ou une voisine, ou par l\'opération Indice (1er indice : la région, 2e : l\'île). On le déchiffre depuis l\'île ou une voisine ('+R(80*1.5)+' s au rythme Standard). Prendre la capitale d\'un équipage rival copie un de ses déchiffrages. Puis tenir Lodestar 60 s : la route s\'ouvre pour vous seul. Victoire : tenir Laugh Tale 90 s.</li>'
  +'<li><b>Révolution</b> : faire tomber l\'Autorité à 0, puis la garder sous '+AUT.revoLow+' pendant 90 s. Commence en guerre contre la Marine.</li>'
  +'<li><b>Marine</b> : empêcher Laugh Tale et maintenir l\'ordre. Victoire avant la fin : Autorité à 100, puis au-dessus de '+AUT.marHigh+' pendant 90 s sans route de Laugh Tale ouverte.</li>'

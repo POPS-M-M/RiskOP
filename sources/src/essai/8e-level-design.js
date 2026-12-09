@@ -13,6 +13,11 @@
 const LD={on:(()=>{try{return localStorage.getItem('rk-ld')!=='0';}catch(_){return true;}})(),
   caps:{revo:'Royaume de Kamabakka'},
   liens:[['Île des Hommes-Poissons','Marineford'],['Royaume de Kamabakka','Île de Drum'],['Impel Down','Weatheria'],['Jaya','Île de Karakuri'],['Elbaph','Onigashima']],
+  /* règles « Autorité » (par défaut) avec la Révolution à Kamabakka : la Révolution gagnait 15 parties sur 20 et la Marine 0.
+     Réglage retenu sur le banc du PC (40 parties, graines 501-520 et 601-620) : îles tenues par la Révolution sans effet sur l'Autorité
+     (au lieu de -0,003/s chacune), bases de la Marine ×1,75 (0,0061/s au lieu de 0,0035) → Révolution 16, Marine 11, équipages 11
+     (5/3/3), sans vainqueur 2. Essayés aussi : ×1,5 (Marine 6, Révolution 13, équipages 17, aucun 4) et ×2 (15 / 7 / 12 / 6). */
+  aut:{base:1.75,revoIsl:0},
   avant:{}};
 for(const s of CS.SEATS)LD.avant[s.k]=s.cap;
 function ldCaps(){for(const s of CS.SEATS)s.cap=LD.on&&LD.caps[s.k]||LD.avant[s.k];}
