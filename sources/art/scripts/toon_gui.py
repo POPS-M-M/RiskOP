@@ -70,6 +70,10 @@ def regler_sol(slug, PX=2048):
         if bpy.data.collections.get(n): bpy.data.collections[n].hide_render = True
     if bpy.data.collections.get('RK_DECOR'):
         for o in bpy.data.collections['RK_DECOR'].all_objects: o.visible_camera = False
+    # dômes et bulles de verre (Île des Hommes-Poissons, Sabaody…) : leur ombre noircissait tout le sol vu de dessus
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and any(k in o.name.lower() for k in ('bulle', 'verre')) and o.visible_shadow:
+            o.visible_shadow = False; o['rk_ombre_coupee'] = 1
     cam = bpy.data.cameras.get('UL_CamSol') or bpy.data.cameras.new('UL_CamSol'); cam.type = 'ORTHO'; cam.ortho_scale = 2 * ext; cam.clip_start = 1; cam.clip_end = 2000
     co = bpy.data.objects.get('UL_CamSol') or bpy.data.objects.new('UL_CamSol', cam)
     if co.name not in sc.collection.objects: sc.collection.objects.link(co)
@@ -81,6 +85,8 @@ def regler_sol(slug, PX=2048):
 def remettre_decor():
     if bpy.data.collections.get('RK_DECOR'):
         for o in bpy.data.collections['RK_DECOR'].all_objects: o.visible_camera = True
+    for o in bpy.data.objects:
+        if o.get('rk_ombre_coupee'): o.visible_shadow = True; del o['rk_ombre_coupee']
 
 
 @persistent
