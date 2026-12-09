@@ -122,8 +122,8 @@ def _sabre(C, nom, ang):
 
 
 def ic_armee(C):
-    a = _sabre(C, 'sabre_g', math.radians(38)); a.location = (.9, 0, -.4)
-    b = _sabre(C, 'sabre_d', math.radians(-38)); b.location = (-.9, .12, -.4)
+    a = _sabre(C, 'sabre_g', math.radians(36)); a.location = (-.95, 0, -.5)
+    b = _sabre(C, 'sabre_d', math.radians(-36)); b.location = (.95, .14, -.5)
     return 3.6
 
 
@@ -144,7 +144,8 @@ def ic_commandant(C):
     cyl('calotte', C, 'feutre', .62, .5, .7, (0, 0, .33), n=32)
     sphere('dome', C, 'feutre', .5, (0, 0, .68), (1, 1, .55))
     cyl('galon', C, 'or', .635, .62, .14, (0, 0, .1), n=32, ep=.02)
-    sphere('plume', C, 'plume', .5, (.35, .35, .95), (1.4, .35, .3)).rotation_euler = (0, math.radians(-25), math.radians(45))
+    p = sphere('plume', C, 'plume', .5, (.55, .2, .75), (1.5, .32, .1)); p.rotation_euler = (math.radians(70), math.radians(-20), math.radians(-60))
+    sphere('crane', C, 'plume', .17, (0, -.6, .42), (1, .5, 1.05))
     return 3.4
 
 
@@ -171,7 +172,7 @@ def ic_carte(C):
     bm = bmesh.new(); W, H, NX = 3.0, 2.1, 24
     vs = []
     for i in range(NX + 1):
-        x = -W / 2 + W * i / NX; z = .08 * math.sin(i / NX * math.pi * 2)
+        x = -W / 2 + W * i / NX; z = .03 * math.sin(i / NX * math.pi * 2)
         vs.append((bm.verts.new((x, -H / 2, z)), bm.verts.new((x, H / 2, z))))
     for i in range(NX): bm.faces.new([vs[i][0], vs[i + 1][0], vs[i + 1][1], vs[i][1]])
     uv = bm.loops.layers.uv.new()
@@ -196,7 +197,8 @@ def ic_diplomatie(C):
     cyl('ruban', C, 'rouge', .48, .48, .22, (0, 0, .45), (0, math.pi / 2, math.radians(15)), n=28, ep=.02)
     cyl('sceau', C, 'rouge', .34, .34, .1, (.18, -.55, .55), (math.radians(80), 0, math.radians(15)), n=20)
     boite('sceau_m', C, 'toit_r', .22, .04, .22, (.18, -.61, .55), (0, 0, math.radians(15)), ep=.015)
-    p = sphere('plume', C, 'plume', .7, (-.6, -.9, .55), (1.6, .25, .08)); p.rotation_euler = (math.radians(20), math.radians(-30), math.radians(35))
+    p = sphere('plume', C, 'plume', .45, (-1.0, -1.05, .2), (1.6, .25, .06)); p.rotation_euler = (math.radians(10), math.radians(-15), math.radians(-30))
+    cyl('tige', C, 'bois2', .025, .01, 1.3, (-.45, -1.3, .12), (0, math.radians(80), math.radians(-30)), n=8, ep=.01)
     return 3.4
 
 
@@ -244,6 +246,11 @@ def preparer(nom):
     d = Vector((0, -1, .72)).normalized() * 12; d.rotate(Matrix.Rotation(math.radians(-28), 3, 'Z'))
     co.location = ctr + d; co.rotation_euler = (ctr - co.location).to_track_quat('-Z', 'Y').to_euler()
     s.camera = co
+    sun = bpy.data.lights.new('UI_soleil', 'SUN'); sun.energy = 4.0; sun.angle = math.radians(8)
+    so = bpy.data.objects.new('UI_soleil', sun); C.objects.link(so); so.rotation_euler = (math.radians(42), math.radians(18), math.radians(-35))
+    w = s.world; w.use_nodes = True
+    bg = [n for n in w.node_tree.nodes if n.bl_idname == 'ShaderNodeBackground']
+    if bg: bg[0].inputs[0].default_value = (.55, .55, .6, 1); bg[0].inputs[1].default_value = .6
     return s
 
 
