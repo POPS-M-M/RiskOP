@@ -65,17 +65,17 @@ function gfxProg(){
     const X=trpTex(f.asset||'marine_recrue');if(!X)continue;const D=X.D,AW=X.aw,AH=X.ah;let hs=f.hs||1;const cm=f.cmd||/^cmd_/.test(f.asset||'');
     const p=w3Proj(f.x,f.y,f.z,c);if(!p)continue;
     /* jamais plus grand que la planche : au-delà de GFX.cap × sa hauteur en pixels, l'image serait agrandie (floue) ; la taille de présentation est alors réduite */
-    const h1=TRP_H*cuz*p.k;if(hs>1&&h1>0){const src=D.conv.hauteur_ref_px*GFX.cap;if(h1*hs>src)hs=Math.max(1,src/h1);}
+    const h1=TRP_H*cuz*p.k;if(hs>1&&h1>0&&!f.dec){const src=D.conv.hauteur_ref_px*GFX.cap;if(h1*hs>src)hs=Math.max(1,src/h1);}
     const hpx=h1*hs;
-    if(hpx<1.6||p.sx<-80-hpx||p.sx>canvas.width+80+hpx||p.sy<-40||p.sy>canvas.height+hpx+40)continue;
-    const nm=trpImg(D,f.anim,f.t),E=D.img[nm];if(!E)continue;if(TRP.mesure)(TRP.hpxL||(TRP.hpxL=[])).push(hpx);
+    if(!f.dec&&(hpx<1.6||p.sx<-80-hpx||p.sx>canvas.width+80+hpx||p.sy<-40||p.sy>canvas.height+hpx+40))continue;   /* f.dec : décor d'arène (8j-arene.js), déjà trié et borné par l'arène, jamais réduit */
+    const nm=trpImg(D,f.anim,f.t),E=D.img[nm];if(!E)continue;if(TRP.mesure&&!f.dec)(TRP.hpxL||(TRP.hpxL=[])).push(hpx);
     const [ax,ay,w,h]=E.a,[cx,cy]=E.c,al=f.al===undefined?1:f.al,u=X.upp*hs;
     /* respiration au repos : ±1,2 % en hauteur (aucune image ajoutée) */
     const br=f.anim==='garde'?1+.012*Math.sin(ts*2.4+(f.ph||0)*6.28):1;
     let L=-cx*u,Rr=(w-cx)*u,u0=ax/AW,u1=(ax+w)/AW;if(f.flip){const l=L;L=-Rr;Rr=-l;const uu=u0;u0=u1;u1=uu;}
     const B=-(h-cy)*u*br,T=cy*u*br;
     spr.push([p.z,X,f.x,f.y,f.z,0,u0,ay/AH,u1,(ay+h)/AH,L,Rr,B,T,.11*hs,1+(f.flash||0),1,al]);
-    if(hpx>=3){const fw=.17*hs*(cm?1.15:1);
+    if(hpx>=3){const fw=f.dec?f.ow:.17*hs*(cm?1.15:1);
       gnd.push([0,X,f.x,f.y,f.z+.012,1,0,0,1,1,-fw*1.25,fw*1.25,-fw*.75,fw*.75,0,0,0,.55*al]);
       if(hpx>=8)sh.push([0,X,f.x,f.y,f.z+.010,4,u0,ay/AH,u1,(ay+h)/AH,L,Rr,0,T-B,0,0,0,.30*al]);
       if(TRP.anneau&&f.own!==undefined&&f.own!==null&&f.own!==-1){const oc=r3c(typeof f.own==='string'?f.own:(COLORS[f.own]||'#ffffff')),aK=window.__RT&&window.__RT.run?1.5:1,rr=(cm?.26:.20)*hs*aK;   /* combat temps réel : anneaux de camp plus visibles */
