@@ -10,21 +10,21 @@
    - boutons d'essai (Carte, Style, Animations, Graphismes) rangés dans « ☰ Menu », section Essais ;
    - petite fiche de l'île au-dessus de la mini-carte, zoom à droite.
    localStorage rk-ui2=0 : disposition précédente. */
-const OPB={on:(()=>{try{return localStorage.getItem('rk-ui2')!=='0';}catch(_){return true;}})(),home:new Map()};
-try{if(typeof OPM!=='undefined'&&OPM[4]&&OPB.on)for(const id of ['ld-btn','toon-btn','ult-btn','mvt-btn','rt-mode-w'])if(!OPM[4][1].includes(id)&&!OPM[0][1].includes(id))OPM[4][1].push(id);}catch(_){}
+const OPBAR={on:(()=>{try{return localStorage.getItem('rk-ui2')!=='0';}catch(_){return true;}})(),home:new Map()};
+try{if(typeof OPM!=='undefined'&&OPM[4]&&OPBAR.on)for(const id of ['ld-btn','toon-btn','ult-btn','mvt-btn','rt-mode-w'])if(!OPM[4][1].includes(id)&&!OPM[0][1].includes(id))OPM[4][1].push(id);}catch(_){}
 function opbBarre(){let b=document.getElementById('op-barre');if(!b){b=document.createElement('div');b.id='op-barre';b.setAttribute('role','toolbar');b.setAttribute('aria-label','Actions');
   b.innerHTML='<div class="opb-act"></div><div class="opb-fin"></div>';b.addEventListener('pointerdown',e=>e.stopPropagation());document.body.appendChild(b);}return b;}
 function opbRanger(){
-  const on=OPB.on&&typeof OPUI!=='undefined'&&OPUI.on&&document.body&&!document.body.classList.contains('rtrun');
+  const on=OPBAR.on&&typeof OPUI!=='undefined'&&OPUI.on&&document.body&&!document.body.classList.contains('rtrun');
   document.body.classList.toggle('op-img',!!on);
   const b=opbBarre(),nav=document.getElementById('op-livre-nav'),fin=document.getElementById('b-end');
   for(const [e,box] of [[nav,b.querySelector('.opb-act')],[fin,b.querySelector('.opb-fin')]]){if(!e)continue;
-    if(on&&e.parentNode!==box){OPB.home.set(e,{p:e.parentNode,n:e.nextSibling});box.appendChild(e);}
-    else if(!on&&e.parentNode===box){const h=OPB.home.get(e);if(h)h.p.insertBefore(e,h.n&&h.n.parentNode===h.p?h.n:null);}}
+    if(on&&e.parentNode!==box){OPBAR.home.set(e,{p:e.parentNode,n:e.nextSibling});box.appendChild(e);}
+    else if(!on&&e.parentNode===box){const h=OPBAR.home.get(e);if(h)h.p.insertBefore(e,h.n&&h.n.parentNode===h.p?h.n:null);}}
   b.hidden=!on;}
 setInterval(()=>{try{opbRanger();}catch(e){console.warn('barre d\'actions :',e);}},500);
 /* panneau de l'île fermé au lancement d'une partie : la carte d'abord */
-{const ng=newGame;newGame=function(){const r=ng.apply(this,arguments);try{if(OPB.on&&typeof opuiSide==='function')opuiSide(false);}catch(_){}return r;};}
+{const ng=newGame;newGame=function(){const r=ng.apply(this,arguments);try{if(OPBAR.on&&typeof opuiSide==='function')opuiSide(false);}catch(_){}return r;};}
 {const st=document.createElement('style');const I='body.op-ui.op-img';st.textContent=[
   /* barre du haut : une ligne sur toute la largeur */
   I+' .app{padding:0 12px 0 10px!important}',
@@ -54,4 +54,4 @@ setInterval(()=>{try{opbRanger();}catch(e){console.warn('barre d\'actions :',e);
   /* combats : la barre se range */
   'body.rtrun #op-barre,body.tacrun #op-barre{display:none!important}'
 ].join('\n');document.head.appendChild(st);}
-window.__OPB=OPB;
+window.__OPB=OPBAR;
