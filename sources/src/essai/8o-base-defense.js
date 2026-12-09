@@ -79,7 +79,7 @@ function bdDraw(){const R=RT.run,B=R&&R.M&&R.M.base,hud=document.getElementById(
       const f=T.pv<T.pv0&&(R.rT*8|0)%2&&T.pv/T.pv0<.35?.35:0;
       trpPush({asset:as,x:T.x,y:T.y,z:T.z,anim:'tour',t:0,al:1,hs:hs('tour')*.62,dec:true,ow:.6,flash:f});}}
   let h=hud;if(!h){h=document.createElement('div');h.id='bd-hud';document.body.appendChild(h);
-    const st=document.createElement('style');st.textContent='#bd-hud{position:fixed;left:50%;top:74px;transform:translateX(-50%);z-index:30;background:rgba(16,16,19,.88);border:1px solid #2c2c33;border-radius:9px;padding:4px 10px;color:#eee;font:600 12px system-ui,sans-serif;pointer-events:none}#bd-hud b{color:#f5c518;letter-spacing:1px}';document.head.appendChild(st);}
+    const st=document.createElement('style');st.textContent='#bd-hud{position:fixed;left:50%;top:116px;transform:translateX(-50%);z-index:30;background:rgba(16,16,19,.88);border:1px solid #2c2c33;border-radius:9px;padding:4px 10px;color:#eee;font:600 12px system-ui,sans-serif;pointer-events:none}#bd-hud b{color:#f5c518;letter-spacing:1px}';document.head.appendChild(st);}
   const E=R.etoiles||bdEtoiles(R,R.end?R.end.w:1),ta=B.tours.filter(q=>q.abat).length;
   const k=E.pct+'|'+ta+'|'+(R.end?1:0);if(h.dataset.k!==k){h.dataset.k=k;h.innerHTML='Base défendue · tours '+(B.tours.length-ta)+' / '+B.tours.length+(B.murs.length?' · palissade':'')+' · destruction '+E.pct+' % · <b>'+(R.end?E.txt.split(' ')[0]:'★'.repeat(Math.min(2,(E.pct>=50?1:0)))+'☆'.repeat(3-Math.min(2,(E.pct>=50?1:0))))+'</b>';}
   h.hidden=false;}
