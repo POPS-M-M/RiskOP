@@ -71,6 +71,7 @@ def hauteurs(ext, PX=2048):
     if bpy.data.collections.get('RK_DECOR'):
         for o in bpy.data.collections['RK_DECOR'].all_objects:
             if o.type != 'MESH': continue
+            if any(k in o.name.lower() for k in ('bulle', 'verre')): continue   # dômes de verre : ils couvraient toute l'île (sol des Hommes-Poissons noir)
             me = o.evaluated_get(dg).to_mesh(); mw = o.matrix_world; b0 = len(V2)
             V2 += [mw @ v.co for v in me.vertices]; F2 += [tuple(b0 + i for i in p.vertices) for p in me.polygons]
             o.evaluated_get(dg).to_mesh_clear()
