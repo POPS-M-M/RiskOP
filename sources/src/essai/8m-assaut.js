@@ -38,7 +38,7 @@ function asaCss(){
   s.textContent='#asa-tip{position:fixed;z-index:60;pointer-events:none;background:#17171b;border:1px solid #2c2c33;border-left:4px solid var(--c,#f5c518);border-radius:8px;padding:6px 10px;color:#eee;font:600 12.5px/1.35 system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.5);max-width:260px}'
     +'#asa-tip b{color:var(--c,#f5c518)}#asa-tip .s{display:block;color:#aaa;font-weight:500;font-size:11.5px}'
     +'#asa-tip.ok{--c:#7bd88f}#asa-tip.mid{--c:#f5c518}#asa-tip.ko{--c:#ff7a6a}'
-    +'#asa-bar{position:fixed;z-index:30;display:flex;gap:3px;align-items:center;transform:translate(-50%,0);background:rgba(16,16,19,.92);border:1px solid #2c2c33;border-radius:9px;padding:3px 5px;font:600 11.5px system-ui,sans-serif;color:#ccc;box-shadow:0 4px 12px rgba(0,0,0,.45)}'
+    +'#asa-bar{position:fixed;z-index:30;display:flex;gap:3px;align-items:center;transform:translate(0,-50%);background:rgba(16,16,19,.92);border:1px solid #2c2c33;border-radius:9px;padding:3px 5px;font:600 11.5px system-ui,sans-serif;color:#ccc;box-shadow:0 4px 12px rgba(0,0,0,.45)}'
     +'#asa-bar button{background:#1b1b20;border:1px solid #333;color:#ddd;border-radius:6px;padding:2px 6px;font:700 11.5px system-ui,sans-serif;cursor:pointer}'
     +'#asa-bar button.on{background:#f5c518;color:#1a1a1a;border-color:#f5c518}#asa-bar span{padding:0 3px}'
     +'body.rtrun #asa-tip,body.rtrun #asa-bar,body.opb-attente #asa-bar,body.opb-attente #asa-tip{display:none!important}';
@@ -86,11 +86,11 @@ function asaTick(){
   const s=ui.sel>=0?terrs[ui.sel]:null;
   if(s&&s.owner===ME&&!(TM.on&&TM.phase!=='plan')){
     const p=asaScreen(s);
-    if(p&&p.y>40&&p.y<innerHeight-120){
+    if(p&&p.y>60&&p.y<innerHeight-40&&p.x<innerWidth-230){
       const cur=Math.round(ui.pct*100),key=cur+'|'+Math.floor(sumU(s.u));
       if(bar.dataset.k!==key){bar.dataset.k=key;
         bar.innerHTML='<span>Envoi</span>'+[25,50,75,100].map(v=>'<button type="button" data-asa="'+v+'" class="'+(v===cur?'on':'')+'">'+v+'</button>').join('')+'<span>%</span>';}
-      bar.style.display='flex';bar.style.left=p.x+'px';bar.style.top=(p.y+34)+'px';return;}
+      bar.style.display='flex';bar.style.left=(p.x+46)+'px';bar.style.top=p.y+'px';return;}
   }
   bar.style.display='none';
 }

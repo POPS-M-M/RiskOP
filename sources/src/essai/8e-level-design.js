@@ -12,7 +12,11 @@
    localStorage rk-ld=0 (bouton « Carte ») : disposition d'avant, pour comparer. */
 const LD={on:(()=>{try{return localStorage.getItem('rk-ld')!=='0';}catch(_){return true;}})(),
   caps:{revo:'Royaume de Kamabakka'},
-  liens:[['Île des Hommes-Poissons','Marineford'],['Royaume de Kamabakka','Île de Drum'],['Impel Down','Weatheria'],['Jaya','Île de Karakuri'],['Elbaph','Onigashima']],
+  liens:[['Île des Hommes-Poissons','Marineford'],['Royaume de Kamabakka','Île de Drum'],['Impel Down','Weatheria'],['Jaya','Île de Karakuri'],['Elbaph','Onigashima'],
+    /* 9 déc. : départs pirates du Nouveau Monde à 2 routes seulement (Marine et Révolution en ont 4) ; Karai Bari et Green Bit,
+       à 3 îles l'un de l'autre, se mangeaient vers 20-28 min de jeu (banc cloud, graines 31-34). Une 3e route courte chacun,
+       vers l'extérieur (80 et 84 unités, à plus de 45 unités de toute autre île, même région). */
+    ['Karai Bari','La Ruche'],['Green Bit','Zou']],
   /* règles « Autorité » (par défaut) avec la Révolution à Kamabakka : la Révolution gagnait 15 parties sur 20 et la Marine 0.
      Réglage retenu sur le banc du PC (40 parties, graines 501-520 et 601-620) : îles tenues par la Révolution sans effet sur l'Autorité
      (au lieu de -0,003/s chacune), bases de la Marine ×1,75 (0,0061/s au lieu de 0,0035) → Révolution 16, Marine 11, équipages 11
@@ -53,7 +57,10 @@ if(CS.only){ldBtn();
 function ldAcces(p){
   if(!LD.on||!CS.on||!CS.S||p.human||!p.alive||time<170*PK)return;const S=CS.S[p.id];if(!S||S.role!=='pirate')return;
   if(time-(p.ldT||0)<30)return;p.ldT=time;
-  if(players.some(q=>q.alive&&q.id!==p.id&&rel[p.id][q.id]==='war'))return;
+  /* 9 déc. : un équipage déjà en guerre restait en paix avec le camp posté sur son DERNIER Ponéglyphe (ou sur Lodestar) et la partie
+     finissait au chrono (victoire Marine 8 fois sur 20). Fin de course : il déclare quand même, s'il ne mène pas déjà 2 guerres. */
+  const wars=players.filter(q=>q.alive&&q.id!==p.id&&rel[p.id][q.id]==='war').length,fin=S.dec.filter(v=>v===null).length<=1;
+  if(wars>=(fin?2:1))return;
   const need=CS.PONE.filter((id,k)=>S.dec[k]===null&&!CS.decOK(p.id,k));
   const tg=need.length?need:(S.dec.every(v=>v!==null)&&terrs[CS.LS].owner!==p.id?[CS.LS]:[]);
   const cand=new Map();
