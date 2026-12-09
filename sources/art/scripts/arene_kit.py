@@ -425,7 +425,7 @@ def preparer(fn):
     cam = bpy.data.cameras.new('AR_cam'); cam.type = 'ORTHO'; cam.ortho_scale = size; cam.clip_end = 200
     co = bpy.data.objects.new('AR_cam', cam); C.objects.link(co); co.location = ctr + d * 40
     co.rotation_euler = fwd.to_track_quat('-Z', 'Y').to_euler(); s.camera = co
-    sun = bpy.data.lights.new('AR_soleil', 'SUN'); sun.energy = 4.2; sun.angle = math.radians(5)
+    sun = bpy.data.lights.new('AR_soleil', 'SUN'); sun.energy = 4.2; sun.angle = math.radians(5); sun.use_shadow = False
     so = bpy.data.objects.new('AR_soleil', sun); C.objects.link(so); so.rotation_euler = (math.radians(48), math.radians(-28), math.radians(-30))
     # point d'ancrage (origine au sol) en pixels de l'image, haut = 0
     ax = (0 - cxp) / size * RES + RES / 2; ay = RES / 2 - (0 - cyp) / size * RES
