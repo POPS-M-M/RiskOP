@@ -72,7 +72,10 @@ function entHTML(){
         +(r<3?'<button type="button" class="ent-go" data-ent="hk" data-k="'+k+'"'+(why?' disabled':'')+'>Rang '+n+' · '+OP.HAKI_S[n-1]+' ◈ + '+OP.HAKI_R[n-1]+' ⚔</button>'+(why?'<small class="ent-n">'+entE(why)+'</small>':''):'<small class="ent-ok">Maîtrise complète.</small>')+'</div>';};
     h+='<section><h3>Haki</h3>'+row('o','Observation','Par rang : défense +4 %, pertes de repli −15 % ; les techniques ennemies perdent 12 % d\'effet.')
       +row('a','Armement','Par rang : attaque +4 %, défense +2 %, champions +5 % ; dès le rang 1, vos troupes touchent les Logia.')+'</section>';}
-  h+='<p class="ent-n ent-dip">La Diplomatie reste dans l\'en-tête du Livre de bord (Économie · Équipage · Diplomatie · Monde).</p></aside></div>';
+  h+='<section class="ent-prat"><h3>Combat d\'entraînement</h3><p class="ent-n">Un combat fixe pour préparer les vrais : vos commandants (niveau, attaque équipée, tactique) et votre formation, contre une troupe d\'entraînement'
+    +(ENT.adv()?' menée par <b>'+entE(ENT.adv())+'</b> (niveau 2)':'')+', sur '+entE((entIle()||{name:'votre île'}).name)+'. Aucune perte, aucun gain : la partie est en pause pendant le combat.</p>'
+    +'<button type="button" class="ent-go ent-big" data-ent="prat"'+(entIle()?'':' disabled')+'>⚔ Lancer le combat d\'entraînement</button></section>';
+  h+='<p class="ent-n ent-dip">Propositions, guerre et paix avec les autres camps : <button type="button" class="ent-lien" data-ent="dip">Diplomatie</button>.</p></aside></div>';
   return h;}
 function entRender(){const el=document.getElementById('op-ent');if(!el||!ENT.open)return;const sc=el.querySelector('.ent-c'),y=sc?sc.scrollTop:0;el.innerHTML=entHTML();const s2=el.querySelector('.ent-c');if(s2)s2.scrollTop=y;}
 function entOuvrir(v){let el=document.getElementById('op-ent');
@@ -84,7 +87,9 @@ function entOuvrir(v){let el=document.getElementById('op-ent');
       if(a==='q'){entCh(p,+b.dataset.i).q=+b.dataset.k;return entRender();}
       if(a==='tac'){entCh(p,+b.dataset.i).tac=b.dataset.k;return entRender();}
       if(a==='form'){const E=entX(p);if(E)E.form=b.dataset.k;return entRender();}
-      if(a==='hk'){try{cmd({k:'haki',h:b.dataset.k});}catch(_){}return entRender();}});
+      if(a==='hk'){try{cmd({k:'haki',h:b.dataset.k});}catch(_){}return entRender();}
+      if(a==='prat'){entOuvrir(false);return entPratique();}
+      if(a==='dip'){entOuvrir(false);try{oplGo('dip');}catch(_){}return;}});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ENT.open)entOuvrir(false);});}
   ENT.open=v!==false;el.hidden=!ENT.open;document.body.classList.toggle('op-ent-on',ENT.open);if(ENT.open){try{if(typeof oplClose==='function')oplClose();}catch(_){}try{if(typeof VIL!=='undefined'&&VIL.on)vilClose();}catch(_){}entRender();}}
 /* rafraîchit l'écran quand les Berrys changent */
@@ -131,7 +136,28 @@ try{const k=OPB_BT.findIndex(b=>b[0]==='diplomatie');if(k>=0)OPB_BT[k]=['entrain
   '#op-ent button.on{background:linear-gradient(180deg,#ffe066,#f0a90f)!important;color:#2a1a0c!important}','#op-ent button[disabled]{opacity:.45;cursor:not-allowed}',
   '#op-ent .ent-n{display:block;color:#6b5330;font-size:12px;font-weight:600;margin-top:4px}','#op-ent .ent-ok{display:block;color:#2e7d32;font-weight:800;margin-top:4px}',
   '#op-ent .ent-side section{background:rgba(255,250,235,.55);border:2px solid rgba(58,33,16,.4);border-radius:12px;padding:10px;margin-bottom:10px}',
+  '#op-ent .ent-big{width:100%;margin-top:8px;font-size:15px!important;padding:11px 12px!important;background:linear-gradient(180deg,#ffe066,#f0a90f)!important;color:#2a1a0c!important;border:2.5px solid #2a1a0c!important;box-shadow:0 3px 0 #8e1414}',
+  '#op-ent .ent-lien{background:none;border:0;padding:0;color:#7a4a00;font-weight:800;text-decoration:underline;cursor:pointer}',
+  '#op-ent .ent-side{display:flex;flex-direction:column}','#op-ent .ent-prat{order:-1}',
   '#op-ent .ent-hk{margin:6px 0 10px}','#op-ent .ent-dip{font-style:italic}',
   '@media (max-width:820px){#op-ent .ent-c{grid-template-columns:1fr}#op-ent .ent-atk{grid-template-columns:1fr}}',
   'body.rtrun #op-ent,body.tacrun #op-ent{display:none}'].join('\n');document.head.appendChild(st);}
+/* ---------- combat d'entraînement : bataille fixe de démonstration (aucune conséquence sur la partie) ---------- */
+function entIle(){try{const s=ui.sel>=0?terrs[ui.sel]:null;if(s&&s.owner===ME&&(s.nb||[]).length)return s;}catch(_){}const m=terrs.filter(t=>t.owner===ME&&(t.nb||[]).length);return m.find(t=>t.capital)||m[0]||null;}
+ENT.fac=()=>{try{return rtFac(ME);}catch(_){return 'pirate';}};
+ENT.adv=()=>{const ef=ENT.fac()==='marine'?'pirate':'marine',own=new Set(chOwnedBy(ME).map(i=>LEGENDS[i].s));
+  return Object.keys(RT_H).find(n=>RT_H[n].camp===(ef==='marine'?'Marine':'Pirates')&&!own.has(n)&&trpCmdIn(n,ef)&&!/Roger|Barbe Blanche|Kaido|Big Mom|Akainu|Sengoku|Shanks|Mihawk|Garp|Rayleigh|Katakuri/.test(n))||null;};
+function entSpec(){const t=entIle();if(!t)return null;const f=terrs[t.nb[0]],fac=ENT.fac(),ef=fac==='marine'?'pirate':'marine',p=players[ME];
+  const heroes=chActive(chOwnedBy(ME)).filter(i=>!CH[i].hurt).map(i=>({name:LEGENDS[i].s,lv:CH[i].lv||1,c:{k:'c',i},key:'ent:'+i})).filter(h=>RT_H[h.name]&&trpCmdIn(h.name,fac));
+  const adv=ENT.adv();
+  return {demo:true,entr:true,t,f,stance:0,camps:[{pid:ME,fac,name:p.name,u:{guerrier:36,archer:12,elite:6},heroes},
+    {pid:-1,fac:ef,name:'Troupe d\'entraînement',u:{guerrier:40,lancier:8,archer:12},heroes:adv?[{name:adv,lv:2,key:'ent:adv'}]:[]}]};}
+function entPratique(){const sp=entSpec();if(!sp){try{toast('Il faut une île à vous pour s\'entraîner.');}catch(_){}return;}ENT.prat=true;rtStart({spec:sp,side:0});}
+/* « Rejouer » relance le même entraînement ; quitter le combat termine le mode */
+{const s0=rtStart;rtStart=function(opt){opt=opt||{};if(!opt.spec&&ENT.prat){const sp=entSpec();if(sp)opt=Object.assign({},opt,{spec:sp});}return s0(opt);};}
+{const q0=rtStop;rtStop=function(){ENT.prat=false;return q0.apply(this,arguments);};}
+
+/* ---------- Livre de bord : « Entraînement » à la place de « Diplomatie » dans l'en-tête ---------- */
+try{const k=OPL_NAV.findIndex(n=>n[0]==='dip');if(k>=0)OPL_NAV[k]=['ent','⚔','Entraînement',[]];}catch(_){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#op-livre-h [data-opl="ent"],#op-livre-nav [data-opl="ent"]');if(!b)return;e.stopPropagation();e.preventDefault();entOuvrir(true);},true);
 window.__ENT=ENT;
