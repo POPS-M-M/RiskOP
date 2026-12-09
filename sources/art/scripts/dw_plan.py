@@ -122,7 +122,7 @@ def batiments(seed=2626):
         # niveaux (09/12/2026) : la capitale est déjà une ville dense au niveau 1 (Haute Ville + ville basse dans le mur) ;
         # le port et ses maisons viennent au niveau 2, le faubourg au 3, les fermes au 4 [I]
         lv = {'noble': 1, 'village': 1, 'basse': 1, 'ferme': 4, 'entrepot': 2}[t]
-        if z_ == 'port_goa': lv = 2
+        if z_ == 'port_goa': lv = 1 if rnd.random() < .6 else 2                       # quai habité dès le départ
         if z_ == 'faubourg': lv = 3
         cx, cy = (GOA if t in ('noble', 'basse') and z_ not in ('port_goa',) else (0, 0) if z_ == 'port_goa' else FUCHSIA[:2] if t == 'village' else (x + 1, y))
         ang = round(math.atan2(cy - y, cx - x) / (math.pi / 4)) * (math.pi / 4)

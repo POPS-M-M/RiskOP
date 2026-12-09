@@ -70,7 +70,7 @@ px, py = pts[-1]; top_ph = VL.phare(B[1], px, py, .6);
 for k in range(9):
     a = P.GOA_PORT - .25 + k * .0625
     if any(abs(a - aj) < .03 for aj in P.JETEES): continue
-    x, y = P.at_coast(a, .875); entrepot(B[2], x, y, zg(x, y), a + math.pi, 1.6, 1.1, 1.2, H('#c8b8a0'), [H('#7a4a34'), H('#5a5a62'), H('#8a5a3a')][k % 3], rnd)
+    x, y = P.at_coast(a, .875); entrepot(B[1], x, y, zg(x, y), a + math.pi, 1.6, 1.1, 1.2, H('#c8b8a0'), [H('#7a4a34'), H('#5a5a62'), H('#8a5a3a')][k % 3], rnd)
 # Fuchsia : barques de pêche le long du quai du village [I]
 x, y = P.at_coast(P.FUCHSIA_PORT - .1, .95); VL.barques(B[1], x, y, P.FUCHSIA_PORT, 3.0, rnd, 3)
 C.mark('PONTON', *P.at_coast(P.FUCHSIA_PORT, 1.1), 0)
