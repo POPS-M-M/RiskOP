@@ -3,7 +3,7 @@
    Monde se gèrent en cliquant des lieux dans la ville. Chaque île montre SA ville : le vrai modèle 3D de l'île (modèle Blender, ou modèle
    du monde 3D), filmé de près en vue plongeante par le moteur du jeu, avec une lente rotation de caméra.
    Six lieux sont posés sur de vrais bâtiments de l'île :
-     Banque → Économie (Berrys) · Chantier naval → Villes · Bibliothèque → Techno · Taverne → Équipage · Capitainerie → Diplomatie · Phare → Monde.
+     Banque → Économie (Berrys) · Chantier naval → Villes · Bibliothèque → Techno · Taverne → Équipage · Capitainerie → Entraînement (9 déc., avant : Diplomatie) · Phare → Monde.
    Choix des bâtiments [I] : amas de bâtiments tirés des cartes « sol » et « obstacles » (île Blender) ou des emprises du modèle (île du
    monde 3D) ; banque au cœur de la ville (repère du drapeau), chantier et capitainerie près du ponton, bibliothèque sur le plus haut,
    phare le plus au large, taverne près de la banque. Sans bâtiment trouvé : lieux posés en cercle autour du centre.
@@ -18,7 +18,7 @@ const VIL_B=[
   {id:'chantier',n:'Chantier naval',ic:'⚒',go:'city',leaf:true,g:'Villes'},
   {id:'bibli',n:'Bibliothèque',ic:'◈',go:'tech',leaf:true,g:'Techno'},
   {id:'taverne',n:'Taverne',ic:'♛',go:'leg',g:'Équipage'},
-  {id:'capitainerie',n:'Capitainerie',ic:'⚖',go:'dip',g:'Diplomatie'},
+  {id:'capitainerie',n:'Capitainerie',ic:'⚔',go:'ent',g:'Entraînement'},   /* 9 déc. : la Diplomatie est remplacée par l'Entraînement (8k) */
   {id:'phare',n:'Phare',ic:'◎',go:'rel',g:'Monde'}];
 const vilAvail=()=>VIL.ok&&typeof W3!=='undefined'&&!W3.fail&&MODE!=='client'&&started&&!over;
 const vilCap=()=>terrs.find(t=>t.capital&&t.owner===ME)||terrs.find(t=>t.owner===ME)||null;
@@ -80,7 +80,7 @@ function vilInfo(id,t){const r={s:'',bd:false};
     case 'chantier':r.s=t.city?'ville niveau '+t.city.lvl:'pas encore de ville';break;
     case 'bibli':r.s='◈ '+vilTxt('r-sci')+' · '+vilTxt('r-sci-r');break;
     case 'taverne':r.s='État-major '+chOwnedBy(ME).length+' / '+chSlots();r.bd=rkHireReady();break;
-    case 'capitainerie':{let w=0;for(let i=0;i<players.length;i++)if(i!==ME&&players[i].alive&&isWar(ME,i))w++;r.s='Influence '+vilTxt('r-inf')+' · '+(w?w+' en guerre':'en paix');r.bd=proposals.some(x=>x.to===ME);break;}
+    case 'capitainerie':{let n=0;try{n=chActive(chOwnedBy(ME)).length;}catch(_){}r.s=n?n+' commandant'+(n>1?'s':'')+' à entraîner':'aucun commandant';break;}
     case 'phare':r.s=vilTxt('r-age-n')||'Âges, Haki, objectifs';r.bd=!!(agAlert()||RK.unread>0);break;}}catch(_){}
   return r;}
 function vilBuild(){let el=document.getElementById('vil');if(el)return el;
@@ -90,7 +90,7 @@ function vilBuild(){let el=document.getElementById('vil');if(el)return el;
     +'<p class="vil-aide">Glisser : tourner · molette : zoom · Échap : carte</p>';
   document.body.appendChild(el);
   el.addEventListener('click',e=>{const b=e.target.closest('[data-vil],[data-vilk]');if(!b)return;e.stopPropagation();
-    if(b.dataset.vil){const B=VIL_B.find(q=>q.id===b.dataset.vil);ui.sel=VIL.t.id;if(typeof renderPanel==='function')renderPanel(true);if(typeof oplGo==='function')oplGo(B.go,!!B.leaf);return;}
+    if(b.dataset.vil){const B=VIL_B.find(q=>q.id===b.dataset.vil);ui.sel=VIL.t.id;if(typeof renderPanel==='function')renderPanel(true);if(B.go==='ent'&&typeof entOuvrir==='function'){entOuvrir(true);return;}if(typeof oplGo==='function')oplGo(B.go,!!B.leaf);return;}
     const k=b.dataset.vilk;if(k==='carte')vilClose();else{const L=vilMine();if(L.length<2)return;let i=L.indexOf(VIL.t);i=(i+(k==='next'?1:-1)+L.length)%L.length;vilShow(L[i]);}});
   return el;}
 function vilShow(t){if(!t)return;VIL.t=t;VIL.A=null;VIL.info=0;VIL.t0=performance.now();VIL.dyaw=0;ui.sel=t.id;

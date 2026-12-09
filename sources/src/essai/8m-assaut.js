@@ -7,6 +7,7 @@
    - Petite barre « Envoi depuis <île> 25/50/75/100 % » au-dessus des boutons du bas quand une île à vous est choisie (la part reste réglable sans ouvrir Armée).
    - Ordre donné avec moins d'une chance sur trois : avertissement.
    localStorage rk-assaut=0 coupe le module. */
+let asaCmd0=null;
 const ASA={on:localStorage.getItem('rk-assaut')!=='0',mx:-1,my:-1,k:'',v:null};
 /* chance que A·u1 > D·u2, u1 et u2 uniformes sur [.9, 1.1] (même hasard que attTotal/defTotal avec noise) */
 function asaChance(A,D){
@@ -41,6 +42,9 @@ function asaCss(){
     +'#asa-bar{position:fixed;z-index:30;display:flex;gap:3px;align-items:center;left:50%;bottom:122px;transform:translate(-50%,0);background:rgba(16,16,19,.92);border:1px solid #2c2c33;border-radius:9px;padding:3px 5px;font:600 11.5px system-ui,sans-serif;color:#ccc;box-shadow:0 4px 12px rgba(0,0,0,.45)}'
     +'#asa-bar button{background:#1b1b20;border:1px solid #333;color:#ddd;border-radius:6px;padding:2px 6px;font:700 11.5px system-ui,sans-serif;cursor:pointer}'
     +'#asa-bar button.on{background:#f5c518;color:#1a1a1a;border-color:#f5c518}#asa-bar span{padding:0 3px}'
+    +'#asa-guerre{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:80;width:min(380px,90vw);background:#17171b;border:2px solid #f5c518;border-radius:12px;padding:14px 16px;color:#eee;font:500 13px/1.45 system-ui,sans-serif;box-shadow:0 0 0 100vmax rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.6)}'
+    +'#asa-guerre>b{color:#f5c518;font-size:14px}#asa-guerre p{margin:8px 0 12px}#asa-guerre div{display:flex;gap:8px;justify-content:flex-end}'
+    +'#asa-guerre button{border-radius:8px;padding:7px 12px;font:700 12.5px system-ui,sans-serif;cursor:pointer;border:1px solid #444;background:#1b1b20;color:#ddd}#asa-guerre button[data-g=ok]{background:#c0392b;border-color:#e0484f;color:#fff}'
     +'body.rtrun #asa-tip,body.rtrun #asa-bar,body.opb-attente #asa-bar,body.opb-attente #asa-tip{display:none!important}';
   document.head.appendChild(s);
 }
@@ -67,7 +71,7 @@ function asaTick(){
     if(v){let h='',cl='';
       if(v.ami){h='Renfort vers <b>'+esc(terrs[to].name)+'</b> : '+v.n+' troupes ('+pc+')';cl='ok';}
       else if(v.boss){h='<b>'+esc(terrs[to].name)+'</b> : un boss garde l’île';cl='mid';}
-      else if(v.why){h=esc(v.why);cl='ko';}
+      else if(v.why){h=esc(v.why.replace(/ : déclarez-lui la guerre \(onglet Diplo\)\./,' : cliquez pour lui déclarer la guerre.'));cl='ko';}
       else{const [m,c]=asaMot(v.p);cl=c;
         h='<b>'+m+'</b> · '+v.n+' contre '+v.d+' ('+pc+')<span class="s">Force '+Math.round(v.A)+' contre '+Math.round(v.D)+' · chance '+(v.p>0&&v.p<1?Math.min(99,Math.max(1,Math.round(v.p*100))):Math.round(v.p*100))+' %'
           +(v.mieux?' · à '+Math.round(v.mieux*100)+' % : victoire probable':(v.p<.4?' · même à 100 % : trop faible':''))+'</span>';}
@@ -93,14 +97,25 @@ if(ASA.on){
     e.stopPropagation();ui.pct=+b.dataset.asa/100;ASA.k='';dirty=true;try{renderPanel(true);}catch(_){}},true);
   setInterval(()=>{try{asaTick();}catch(_){}},120);
   /* ordre risqué : avertissement */
-  const asaCmd0=cmd;
+  asaCmd0=cmd;
   cmd=function(c){
+    /* 9 déc. : la Diplomatie n'est plus accessible (remplacée par l'Entraînement) ; viser une île d'un camp en paix propose la guerre ici */
+    try{if(c&&c.k==='launch'&&terrs[c.f]&&terrs[c.f].owner===ME&&terrs[c.to]){const o=terrs[c.to].owner;
+      if(o>=0&&o!==ME&&rel[ME][o]==='peace'&&!isWar(ME,o)){asaGuerre(o,c);return;}}}catch(_){}
     let v=null;
     try{if(c&&c.k==='launch'&&terrs[c.f]&&terrs[c.f].owner===ME)v=asaEval(c.f,c.to,c.pct);}catch(_){}
     const r=asaCmd0.apply(this,arguments);
     if(v&&v.p!==undefined&&v.p<.34)setTimeout(()=>toast('Attention : '+asaMot(v.p)[0]+' ('+v.n+' contre '+v.d+')'+(v.mieux?' : envoyez '+Math.round(v.mieux*100)+' %.':'.')),60);
     return r;
   };
+}
+function asaGuerre(o,c){
+  let d=document.getElementById('asa-guerre');if(d)d.remove();d=document.createElement('div');d.id='asa-guerre';d.setAttribute('role','dialog');
+  d.innerHTML='<b>Vous êtes en paix avec '+esc(players[o].name)+'</b><p>Lui déclarer la guerre vous coûte 12 points de soutien de guerre et lui en donne 12 ; votre réputation baisse. L\'ordre vers <b>'+esc(terrs[c.to].name)+'</b> part ensuite.</p>'
+    +'<div><button type="button" data-g="ok">Déclarer la guerre et attaquer</button><button type="button" data-g="non">Annuler</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();d.remove();
+    if(b.dataset.g!=='ok')return;asaCmd0({k:'war',q:o});setTimeout(()=>{if(isWar(ME,o))cmd(c);else toast('La guerre n\'a pas pu être déclarée (trêve en cours ?).');},50);});
 }
 /* rapport de bataille : sous la barre du tour (il était caché derrière) */
 (function(){const s=document.createElement('style');
