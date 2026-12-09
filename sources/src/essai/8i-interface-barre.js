@@ -103,6 +103,10 @@ setInterval(()=>{try{opbFiche();}catch(e){console.warn('fiche rapide :',e);}},25
   I+' #selcard .opq button.on{background:linear-gradient(180deg,#ffe066,#f0a90f)!important;color:#2a1a0c!important}',
   I+' #selcard .opq button[disabled]{opacity:.45;cursor:not-allowed}',
   I+' #selcard .opq-pct button{flex:1}',
-  I+' #op-barre .opb-fin #b-end{white-space:nowrap;font-size:22px!important}'
+  I+' #op-barre .opb-fin #b-end{white-space:nowrap;font-size:22px!important;min-width:218px;justify-content:center;text-align:center}',
+  /* vue de la ville (« Ville ») : sa barre et son aide remontent au-dessus de la barre d'actions */
+  I+'.vil #vil .vil-bar,'+I+'.vil #vil .vil-aide{bottom:96px!important}',
+  /* combat : l'onglet « île » du bord droit se range aussi */
+  'body.rtrun #b-side,body.tacrun #b-side{display:none!important}'
 ].join('\n');document.head.appendChild(st);}
 window.__OPB=OPBAR;
