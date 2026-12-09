@@ -52,11 +52,14 @@ def _mix(T, fac, a, b, mode='MIX'):
     return m.outputs[2]
 
 
-def mat(nom):
-    key = 'U2_' + nom; m = bpy.data.materials.get(key)
+def mat(nom, img=None):
+    key = 'U2_' + nom + ('_' + img.name if img else ''); m = bpy.data.materials.get(key)
     if m: return m
     base, omb, ref = (lin(c) for c in PAL[nom])
     m = bpy.data.materials.new(key); m.use_nodes = True; T = m.node_tree; N = T.nodes; N.clear()
+    if img:
+        tx = N.new('ShaderNodeTexImage'); tx.image = img; base = tx.outputs[0]
+        omb = _mix(T, 1.0, tx.outputs[0], (.70, .58, .78), 'MULTIPLY'); ref = _mix(T, .3, tx.outputs[0], (1, 1, .95))
     out = N.new('ShaderNodeOutputMaterial'); dif = N.new('ShaderNodeBsdfDiffuse'); s2r = N.new('ShaderNodeShaderToRGB')
     T.links.new(dif.outputs[0], s2r.inputs[0])
     lum = s2r.outputs[0]
@@ -74,7 +77,7 @@ def mat(nom):
         col = _mix(T, sp, col, (1, 1, 1))
     emi = N.new('ShaderNodeEmission'); T.links.new(col, emi.inputs[0])
     if nom == 'verre':
-        tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .42
+        tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .25
         T.links.new(tr.outputs[0], mx.inputs[1]); T.links.new(emi.outputs[0], mx.inputs[2]); T.links.new(mx.outputs[0], out.inputs[0])
         for a, v in (('surface_render_method', 'BLENDED'), ('blend_method', 'BLEND')):
             try: setattr(m, a, v)
@@ -221,8 +224,8 @@ def _sabre(C, nom, M):
 
 
 def ic_armee(C):
-    _sabre(C, 'sg', Matrix.Translation((-.85, -.05, -.7)) @ Matrix.Rotation(math.radians(-36), 4, 'Y') @ Matrix.Scale(1, 4))
-    _sabre(C, 'sd', Matrix.Translation((.85, .08, -.7)) @ Matrix.Rotation(math.radians(36), 4, 'Y') @ Matrix.Rotation(math.pi, 4, 'Z'))
+    _sabre(C, 'sg', Matrix.Translation((-.85, -.05, -.7)) @ Matrix.Rotation(math.radians(36), 4, 'Y') @ Matrix.Scale(1, 4))
+    _sabre(C, 'sd', Matrix.Translation((.85, .08, -.7)) @ Matrix.Rotation(math.radians(-36), 4, 'Y') @ Matrix.Rotation(math.pi, 4, 'Z'))
     return (0, 0, .35), 3.9
 
 
@@ -255,7 +258,7 @@ def ic_commandant(C):
         for e in (-1, 1): sphere('noeud%d%d' % (s, e), C, 'os', .055, (e * .44 * s, cy + .02, cz - .04 + e * .27), ep=.02)
     # plume
     pts = [(.45 + .35 * u, .45 + .1 * u, .72 + .9 * u - .35 * u * u) for u in [i / 10 for i in range(11)]]
-    tube('plume', C, 'blanc', pts, [.02, .12, .17, .19, .19, .18, .16, .13, .1, .06, .01], n=12, ep=.025, sc=(1, .25))
+    tube('plume', C, 'rouge', pts, [.03, .16, .22, .25, .25, .23, .2, .16, .12, .07, .01], n=12, ep=.025, sc=(1, .25))
     tube('tige', C, 'bois2', pts, .015, n=6, ep=0)
     return (0, -.1, .55), 3.6
 
@@ -306,15 +309,7 @@ def ic_carte(C):
     for f in bm.faces:
         for l in f.loops: l[uv].uv = ((l.vert.co.x + W / 2) / W, (l.vert.co.y + H / 2) / H)
     o = obj('feuille', bm, C, 'parch', .03, lisse=True)
-    m = mat('parch').copy(); m.name = 'U2_carte'
-    T = m.node_tree; tex = T.nodes.new('ShaderNodeTexImage'); tex.image = _img_carte('U2_carte_tex')
-    for n in T.nodes:
-        if n.bl_idname == 'ShaderNodeMix' and not n.inputs[7].is_linked and tuple(n.inputs[7].default_value)[:3] == tuple(lin(PAL['parch'][0])):
-            T.links.new(tex.outputs[0], n.inputs[7])
-        if n.bl_idname == 'ShaderNodeMix' and not n.inputs[6].is_linked and tuple(n.inputs[6].default_value)[:3] == tuple(lin(PAL['parch'][1])):
-            mm = T.nodes.new('ShaderNodeMix'); mm.data_type = 'RGBA'; mm.blend_type = 'MULTIPLY'; mm.inputs[0].default_value = 1
-            T.links.new(tex.outputs[0], mm.inputs[6]); mm.inputs[7].default_value = (.72, .62, .78, 1); T.links.new(mm.outputs[2], n.inputs[6])
-    o.data.materials[0] = m
+    o.data.materials[0] = mat('parch', _img_carte('U2_carte_tex'))
     for k, x in enumerate((-W / 2 - .1, W / 2 + .1)):
         tube('rouleau%d' % k, C, 'parch', [(x, -H / 2 - .05, .14), (x, H / 2 + .05, .14)], .17, n=20, ep=.03)
         for s in (-1, 1):
@@ -322,28 +317,54 @@ def ic_carte(C):
     return (0, 0, .1), 3.9
 
 
+def _img_traite(nom, w=384, h=512):
+    im = bpy.data.images.get(nom)
+    if im: bpy.data.images.remove(im)
+    im = bpy.data.images.new(nom, w, h)
+    import numpy as np
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); u = xx / w; v = 1 - yy / h
+    col = np.stack([np.full_like(u, .97), np.full_like(u, .89), np.full_like(u, .68)], -1)
+    edge = np.minimum(np.minimum(u, 1 - u), np.minimum(v, 1 - v)); col *= (1 - .3 * np.clip(1 - edge / .07, 0, 1) ** 2)[..., None]
+    rnd = np.random.default_rng(5)
+    for k, y in enumerate(np.arange(.16, .74, .055)):
+        L = .78 if k % 4 != 3 else .45; x0 = .12 if k else .3
+        m = (np.abs(v - y) < .007) & (u > x0) & (u < x0 + L - (.18 if k == 0 else 0)); col[m] = (.35, .25, .18)
+    m = (np.abs(v - .85) < .018) & (u > .25) & (u < .75); col[m] = (.30, .18, .12)
+    col = col[::-1]
+    im.pixels.foreach_set(np.concatenate([col, np.ones_like(col[..., :1])], -1).astype(np.float32).ravel()); im.pack()
+    return im
+
+
 def ic_diplomatie(C):
-    """poignée de main : deux avant-bras (manches bleue et rouge, revers blancs), mains jointes ; personne en particulier"""
-    tube('manche_g', C, 'bleu', [(-2.0, .15, -.75), (-1.35, .1, -.35), (-.78, .05, -.05)], [.36, .34, .3], n=20, ep=.04)
-    tube('revers_g', C, 'blanc', [(-.86, .05, -.1), (-.66, .05, .02)], .33, n=20, ep=.03)
-    tube('manche_d', C, 'rouge', [(2.0, -.05, -.75), (1.35, -.05, -.35), (.78, -.05, -.05)], [.36, .34, .3], n=20, ep=.04)
-    tube('revers_d', C, 'blanc', [(.86, -.05, -.1), (.66, -.05, .02)], .33, n=20, ep=.03)
-    # mains : paumes arrondies qui se serrent, doigts de la main droite par-dessus, pouces en haut
-    sphere('main_g', C, 'peau', .34, (-.38, .04, .1), (1.25, .75, .85), (0, math.radians(-12), 0))
-    sphere('main_d', C, 'peau', .34, (.34, -.06, .12), (1.25, .75, .85), (0, math.radians(12), 0))
-    for k in range(4):
-        z = .26 - k * .12
-        tube('doigt_d%d' % k, C, 'peau', [(.18, -.32, z), (-.2, -.34, z - .02), (-.42, -.22, z - .05)], [.075, .075, .065], n=12, ep=.025)
-    tube('pouce_g', C, 'peau', [(-.55, -.02, .32), (-.25, -.12, .46), (-.02, -.18, .44)], [.09, .085, .07], n=12, ep=.025)
-    tube('pouce_d', C, 'peau', [(.5, -.1, .3), (.32, -.26, .38), (.12, -.34, .36)], [.09, .085, .07], n=12, ep=.025)
-    # éclat de paix (petites étoiles) [I]
-    for k, (x, z, s) in enumerate([(-.2, 1.0, .16), (.45, .95, .11), (-.62, .82, .09)]):
-        bm = bmesh.new(); pts = []
-        for j in range(8):
-            rr = s if j % 2 == 0 else s * .4; a = j * math.pi / 4 + math.pi / 2
-            pts.append(bm.verts.new((rr * math.cos(a), 0, rr * math.sin(a))))
-        bm.faces.new(pts); oo = obj('eclat%d' % k, bm, C, 'or', .02, lisse=False); oo.location = (x, -.4, z)
-    return (0, 0, .15), 3.9
+    """traité scellé (parchemin, ruban et sceau de cire), plume dans l'encrier : génériques"""
+    W, H = 1.9, 2.5; bm = bmesh.new(); vs = []; NY = 20
+    for i in range(NY + 1):
+        y = -H / 2 + H * i / NY; z = .06 * math.sin(i / NY * math.pi * 1.0)
+        vs.append((bm.verts.new((-W / 2, y, z)), bm.verts.new((W / 2, y, z))))
+    for i in range(NY): bm.faces.new([vs[i][0], vs[i][1], vs[i + 1][1], vs[i + 1][0]])
+    uv = bm.loops.layers.uv.new()
+    for f in bm.faces:
+        for l in f.loops: l[uv].uv = ((l.vert.co.x + W / 2) / W, (l.vert.co.y + H / 2) / H)
+    o = obj('traite', bm, C, 'parch', .03); o.data.materials[0] = mat('parch', _img_traite('U2_traite_tex')); o.rotation_euler = (0, 0, math.radians(-8))
+    tube('rouleau_h', C, 'parch', [(-W / 2 - .05, H / 2, .16), (W / 2 + .05, H / 2, .16)], .17, n=20).rotation_euler = (0, 0, math.radians(-8))
+    tube('rouleau_b', C, 'parch', [(-W / 2 - .05, -H / 2, .12), (W / 2 + .05, -H / 2, .12)], .13, n=20).rotation_euler = (0, 0, math.radians(-8))
+    # ruban et sceau
+    tube('ruban1', C, 'rouge', [(.15, -.75, .06), (.32, -1.2, .05), (.42, -1.6, .02)], .08, n=10, sc=(1, .2))
+    tube('ruban2', C, 'rouge', [(.25, -.75, .06), (.62, -1.15, .05), (.82, -1.45, .02)], .08, n=10, sc=(1, .2))
+    tour('sceau', C, 'rouge', [(0, 0), (.33, 0), (.36, .05), (.3, .12), (0, .13)], (.2, -.72, .07), n=28)
+    tour('sceau_m', C, 'toit_r', [(0, 0), (.17, 0), (.15, .03), (0, .03)], (.2, -.72, .2), n=6, ep=.015)
+    # encrier et plume
+    tour('encrier', C, 'noir', [(0, 0), (.36, 0), (.4, .1), (.36, .32), (.2, .4), (.18, .5), (.22, .54), (0, .54)], (-1.15, .55, .02), n=32)
+    pts = [(-1.15 + .55 * u, .55 + .05 * u, .45 + 1.5 * u - .25 * u * u) for u in [i / 12 for i in range(13)]]
+    tube('plume', C, 'blanc', pts, [.01, .02, .06, .11, .15, .17, .18, .18, .17, .15, .12, .07, .01], n=14, ep=.025, sc=(1, .22))
+    tube('calame', C, 'or', pts[:4], .025, n=8, ep=.015)
+    for k, (x, z, sz) in enumerate([(.95, 1.35, .14), (1.2, 1.0, .09)]):
+        bm = bmesh.new(); pts2 = []
+        for jj in range(8):
+            rr = sz if jj % 2 == 0 else sz * .4; a = jj * math.pi / 4 + math.pi / 2
+            pts2.append(bm.verts.new((rr * math.cos(a), 0, rr * math.sin(a))))
+        bm.faces.new(pts2); oo = obj('eclat%d' % k, bm, C, 'or', .02, lisse=False); oo.location = (x, -.5, z)
+    return (0, 0, .3), 3.6
 
 
 def ic_fin(C):
@@ -355,7 +376,7 @@ def ic_fin(C):
         t = 2 * math.pi * k / 3 + .5; x, y = .8 * math.cos(t), .8 * math.sin(t)
         tour('fuseau%d' % k, C, 'bois2', [(.08, 0), (.06, .3), (.1, .55), (.06, .8), (.055, 1.15), (.1, 1.3), (.055, 1.45), (.06, 1.8), (.1, 2.05), (.06, 2.3), (.08, 2.32)], (x, y, .24), n=12, ep=.025)
     glass = [(.1, .24), (.5, .3), (.66, .55), (.62, .9), (.34, 1.22), (.07, 1.38), (.07, 1.42), (.34, 1.58), (.62, 1.9), (.66, 2.25), (.5, 2.5), (.1, 2.56)]
-    tour('verre', C, 'verre', glass, n=48, ep=.02)
+    tour('verre', C, 'verre', glass, n=48, ep=0)
     tour('sable_b', C, 'sable', [(.0, .28), (.5, .32), (.6, .52), (.5, .68), (.25, .8), (0, .86)], n=40, ep=0)
     tour('sable_h', C, 'sable', [(0, 1.44), (.3, 1.62), (.48, 1.86), (0, 1.86)], n=40, ep=0)
     tube('filet', C, 'sable', [(0, 0, .86), (0, 0, 1.44)], .025, n=8, ep=0)
@@ -376,7 +397,7 @@ def scene():
     try: s.eevee.taa_render_samples = 64
     except Exception: pass
     # Freestyle : plis et bords intérieurs, trait fin (le contour extérieur vient de la coque)
-    r.use_freestyle = True; r.line_thickness_mode = 'ABSOLUTE'; r.line_thickness = 1.4
+    r.use_freestyle = False; r.line_thickness_mode = 'ABSOLUTE'; r.line_thickness = 1.4
     vl = s.view_layers[0]; vl.use_freestyle = True; fs = vl.freestyle_settings; fs.crease_angle = math.radians(128)
     ls = fs.linesets[0] if fs.linesets else fs.linesets.new('UI')
     ls.select_by_visibility = True; ls.select_by_edge_types = True
