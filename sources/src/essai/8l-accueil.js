@@ -52,5 +52,5 @@ setInterval(()=>{if(document.body.classList.contains('opb-attente'))accDeco();},
   /* départ */
   A+' #overlay .acc-go{position:sticky;bottom:0;display:flex;justify-content:center;gap:12px;margin:10px -26px 0!important;padding:12px 26px 16px;background:linear-gradient(180deg,rgba(239,211,160,0),#efd3a0 30%);border-radius:0 0 16px 16px}',
   A+' #overlay #o-go{font-size:30px!important;padding:14px 46px 12px!important;box-shadow:0 5px 0 #8e1414,0 6px 0 #2a1a0c,0 12px 22px rgba(0,0,0,.35)!important}',
-  A+' #overlay #o-saves{align-self:center;background:#2a1a0c!important;color:#fff6df!important;border:2px solid #2a1a0c!important;border-radius:10px!important;padding:10px 16px!important;font-weight:800}',
+  A+' #overlay .acc-go .btn:not(.primary){align-self:center;background:#2a1a0c!important;color:#fff6df!important;border:2px solid #2a1a0c!important;border-radius:10px!important;padding:10px 16px!important;font-weight:800}',
   '@media (max-width:960px){'+A+' #overlay .cs-intro{grid-template-columns:1fr}'+A+' #overlay .cs-intro>.crews{margin-top:0}'+A+' #overlay .cs-intro>*{grid-column:1!important;grid-row:auto!important}'+A+' .acc-band span{width:64px}}'].join('\n');document.head.appendChild(st);}
