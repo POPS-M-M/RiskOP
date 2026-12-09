@@ -17,7 +17,7 @@ function portAngle(t,m,H){
   return best;}
 function portBuild(t,m){
   const Hz=portHs(t,m),H=Hz.f,a=portAngle(t,m,H),c=Math.cos(a),s=Math.sin(a),px=-s,py=c,rc=m.rc?m.rc(a):t.rad;
-  const kS=t.rad/15,sc=.95*kS,r0=rc*.84,r1=rc*1.05+1.5*kS,w=.62*sc,zd=.62*sc,G=r3Geo();
+  const kS=t.rad/15,sc=.95*kS,ss=.55*sc,dB=rc*1.05+1.5*kS,r0=rc*.84,r1=rc+Math.max(dB-rc,10.6*ss),w=.62*sc,zd=.62*sc,G=r3Geo();
   const wood=r3c('#8a6238'),wood2=r3c('#74502c'),dark=r3c('#4a3220'),post=r3c('#3d2a1a'),rope=r3c('#c9b48a');
   const P=(r,l,z)=>[t.x+c*r+px*l,t.y+s*r+py*l,z];
   const hB=Math.max(0,H(c*r0,s*r0))+.04,rR=r0+(r1-r0)*.28;
@@ -38,12 +38,12 @@ function portBuild(t,m){
     if(rnd()<.55){const b=(.28+rnd()*.12)*sc;G.box(p[0]-b/2,p[1]-b/2,zd,b,b,b,r3c(rnd()<.5?'#9c7442':'#86633a'),r3c('#b48a55'));}
     else G.cyl(p[0],p[1],zd,.16*sc,.38*sc,r3c('#6b4a2a'),8,r3c('#7d5a34'));}
   /* navire amarré le long du ponton (île tenue), si l'eau est assez libre */
-  let ship=null;if(t.owner>=0){const rS=Math.max(r1-3.4*sc,rc+5.2*sc),side=(t.id%2?1:-1),lS=side*(w+1.45*sc),q=P(rS,lS,0);
-    const free=[-3.9,-1.5,1,3.4].every(u=>{const x=c*(rS-u*sc)+px*lS,y=s*(rS-u*sc)+py*lS;return H(x,y)<.02;});
+  let ship=null;if(t.owner>=0){const rS=r1-4.2*ss,side=(t.id%2?1:-1),lS=side*(w+1.4*ss),q=P(rS,lS,0);
+    const free=[-3.9,-1.5,1,4.5].every(u=>{const x=c*(rS-u*ss)+px*lS,y=s*(rS-u*ss)+py*lS;return H(x,y)<.02;});
     if(free){const col=r3c(COLORS[t.owner]||'#c9b48a'),fac=typeof pxCrewId==='function'?pxCrewId(t.owner):'pirate';
-      b3Ship(G,q[0],q[1],a+Math.PI,col,fac,sc,0);ship=1;
-      /* amarres */for(const u of [-2.6,2.8]){const A=P(rS-u*sc,side*(w+.42*sc),1.0*sc),B=P(rS-u*sc,side*w,zd+.25*sc);G.quad(A,B,[B[0],B[1],B[2]+.04],[A[0],A[1],A[2]+.04],rope);}}}
-  m.pa0=m.pa0!==undefined?m.pa0:m.pa;m.pa=a;   /* les débarquements accostent au port */
+      b3Ship(G,q[0],q[1],a+Math.PI,col,fac,ss,0);ship=1;
+      /* amarres */for(const u of [-2.6,2.8]){const A=P(rS-u*ss,side*(w+.3*ss),1.0*ss),B=P(rS-u*ss,side*w,zd+.25*sc);G.quad(A,B,[B[0],B[1],B[2]+.04],[A[0],A[1],A[2]+.04],rope);}}}
+  m.pa0=m.pa0!==undefined?m.pa0:m.pa;m.pa=a;m.portX=r1-dB;   /* les débarquements accostent au bout du ponton */
   return {arr:w3Shade(G),a,ship,bl:Hz.bl};
 }
 function portB3Ship(){return typeof b3Ship==='function'&&typeof r3Geo==='function';}
@@ -57,5 +57,7 @@ function portsDraw(c){
     if(!e.arr.length)continue;vus++;
     if(al<.995){const A=e.arr.slice();for(let v=0;v<A.length;v+=7){A[v+3]*=al;A[v+4]*=al;A[v+5]*=al;A[v+6]=al;}w3DrawArr(c,A,true);}else w3DrawArr(c,e.arr,false);}
   PORT.st.vus=vus;}
+/* accostage : si la traversée arrive par le port, le navire s'arrête au bout du ponton (plus loin que la plage) */
+{const g0=pxGeom;pxGeom=function(f,t){const g=g0(f,t);try{const mt=PORT.on&&W3.models.get(t.id);if(mt&&mt.portX>0&&(-g.ix)*Math.cos(mt.pa)+(-g.iy)*Math.sin(mt.pa)>.99999){const x=mt.portX,ox=-g.ix,oy=-g.iy;g.dB+=x;g.ds+=x;g.P1=[g.P1[0]+ox*x,g.P1[1]+oy*x];}}catch(_){}return g;};}
 {const ld0=pxLandings;pxLandings=function(c,now){try{portsDraw(c);}catch(e){console.warn('ports désactivés :',e);PORT.on=false;}return ld0(c,now);};}
 PORT.build=portBuild;window.__PORT=PORT;
