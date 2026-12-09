@@ -5,7 +5,7 @@
    et l'accostage des débarquements est recalé dessus : les troupes descendent au port.
    Visible seulement de près (zoom ≥ 5, fondu jusqu'à 7), île à l'écran ; géométrie mise en cache par île.
    Rien ne change dans les règles. localStorage rk-port=0 coupe l'effet. */
-const PORT={on:(()=>{try{return localStorage.getItem('rk-port')!=='0';}catch(_){return true;}})(),k0:5,k1:7,cache:new Map(),st:{bat:0,vus:0}};
+const PORT={sans:new Set(['Île de Dawn']),on:(()=>{try{return localStorage.getItem('rk-port')!=='0';}catch(_){return true;}})(),k0:5,k1:7,cache:new Map(),st:{bat:0,vus:0}};
 function portHs(t,m){const I=m.bx&&typeof BLX!=='undefined'?BLX.isl[m.bx]:null;
   if(I&&I.Hs)return {f:(x,y)=>I.Hs(x,y),bl:1};return {f:(x,y)=>m.H(x,y),bl:0};}
 /* angle du port : autour de l'accostage prévu, la côte la plus basse (plage) et la moins encombrée */
@@ -50,7 +50,7 @@ function portB3Ship(){return typeof b3Ship==='function'&&typeof r3Geo==='functio
 function portsDraw(c){
   if(!PORT.on||typeof W3==='undefined'||!W3.act||!portB3Ship())return;const k=V.k||1;if(k<PORT.k0)return;
   const al=Math.min(1,(k-PORT.k0)/(PORT.k1-PORT.k0));let vus=0;
-  for(const t of terrs){const m=W3.models.get(t.id);if(!m||!m.rc)continue;
+  for(const t of terrs){if(PORT.sans.has(t.name))continue;const m=W3.models.get(t.id);if(!m||!m.rc)continue;
     const p=w3Proj(t.x,t.y,0,c);if(!p||p.sx<-t.rad*p.k*1.6||p.sx>canvas.width+t.rad*p.k*1.6||p.sy<-t.rad*p.k*1.6||p.sy>canvas.height+t.rad*p.k*1.6)continue;
     const bl=m.bx&&typeof BLX!=='undefined'&&BLX.isl[m.bx]&&BLX.isl[m.bx].Hs?1:0,key=t.owner+'|'+m.key+'|'+m.no+'|'+bl;
     let e=PORT.cache.get(t.id);if(!e||e.key!==key){try{e=portBuild(t,m);e.key=key;PORT.cache.set(t.id,e);PORT.st.bat++;}catch(err){console.warn('port :',err);PORT.cache.set(t.id,{key,arr:new Float32Array(0)});continue;}}

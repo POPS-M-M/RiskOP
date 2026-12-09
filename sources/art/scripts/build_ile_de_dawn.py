@@ -10,16 +10,22 @@ import rk_common as C, rk_lib as L, rk_ile as RI, rk_goa as Q
 from rk_port import navire, entrepot
 import rk_g1 as G1, rk_aimant as AI
 import dw_plan as P
+import rk_ville as VL
 
 T0 = time.time(); rnd = random.Random(2626)
 M, LV, B = RI.scene('DW'); H = C.hexc; DECOR = LV[1]
 BC = L.Batch('DW_chateau', DECOR, M['peint']); BM = L.Batch('DW_mur', DECOR, M['peint'], False); BG = L.Batch('DW_decharge', DECOR, M['peint'], False)
 BV = L.Batch('DW_foret', DECOR, M['peint']); BR = L.Batch('DW_routes', DECOR, M['peint'], False)
 zg = P.height
+def ss_(a, b, x): t = max(0., min(1., (x - a) / (b - a))); return t * t * (3 - 2 * t)
 
 
 def couleur(x, y, h, z_, q):
     if z_ in ('haute_ville', 'ville_basse', 'mur'): return C.mix(H('#c8bca4'), H('#b8ac94'), .5 + .5 * math.sin(x * 1.3 + y))
+    if z_ == 'falaise':                                                              # roche en strates [I]
+        k = .5 + .5 * math.sin(h * 3.1 + math.sin(x * .7 + y * .4) * .8)
+        return C.mix(C.mix(H('#8a7e6c'), H('#a8987e'), k), H('#5e8a46'), ss_(2.2, 3.0, h) * .7)
+    if z_ == 'faubourg': return C.mix(H('#c0b296'), H('#a8a080'), .5 + .5 * math.sin(x * 1.1 - y))
     if z_ == 'gray': return C.mix(H('#6a665e'), H('#7e7464'), .5 + .5 * math.sin(x * 2.1 + y * 1.4))
     if z_ in ('fuchsia', 'port_fuchsia', 'port_goa'): return H('#c8b890')
     if z_ == 'champs':
@@ -52,10 +58,21 @@ ligne(P.FUCHSIA[:2], P.at_coast(P.FUCHSIA_PORT, .9), 1.2); ligne((gx, gy), P.at_
 for kk in (-1, 0, 1):
     a = P.FUCHSIA_PORT + kk * .1; x, y = P.at_coast(a, .95); G1.quai(B[1], x, y, a, 3.0, .9)
 x, y = P.at_coast(P.FUCHSIA_PORT + .05, 1.12); navire(B[1], x, y, P.FUCHSIA_PORT + math.pi / 2, 3.2, rnd, mats=1)
-for kk in (-1, 0, 1):
-    a = P.GOA_PORT + kk * .09; x, y = P.at_coast(a, .94); G1.quai(B[4], x, y, a, 3.6, 1.0)
-for kk in (-1, 1):
-    a = P.GOA_PORT + kk * .07; x, y = P.at_coast(a, 1.13); navire(B[4], x, y, a + math.pi / 2, 4.0, rnd, mats=2)
+# grand port de la capitale (09/12/2026) [I] : quatre jetées sur pilotis, navires marchands amarrés, barques,
+# digue de pierre qui part du cap nord et phare au bout ; rangée d'entrepôts sur le quai.
+for i, a in enumerate(P.JETEES):
+    x0, y0 = P.at_coast(a, .93); x1, y1 = P.at_coast(a, 1.13); L_ = math.hypot(x1 - x0, y1 - y0)
+    VL.jetee(B[1], x0, y0, a, L_)
+    if i != 1: VL.flotte_amarree(B[1], x0, y0, a, L_, 1 if i % 2 == 0 else -1, rnd, navire_L=3.4 + .5 * (i % 2))
+    else: VL.barques(B[1], x0, y0, a, L_, rnd, 3)
+pts = P.digue_pts(); VL.digue(B[1], pts)
+px, py = pts[-1]; top_ph = VL.phare(B[1], px, py, .6);
+for k in range(9):
+    a = P.GOA_PORT - .25 + k * .0625
+    if any(abs(a - aj) < .03 for aj in P.JETEES): continue
+    x, y = P.at_coast(a, .875); entrepot(B[2], x, y, zg(x, y), a + math.pi, 1.6, 1.1, 1.2, H('#c8b8a0'), [H('#7a4a34'), H('#5a5a62'), H('#8a5a3a')][k % 3], rnd)
+# Fuchsia : barques de pêche le long du quai du village [I]
+x, y = P.at_coast(P.FUCHSIA_PORT - .1, .95); VL.barques(B[1], x, y, P.FUCHSIA_PORT, 3.0, rnd, 3)
 C.mark('PONTON', *P.at_coast(P.FUCHSIA_PORT, 1.1), 0)
 
 nb = 0; cnt = {}

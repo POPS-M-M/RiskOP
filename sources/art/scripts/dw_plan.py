@@ -29,6 +29,22 @@ DADAN = (-19.0, -10.0)                 # [C? cabane dans la montagne]
 CABANE_ARBRE = (-6.0, -14.0)           # [I] cabane perchée générique dans la forêt du milieu
 
 
+# 09/12/2026 (composition « ville portuaire ») [I] : côtes nord et ouest en falaises rocheuses, plages au sud et aux ports ;
+# grand port de la capitale (jetées, navires, digue, phare sur le cap nord-est), ville basse dense et faubourg du port.
+FAL_A0, FAL_A1 = D(150), D(318)        # arc des falaises (sens trigonométrique, en passant par l'ouest et le nord)
+PHARE_A = GOA_PORT - .36               # cap du phare, au bout de la digue [I]
+JETEES = [GOA_PORT + k for k in (-.17, -.06, .05, .16)]
+def digue_pts():
+    """digue du grand port [I] : part du cap au nord du port et s'avance pour abriter les jetées ; phare au bout"""
+    a0 = PHARE_A; return [at_coast(a0, .985), at_coast(a0 + .05, 1.1), at_coast(a0 + .13, 1.17), at_coast(a0 + .21, 1.2)]
+
+
+def falaise_k(th):
+    a = (th - FAL_A0) % TAU; L = (FAL_A1 - FAL_A0) % TAU
+    if a > L: return 0.0
+    return ss(0, .12, a) * ss(0, .12, L - a)
+
+
 def d_goa(x, y): return math.hypot(x - GOA[0], y - GOA[1])
 def colubo_u(x, y):
     a = math.atan2(y - COLUBO[1], x - COLUBO[0]); return math.hypot(x - COLUBO[0], y - COLUBO[1]) / (COLUBO[2] * (1 + .12 * math.sin(a * 3 + .5)))
@@ -43,7 +59,13 @@ def height(x, y):
     dg = d_goa(x, y)
     if dg < MUR_R + 1: h = max(h, 2.2 + 1.6 * (1 - ss(0, HAUTE_R + 1, dg)))           # colline de la capitale
     if math.hypot(x - GRAY[0], y - GRAY[1]) < GRAY[2]: h = 1.3
-    port = angd(th, FUCHSIA_PORT) < .2 or angd(th, GOA_PORT) < .18
+    port = angd(th, FUCHSIA_PORT) < .2 or angd(th, GOA_PORT) < .32
+    if angd(th, GOA_PORT) < .32 and q > .8: h = min(h, .45 + 1.6 * ss(.96, .8, q))         # quais du grand port, au ras de l'eau
+    fk = 0 if port else falaise_k(th)
+    if fk > 0:                                                                            # falaise : bord haut, chute à pic
+        hr = h * (1 - fk) + fk * max(h, 2.6 + .7 * math.sin(th * 9) + .4 * math.sin(th * 23))
+        if q < .972: b = ss(.84, .972, q); return h * (1 - b) + hr * b
+        return hr + (-1.8 - hr) * ss(.972, .996, q)
     k = ss(.88, .985, q) if not port else ss(.93, .99, q); edge = .3 if port else -.3
     if q < .99: return h * (1 - k) + edge * k
     return edge + (-1.8 - edge) * ss(.99, 1, q)
@@ -53,11 +75,14 @@ def zone(x, y):
     r, th, q = pol(x, y)
     if q >= 1: return 'mer'
     if angd(th, FUCHSIA_PORT) < .2 and q > .86: return 'port_fuchsia'
-    if angd(th, GOA_PORT) < .18 and q > .86: return 'port_goa'
+    if angd(th, GOA_PORT) < .32 and q > .8: return 'port_goa'
+    if falaise_k(th) > .3 and q > .955 and angd(th, FUCHSIA_PORT) >= .2: return 'falaise'
     dg = d_goa(x, y)
     if dg < HAUTE_R: return 'haute_ville'
     if dg < MUR_R - .6: return 'ville_basse'
     if dg < MUR_R + .6: return 'mur'
+    a_g = math.atan2(y - GOA[1], x - GOA[0])
+    if dg < MUR_R + 6 and angd(a_g, D(10)) < .9 and q < .8: return 'faubourg'
     if q > .92: return 'rivage'
     if math.hypot(x - GRAY[0], y - GRAY[1]) < GRAY[2]: return 'gray'
     if math.hypot(x - FUCHSIA[0], y - FUCHSIA[1]) < FUCHSIA[2]: return 'fuchsia'
@@ -69,30 +94,38 @@ def zone(x, y):
 
 def obstacle(x, y):
     z_ = zone(x, y)
-    if z_ not in ('haute_ville', 'ville_basse', 'fuchsia', 'champs', 'port_fuchsia', 'port_goa', 'prairie'): return True
+    if z_ not in ('haute_ville', 'ville_basse', 'fuchsia', 'champs', 'port_fuchsia', 'port_goa', 'prairie', 'faubourg'): return True
     if math.hypot(x - BADGE3D[0], y - BADGE3D[1]) < 2.8 or math.hypot(x - BADGE25[0], y - BADGE25[1]) < 2.4: return True
     if d_goa(x, y) < 2.6: return True                                                   # château
     if abs(x - GOA[0]) < .7 and y > GOA[1] and d_goa(x, y) < MUR_R + 1: return True      # grand-rue vers la porte sud
+    dg = d_goa(x, y)
+    if abs(dg - 8.3) < .4 or abs(dg - (MUR_R - .9)) < .35: return True                 # rues en anneau (dedans le mur) [I]
+    if dg < MUR_R and dg > HAUTE_R and angd(math.atan2(y - GOA[1], x - GOA[0]) % (math.pi / 4), math.pi / 8) > math.pi / 8 - .045 * 8 / max(dg, 1): return True   # ruelles rayonnantes [I]
+    if any(angd(math.atan2(y, x), a) < .03 and pol(x, y)[2] > .78 for a in JETEES): return True   # départ des jetées
     if math.hypot(x - FUCHSIA[0] - 3.5, y - FUCHSIA[1] + 2.5) < 1.5: return True        # moulin
     return False
 
 
 def batiments(seed=2626):
     rnd = random.Random(seed); out = []; pris = []
-    for essai in range(22000):
+    for essai in range(90000):
         x, y = rnd.uniform(-38, 38), rnd.uniform(-38, 38); z_ = zone(x, y)
-        if z_ == 'prairie' and rnd.random() < .985: continue
-        if z_ == 'champs' and rnd.random() < .95: continue
-        t = {'haute_ville': 'noble', 'ville_basse': 'basse', 'fuchsia': 'village', 'port_fuchsia': 'village', 'port_goa': 'entrepot'}.get(z_, 'ferme')
-        s = {'noble': .7, 'basse': .5, 'village': .6, 'entrepot': .9, 'ferme': .75}[t]
+        if z_ in ('falaise', 'rivage'): continue
+        if z_ == 'prairie' and rnd.random() < .996: continue
+        if z_ == 'champs' and rnd.random() < .988: continue
+        t = {'haute_ville': 'noble', 'ville_basse': 'basse', 'fuchsia': 'village', 'port_fuchsia': 'village', 'port_goa': 'entrepot', 'faubourg': 'basse'}.get(z_, 'ferme')
+        if z_ == 'port_goa' and rnd.random() < .45: t = 'basse'                         # maisons de marins entre les entrepôts
+        s = {'noble': .6, 'basse': .4, 'village': .45, 'entrepot': .85, 'ferme': .75}[t]
         if obstacle(x, y) or any(obstacle(x + math.cos(b) * s, y + math.sin(b) * s) for b in (0, 1.57, 3.14, 4.71)): continue
-        if any(math.hypot(x - px, y - py) < s + ps + (.25 if t == 'basse' else .35) for px, py, ps in pris): continue
+        if any(math.hypot(x - px, y - py) < s + ps + (.07 if t in ('basse', 'village') else .12 if t == 'noble' else .35) for px, py, ps in pris): continue
         pris.append((x, y, s))
         lv = {'noble': 1, 'village': 1, 'basse': 2, 'ferme': 3, 'entrepot': 4}[t]
         if t == 'basse' and d_goa(x, y) > 8.8: lv = 3
-        cx, cy = (GOA if t in ('noble', 'basse') else FUCHSIA[:2] if t == 'village' else (x + 1, y))
+        if z_ == 'port_goa': lv = 2
+        if z_ == 'faubourg': lv = 3
+        cx, cy = (GOA if t in ('noble', 'basse') and z_ not in ('port_goa',) else (0, 0) if z_ == 'port_goa' else FUCHSIA[:2] if t == 'village' else (x + 1, y))
         ang = round(math.atan2(cy - y, cx - x) / (math.pi / 4)) * (math.pi / 4)
-        out.append(dict(x=x, y=y, ang=ang, w=2 * s * .95, d=2 * s * .75, type=t, etages=1 + (t in ('noble', 'basse') and rnd.random() < .6) + (t == 'noble' and rnd.random() < .4), niveau=lv, zone=z_))
+        out.append(dict(x=x, y=y, ang=ang, w=2 * s * .95, d=2 * s * .75, type=t, etages=1 + (t in ('noble', 'basse') and rnd.random() < .7) + (t in ('noble', 'basse') and d_goa(x, y) < 9 and rnd.random() < .45), niveau=lv, zone=z_))
     return out
 
 
