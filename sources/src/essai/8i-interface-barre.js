@@ -150,6 +150,7 @@ setInterval(()=>{try{opbTick();}catch(e){console.warn('interface :',e);}},250);
   /* panneau Informations, à droite */
   I+' #op-info{display:block;position:fixed;right:10px;top:64px;width:262px;z-index:41;padding:10px 12px 10px;background:'+PARCH+';color:#2a1a0c;border:3px solid #3a2110;border-radius:12px;'
    +'box-shadow:inset 0 0 0 2px #c9a35a,inset 0 -4px 0 rgba(160,110,30,.25),0 8px 18px rgba(0,0,0,.5);font:600 14px/1.3 system-ui,sans-serif}',
+  'body #op-info{display:none!important}',   /* 09/12 : retiré à la demande de l\'utilisateur, doublon du bouton Armée (mêmes ordres dans le panneau) */
   I+' #op-info[hidden],'+I+':not(.op-side-off) #op-info,'+I+'.op-livre #op-info,'+I+'.vil #op-info{display:none}',
   I+' #op-info .opi-h{display:flex;align-items:center;gap:8px;padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid rgba(58,33,16,.35)}',
   I+' #op-info .opi-h b{font:400 20px/1 var(--f-display);letter-spacing:.4px;color:#2a1a0c}',
