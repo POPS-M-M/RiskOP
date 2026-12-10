@@ -89,6 +89,10 @@ if(BD.on){
       const c=R.M.near(b.x,b.y);if(c)rtSet(R,g,{k:'aller',x:c.x,y:c.y});}
     return r;};
   /* mission affichée */
+  /* médaillon du haut : sur une base, l'anneau suit les bâtiments rasés (le cercle doré ne fait plus gagner) */
+  const md0=rtMedHTML;rtMedHTML=function(R){const B=R&&R.M&&R.M.base;if(!B)return md0.apply(this,arguments);const L=bdBat(B),k=L.filter(q=>q.abat).length,C=2*Math.PI*30,u=L.length?k/L.length:1;
+    return '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="rt-r0"/><circle cx="36" cy="36" r="30" class="rt-r1" style="stroke-dasharray:'+(C*u).toFixed(1)+' '+C.toFixed(1)+'"/></svg>'
+      +'<div class="rt-mt"><b>'+rtMS(R.t)+'</b><small>/ '+rtMS(RT.TMAX)+'</small></div><div class="rt-ml">bâtiments rasés '+k+' / '+L.length+'</div>';};
   const u0=rtUI;rtUI=function(R){const r=u0.apply(this,arguments);const B=R&&R.M&&R.M.base;if(!B)return r;const el=document.querySelector('#rt-obj p');
     if(el){const n=bdBat(B).filter(q=>!q.abat).length;const t=R.side===0?'Rasez la base : vainquez les défenseurs et détruisez les <b>'+n+' bâtiments</b> debout (tours, QG au cercle doré).':'Défendez la base : tant qu\'un bâtiment tient, l\'île n\'est pas prise.';if(el.dataset.bd!==t){el.dataset.bd=t;el.innerHTML=t;}}
     return r;};
@@ -118,7 +122,7 @@ function bdDraw(){const R=RT.run,B=R&&R.M&&R.M.base,hud=document.getElementById(
   h.hidden=false;}
 /* essais : BD.essai('Alabasta', 20) → mêmes combats avec et sans plan de défense (attaque 54 contre défense 60 + un commandant de chaque côté si possible) */
 BD.essai=function(nom,n,opt){opt=opt||{};const t=terrs.find(q=>q.name===nom);if(!t)return null;const f=terrs[t.nb[0]];const o0=t.owner,c0=t.city;
-  if(opt.ville){t.city=t.city||{lvl:opt.ville};}
+  if(opt.ville){t.city=t.city||{lvl:opt.ville,b:[]};}
   const sp={demo:true,t,f,stance:0,camps:[{pid:0,fac:'pirate',name:'A',u:opt.uA||{guerrier:36,archer:12,elite:6},heroes:[]},{pid:1,fac:'marine',name:'D',u:opt.uD||{guerrier:40,lancier:8,archer:12},heroes:[]}]};
   const res={};
   try{for(const av of [false,true]){BD.actif=av;const o={w0:0,t:0,et:[0,0,0,0],murs:0,tours:0,abat:0};
@@ -127,12 +131,12 @@ BD.essai=function(nom,n,opt){opt=opt||{};const t=terrs.find(q=>q.name===nom);if(
     o.t=Math.round(o.t/n);res[av?'base':'sans']=o;}}
   finally{BD.actif=true;t.owner=o0;t.city=c0;}
   return res;};
-BD.trace=function(nom,sd){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]],c0=t.city;t.city=t.city||{lvl:2};
+BD.trace=function(nom,sd){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]],c0=t.city;t.city=t.city||{lvl:2,b:[]};
   const sp={demo:true,t,f,stance:0,camps:[{pid:0,fac:'pirate',name:'A',u:{guerrier:36,archer:12,elite:6},heroes:[]},{pid:1,fac:'marine',name:'D',u:{guerrier:40,lancier:8,archer:12},heroes:[]}]};
   const R=rtNew({spec:sp,seed:sd||500,ai:[true,true]});t.city=c0;R.aiOn=[true,true];R.toutAuto=true;R.deploy=false;const L=[];
   const B=R.M.base||{},map=R.M.T.map(r=>r.map(c=>c===B.O?'O':c.k==='mur'?'#':c.k==='tour'?'T':c.k==='libre'?'.':c.k==='couvert'?',':c.k==='eau'?'~':'X').join('')).join('\n');
   let q=0;while(!R.end&&q++<1200){rtStep(R);if(q%100===0)L.push(R.t.toFixed(0)+' '+R.G.map(g=>(g.sd?'D':'A')+g.kind.slice(0,3)+':'+g.n.toFixed(0)+':'+g.state.slice(0,4)+':m'+g.m.toFixed(0)+':'+(g.q[0]?g.q[0].k.slice(0,4):'-')+'@'+R.M.ij(g.cx,g.cy).map(v=>v.toFixed(0)).join(',')).join(' '));}
   return {map,L,end:R.end&&R.end.why};};
-BD.voir=function(nom){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]];t.city=t.city||{lvl:2};   /* essai visuel : même combat que BD.essai, joué à l'écran */
+BD.voir=function(nom){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]];t.city=t.city||{lvl:2,b:[]};   /* essai visuel : même combat que BD.essai, joué à l'écran */
   rtStart({spec:{demo:true,t,f,stance:0,camps:[{pid:0,fac:'pirate',name:'A',u:{guerrier:36,archer:12,elite:6},heroes:[]},{pid:1,fac:'marine',name:'D',u:{guerrier:40,lancier:8,archer:12},heroes:[]}]},side:0});};
 window.__BD=BD;
