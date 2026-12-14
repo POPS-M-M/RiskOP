@@ -144,7 +144,7 @@ const OPM=[
   ['Affichage et son',['b-jrn','b-notif','b-snd','b-adv','b-opui']],
   ['Vue de la carte',['z-25','z-w3','z-3d','z-dock','z-banc']],
   ['Ressources',['@r-inf','@r-troops']],
-  ['Essais',['rt-isle','rt-go','tac-go','gfx-demo','gfx-btn']]];
+  ['Essais',['rt-isle','rt-go','exp-go','tac-go','gfx-demo','gfx-btn']]];
 const OPM_HOME=new Map(),OPM_ORDER=[];
 const opmEl=id=>id[0]==='@'?(document.getElementById(id.slice(1))||{}).parentElement||null:document.getElementById(id);
 function opMenuBuild(){let m=document.getElementById('op-menu');if(m)return m;m=document.createElement('div');m.id='op-menu';m.hidden=true;m.setAttribute('role','menu');

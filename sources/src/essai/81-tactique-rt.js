@@ -556,7 +556,7 @@ function rtStep(R){
     const dEx=g.exit?Math.hypot(g.cx-g.exit[0],g.cy-g.exit[1]):99;if(g.bestEx===undefined||dEx<g.bestEx-.15){g.bestEx=dEx;g.exT=R.t;}const bout=dEx<1.6||R.t-g.exT>3;
     if((g.sd===0&&fi>=R.M.W-1.4)||(g.sd===1&&fi<=.4)||bout){g.out=true;g.sorti=true;for(const s of g.sol)s.dead=true;rtLog(R,(g.hero||RT_U[g.kind].n)+' ('+rtCampN(g.sd)+') quittent le terrain.');}}
   /* un commandant sans troupes se retire */
-  for(const g of R.G)if(g.hero&&rtAlive(g)&&!R.G.some(q=>q.sd===g.sd&&!q.hero&&rtAlive(q))){g.out=true;g.sorti=true;g.sol[0].dead=true;g.sol[0].dieT=R.t;}
+  if(!R.spec.explo)for(const g of R.G)if(g.hero&&rtAlive(g)&&!R.G.some(q=>q.sd===g.sd&&!q.hero&&rtAlive(q))){g.out=true;g.sorti=true;g.sol[0].dead=true;g.sol[0].dieT=R.t;}
   rtFin(R);
   rtAnims(R);   /* ici et pas dans la boucle d'affichage : sans lui, un combat calculé sans écran (rtRunAuto, aperçu, combat rejoué) gardait les soldats « en attaque » et ne frappait plus qu'une fois */
 }
@@ -635,7 +635,7 @@ function rtTiles(R){
   for(const r of M.T)for(const c of r){if(c.feu>rT){T(c.x,c.y,c.z,0,C.feu,.42+.08*Math.sin(rT*9+c.i));continue;}if(c.lave>rT){T(c.x,c.y,c.z,0,[.75,.12,.02],.36+.06*Math.sin(rT*5+c.j));continue;}if(!M.pass(c))continue;
     if(c.k==='couvert')T(c.x,c.y,c.z,0,C.cov,lit?.16:.09);if(c.haut)T(c.x,c.y,c.z,2,C.haut,lit?.34:.18,.85);if(c.etroit&&lit)T(c.x,c.y,c.z,1,C.etroit,.5,.22);}
   const O=R.obj,ring=(x,y,r,col,a,sz,n)=>{n=n||Math.max(12,Math.round(r*7));for(let k=0;k<n;k++){const an=k/n*6.283,px=x+Math.cos(an)*r,py=y+Math.sin(an)*r;T(px,py,M.z(px,py),1,col,a,sz);}};
-  ring(O.x,O.y,RT.OBJR,C.obj,.85,.13,30);T(O.x,O.y,O.z,0,C.obj,.3+.15*Math.min(1,R.hold/RT.HOLD));
+  if(!R.spec.explo){ring(O.x,O.y,RT.OBJR,C.obj,.85,.13,30);T(O.x,O.y,O.z,0,C.obj,.3+.15*Math.min(1,R.hold/RT.HOLD));}
   const me=R.G.filter(g=>R.sel.includes(g.id)&&rtAlive(g));
   for(const g of me){for(const s of rtSolV(g))T(s.x,s.y,s.z,2,C.sel,.9,.26);
     /* file d'ordres : trajet en pointillé, cibles entourées */
@@ -921,6 +921,7 @@ function rtMove(e){const R=RT.run;if(!R)return;
 function rtUp(e){const R=RT.run;if(!R||!R.drag||e.button!==0)return;const d=R.drag;R.drag=null;const b=document.getElementById('rt-box');if(b)b.style.display='none';
   if(d.pan){document.body.classList.remove('rt-grab');return;}
   if(Math.hypot(d.x-d.x0,d.y-d.y0)<=6){const P=rtPick(R,{clientX:d.x,clientY:d.y});
+    if(RT.onClick&&RT.onClick(R,P))return;   /* mode d'exploration (8q) : le clic déplace le personnage choisi */
     if(R.mode==='q'){rtRight(R,P,false);return;}
     if(P.g&&P.g.sd===R.side){R.sel=d.shift?(R.sel.includes(P.g.id)?R.sel.filter(i=>i!==P.g.id):R.sel.concat(P.g.id)):[P.g.id];}else if(!d.shift)R.sel=[];R.mode=null;R.uiDirty=true;return;}
   const cv=W3.cv,rc=cv.getBoundingClientRect(),k=cv.width/rc.width,x0=(Math.min(d.x,d.x0)-rc.left)*k,x1=(Math.max(d.x,d.x0)-rc.left)*k,y0=(Math.min(d.y,d.y0)-rc.top)*k,y1=(Math.max(d.y,d.y0)-rc.top)*k;
