@@ -67,7 +67,7 @@ if(AP.on&&typeof entHTML==='function'){
     return h.replace('<aside class="ent-side">','<aside class="ent-side">'+sec);};
   const r0=entRender;entRender=function(){const r=r0.apply(this,arguments);try{apStart();}catch(e){console.warn('aperçu tactique :',e);}return r;};
   const s=document.createElement('style');
-  s.textContent='#op-ent .ent-ap-s{order:-2;position:sticky;top:0;z-index:3;background:#17171b;box-shadow:0 8px 14px rgba(0,0,0,.45)}#op-ent .ent-ap-s canvas{display:block;width:100%;aspect-ratio:20/14;border-radius:10px;border:1px solid #2c2c33;background:#0d1a24;margin:6px 0}'
+  s.textContent='#op-ent .ent-ap-s{order:-2;position:sticky;top:0;z-index:3;background:#17171b;box-shadow:0 8px 14px rgba(0,0,0,.45)}#op-ent .ent-ap-s canvas{display:block;width:100%;aspect-ratio:20/14;max-height:38vh;border-radius:10px;border:1px solid #2c2c33;background:#0d1a24;margin:6px 0}'
     +'#ent-ap-r{font-weight:600}#ent-ap-r .ap-ok{color:#7bd88f}#ent-ap-r .ap-ko{color:#ff7a6a}';
   document.head.appendChild(s);
 }

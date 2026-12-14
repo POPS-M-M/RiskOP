@@ -558,6 +558,7 @@ function rtStep(R){
   /* un commandant sans troupes se retire */
   for(const g of R.G)if(g.hero&&rtAlive(g)&&!R.G.some(q=>q.sd===g.sd&&!q.hero&&rtAlive(q))){g.out=true;g.sorti=true;g.sol[0].dead=true;g.sol[0].dieT=R.t;}
   rtFin(R);
+  rtAnims(R);   /* ici et pas dans la boucle d'affichage : sans lui, un combat calculé sans écran (rtRunAuto, aperçu, combat rejoué) gardait les soldats « en attaque » et ne frappait plus qu'une fois */
 }
 /* ---------- conditions de fin ---------- */
 function rtFin(R){if(R.end)return;
@@ -725,7 +726,7 @@ function rtCam(R){const C=R.camP;let sx=0,sy=0,sd=1,cx=C.cx,cy=C.cy,D=C.D,pitch=
 /* ---------- horloge : la simulation avance seulement hors pause ---------- */
 let rtLast=0;
 (function rtLoop(now){const R=RT.run,dt=Math.min(.1,Math.max(0,(now-(rtLast||now))/1000));rtLast=now;
-  if(R){if(R.end&&!R.endW)R.endW=now;if(!R.paused&&!R.end){R.acc+=dt*R.spd*rtSlow(R,now);let k=0;while(R.acc>=RT.DT&&k<8){rtStep(R);rtAnims(R);R.acc-=RT.DT;k++;}if(k>=8)R.acc=0;}
+  if(R){if(R.end&&!R.endW)R.endW=now;if(!R.paused&&!R.end){R.acc+=dt*R.spd*rtSlow(R,now);let k=0;while(R.acc>=RT.DT&&k<8){rtStep(R);R.acc-=RT.DT;k++;}if(k>=8)R.acc=0;}
     R.alpha=Math.min(1,R.acc/RT.DT);R.rT=Math.max(0,R.t-RT.DT*(1-R.alpha));
     if(R.camP&&RT.camAuto&&!R.end&&now-(R.camUser||0)>6000){const C=R.camP;let x=0,y=0,n=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
       const act=R.G.filter(g=>rtAlive(g)&&(g.fight||g.moving));const L=act.length?act:R.G.filter(rtAlive);
@@ -967,6 +968,7 @@ function rtStart(opt){
     R.alpha=1;R.rT=0;RT.run=R;R.cam=rtCam(R);R.sel=[];R.paused=false;R.deploy=false;R.why='';R.intro=performance.now();
     try{W3.cv.style.filter='saturate(1.18) contrast(1.07) brightness(1.02)';}catch(_){}
     rtLog(R,'À l\'abordage ! Vos troupes combattent seules ; donnez un ordre pour reprendre la main.');
+    if(opt.prep)opt.prep(R);   /* réglages de l'appelant avant le 1er pas (combat rejoué : tout automatique, sinon il diverge de son calcul) */
     document.body.classList.add('tacrun','rtrun');dispatchEvent(new Event('resize'));rtUI(R);dirty=true;};
   go();
 }

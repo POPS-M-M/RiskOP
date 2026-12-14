@@ -39,8 +39,7 @@ function rjLance(r){
   const t0=performance.now(),seed=rjCherche(sp);RJ.dernier={ms:Math.round(performance.now()-t0),seed,ile:sp.t.name};
   if(seed===null)return false;
   RJ.cur=r;
-  rtStart({side:rjSide(r),seed,spec:sp,onApply:()=>rjFin(r),fail:()=>{RJ.cur=null;brShow_o(r);rjSuite();}});
-  const R=RT.run;if(R&&R.spec===sp)rjPrep(R);else{const w=()=>{const R2=RT.run;if(R2&&R2.spec===sp){rjPrep(R2);return;}if(RJ.cur===r)setTimeout(w,200);};setTimeout(w,200);}
+  rtStart({side:rjSide(r),seed,spec:sp,prep:rjPrep,onApply:()=>rjFin(r),fail:()=>{RJ.cur=null;brShow_o(r);rjSuite();}});
   return true;}
 function rjPrep(R){R.aiOn=[true,true];R.toutAuto=true;R.spd=RJ.spd;R.deploy=false;R.paused=false;R.why='';
   R.log=[];rtLog(R,'Combat rejoué d\'après le calcul de la partie : regardez, ou « Passer ».');R.uiDirty=true;}
@@ -80,4 +79,4 @@ function rjEcrase(r){if(!r||r.bs||r.ld)return false;
       if(rjLance(r))return;}
   }catch(e){console.warn('combat rejoué :',e);RJ.cur=null;}
   return b0(r);};}
-RJ.RT=RT;RJ.B3=B3;window.__RJ=RJ;
+RJ.RT=RT;RJ.B3=B3;RJ.spec=rjSpec;RJ.cherche=rjCherche;RJ.nouv=rtNew;RJ.auto=rtRunAuto;window.__RJ=RJ;
