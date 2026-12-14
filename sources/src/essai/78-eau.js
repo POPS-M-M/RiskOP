@@ -55,14 +55,16 @@ const EAU_FS='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\n
  +'vec3 body=deep*(1.-tr)+bed*tr;body+=vec3(.03,.32,.30)*clamp(hz*1.6,0.,1.)*(.4+.6*max(dot(v,-sun),0.));body=mix(body,vec3(.24,.74,.78)*(.92+.08*vn(m*.15+T*.05)),lag*.8);'
  /* ombres des Rois des mers sous les Calm Belts */
  +'float sk=vn(vec2(m.x/38.-T*.04,m.y/9.)+17.)*vn(vec2(m.x/70.+T*.02,m.y/14.)+3.);body*=1.-smoothstep(.42,.52,sk)*bl*.6;'
- +'float cs=ombre(wp,T);body*=1.-cs;sky*=1.-cs*.5;'
+ /* très près (combats, D 7-30 u ; carte zoomée ≈ 130 u) : ombres de nuages et écume de côte (distance DF grossière) agrandies en taches floues à bord net : on les efface */
+ +'float pres=smoothstep(15.,60.,vz);'
+ +'float cs=ombre(wp,T)*pres;body*=1.-cs;sky*=1.-cs*.5;'
  +'vec3 c=mix(body,sky,F)+vec3(1.,.96,.86)*sp*(1.-cs*2.);'
  /* écume : crêtes (mer forte), bord de côte et rouleaux du ressac */
  +'float fn=vn(m*.6+vec2(T*.3,0.))*.6+vn(m*1.5-vec2(0.,T*.45))*.4;'   /* écume plus douce (motif plus large, bords fondus) */
  +'float crest=smoothstep(.5,.95,hz/(ht+.001))*smoothstep(.85,1.3,fo)*smoothstep(.45,.7,fn);'
  +'float rive=(1.-smoothstep(.2,2.4+.8*sin(T*1.3+m.x*.2),d))*smoothstep(.2,.75,fn)*.85;'
  +'float rou=smoothstep(.82,1.,sin(d*1.05-T*1.7+vn(m*.07)*5.))*(1.-smoothstep(1.,8.,d))*smoothstep(.25,.7,fn);'
- +'float fm=clamp(crest*.85+rive+rou*.7,0.,1.)*(1.-bl*.9)*(1.-lag);c=mix(c,vec3(.95,.97,.98)*(.82+.18*n.z),fm);'
+ +'float fm=clamp(crest*.85+(rive+rou*.7)*pres,0.,1.)*(1.-bl*.9)*(1.-lag);c=mix(c,vec3(.95,.97,.98)*(.82+.18*n.z),fm);'
  /* courants des Blues vers Reverse Mountain */
  +'float rlx=abs(m.x-700.);float cu=(1.-gl0)*(1.-bl)*smoothstep(17.,24.,rlx)*(1.-smoothstep(40.,70.,rlx));'
  +'float fl=sin(abs(m.y-445.)*.3+T*2.2+vn(m*.08)*4.);c+=vec3(.6,.85,.95)*smoothstep(.9,1.,fl)*smoothstep(.45,.7,vn(vec2(m.x*.2,m.y*.03-T*.1)))*cu*.18;'

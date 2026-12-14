@@ -681,13 +681,15 @@ function rtFx(R){
 }
 function rtLabels(R){
   const box=document.getElementById('rt-lab');if(!box||!R.cam)return;const cv=W3.cv,rc=cv.getBoundingClientRect(),k=rc.width/cv.width,rT=R.rT;let h='';
-  const ic={ebranle:'⚠',desorg:'✖',deroute:'⤺'};
+  const ic={ebranle:'⚠',desorg:'✖',deroute:'⤺'};const pl=[];
   for(const g of R.G){if(!rtAlive(g))continue;let ix=0,iy=0,nn=0;for(const q of g.sol)if(!q.dead){ix+=q.px+(q.x-q.px)*R.alpha;iy+=q.py+(q.y-q.py)*R.alpha;nn++;}if(nn){ix/=nn;iy/=nn;}else{ix=g.cx;iy=g.cy;}   /* étiquette au centre affiché (interpolé), pas au centre du dernier pas */
     const p=w3Proj(ix,iy,R.M.z(ix,iy)+(g.hero?RT.hsCmd:RT.hs)*.66,R.cam);if(!p||p.sx<0||p.sy<0||p.sx>cv.width||p.sy>cv.height)continue;
     const me=g.sd===R.side,U=rtUnit(g);let t;
     if(g.hero)t=esc(g.hero)+'<i class="rt-hp"><b style="width:'+Math.round(100*g.hp/g.hp0)+'%"></b></i>';
     else t=U.ic+' '+Math.ceil(g.n-1e-6)+(ic[g.state]?' '+ic[g.state]:'')+'<i class="rt-mb"><b style="width:'+Math.round(g.m)+'%" class="'+(g.m<30?'bas':g.m<60?'moy':'')+'"></b></i>';
-    h+='<div class="rt-tag'+(me?' moi':' eux')+(R.sel.includes(g.id)?' sel':'')+'" style="left:'+(rc.left+p.sx*k)+'px;top:'+(rc.top+p.sy*k)+'px">'+t+'</div>';
+    /* 14 déc. : pastilles qui se chevauchent (mêlée) : la suivante monte d'un cran */
+    const lx=rc.left+p.sx*k;let ly=rc.top+p.sy*k;for(let n=0;n<4&&pl.some(q=>Math.abs(q[0]-lx)<70&&Math.abs(q[1]-ly)<22);n++)ly-=22;pl.push([lx,ly]);
+    h+='<div class="rt-tag'+(me?' moi':' eux')+(R.sel.includes(g.id)?' sel':'')+'" style="left:'+lx+'px;top:'+ly+'px">'+t+'</div>';
     if(R.sel.includes(g.id))g.q.forEach((o,n)=>{if(g.q.length<2&&n===0)return;const x=o.x!==undefined?o.x:(R.G[o.id]||{}).cx,y=o.x!==undefined?o.y:(R.G[o.id]||{}).cy;if(x===undefined)return;
       const q=w3Proj(x,y,R.M.z(x,y)+.3,R.cam);if(q)h+='<div class="rt-step" style="left:'+(rc.left+q.sx*k)+'px;top:'+(rc.top+q.sy*k)+'px">'+(n+1)+'</div>';});}
   for(const e of R.evts){if(e.kill){const u=rT-e.t;if(u<0||u>.9)continue;const p=w3Proj(e.x,e.y,R.M.z(e.x,e.y)+RT.hs*.75,R.cam);if(!p)continue;h+='<div class="rt-num'+(e.g.sd===R.side?' moi':'')+'" style="left:'+(rc.left+p.sx*k)+'px;top:'+(rc.top+p.sy*k-u*22)+'px;opacity:'+Math.min(1,(.9-u)*3)+';font-size:13px">−'+e.kill+'</div>';continue;}

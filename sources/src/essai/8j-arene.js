@@ -81,7 +81,9 @@ const ARE_FS='precision mediump float;varying vec3 vp;varying vec3 vn;varying ve
  +'float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}'
  +'float vn2(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}'
  +'void main(){vec2 uv=vp.xy/6.;vec3 a=texture2D(A,uv).rgb,b=texture2D(B,uv*.83+.37).rgb;'
- +'float nz=vn2(vp.xy*.16)*.65+vn2(vp.xy*.5)*.35;float wb=smoothstep(.58,.64,nz)*vw.x;vec3 c=mix(a,b,wb);c=mix(c,sab,smoothstep(.05,.6,vw.y));'
+ +'float nz=vn2(vp.xy*.16)*.65+vn2(vp.xy*.5)*.35;float wb=smoothstep(.58,.64,nz)*vw.x;vec3 c=mix(a,b,wb);'
+ /* détail (14 déc.) : la même peinture 3,3× plus fine, réduite à son écart à la teinte moyenne (dernier niveau de mip), pour que le sol ne paraisse plus flou de près */
+ +'vec3 dt=texture2D(A,uv*3.3+.21).rgb-texture2D(A,vec2(.5),12.).rgb;c+=dt*.35*(1.-smoothstep(.05,.6,vw.y));c=mix(c,sab,smoothstep(.05,.6,vw.y));'
  +'float l=dot(normalize(vn),sun);c*=mix(.88,1.,smoothstep(.12,.3,l));c=mix(c,c*vec3(.93,.9,1.),1.-smoothstep(.12,.3,l));'
  +'float f=clamp((vz-fogd)/(fogd*1.6),0.,.7);gl_FragColor=vec4(mix(c,fogc,f),1.);}';
 function areProg(){if(ARE.prog)return ARE.prog;const gl=W3.gl;const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};

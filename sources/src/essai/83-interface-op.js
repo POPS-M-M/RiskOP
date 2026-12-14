@@ -162,6 +162,7 @@ function opMenuMount(on){const m=opMenuBuild();
   if(!on)opMenu(false);}
 function opMenu(open){const m=opMenuBuild(),b=document.getElementById('b-menu');m.hidden=!open;if(b)b.classList.toggle('on',!!open);
   if(open&&b){const r=b.getBoundingClientRect();m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+'px';m.style.top=(r.bottom+6)+'px';}}
+{const s0=rtStart;rtStart=function(){opMenu(false);return s0.apply(this,arguments);};}   /* combat lancé depuis le Menu : le menu se ferme */
 document.addEventListener('pointerdown',e=>{const m=document.getElementById('op-menu');if(m&&!m.hidden&&!e.target.closest('#op-menu,#b-menu,#sndp'))opMenu(false);},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('op-menu');if(m&&!m.hidden)opMenu(false);}});
 /* les éléments créés plus tard par leurs modules (essais, vues) sont rangés dès qu'ils existent */
