@@ -118,11 +118,10 @@ CS.finalV2=function(){if(!V2())return false;const m=seatOf('marine'),rv=seatOf('
   return false;};
 {const d0=decTick;decTick=function(){d0();if(CS.on)sec();};}
 /* prendre la capitale d'un équipage rival : copie d'un de ses déchiffrages */
-{const r0=resolveArrival;resolveArrival=function(a){const t=terrs[a.to],prev=t?t.owner:-1;const r=r0.apply(this,arguments);
+ARR.apres.push(function(a,t,prev){
   if(V2()&&t&&t.capital&&prev>=0&&prev!==a.owner&&t.owner===a.owner&&role(prev)==='pirate'&&role(a.owner)==='pirate'){
     const A=CS.S[a.owner],B=CS.S[prev],k=[0,1,2,3].find(k=>B.dec[k]!==null&&A.dec[k]===null);
-    if(k!==undefined){A.dec[k]=time;if(A.found[k]===null)A.found[k]=time;log('📜 '+pn(a.owner)+' copie les relevés de '+pn(prev)+' : un Ponéglyphe déchiffré de plus.','#f2c75c',[a.owner,prev]);}}
-  return r;};}
+    if(k!==undefined){A.dec[k]=time;if(A.found[k]===null)A.found[k]=time;log('📜 '+pn(a.owner)+' copie les relevés de '+pn(prev)+' : un Ponéglyphe déchiffré de plus.','#f2c75c',[a.owner,prev]);}}});
 
 /* ---------- affichage ---------- */
 {const v0=CS.view;CS.view=function(s){const o=v0?v0(s):0;if(o&&V2())o.aut=R(Y.aut);return o;};}

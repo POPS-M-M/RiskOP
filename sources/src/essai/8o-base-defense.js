@@ -11,7 +11,8 @@
    Réglage 10 déc. (banc 8 combats × 5 îles, attaque 54 contre 60) : tours coup .26→.6, PV 10→14, QG 22→30 : l'attaque gagne
    toujours le plus souvent avec cette armée, mais perd plus de troupes et met 10 à 20 s de plus.
    Anneau de palissade complet essayé le 10 déc. : trop fort (Drum : 9 → 0 victoire de l'attaque sur 12), retiré.
-   Calcul automatique de la carte inchangé ; les combats rejoués (8f) cherchent toujours une graine qui donne le même vainqueur.
+   Calcul automatique de la carte inchangé, par mesure (14 déc., banc 32 combats par cas, défense ×1,3 et ×1,6 : l'attaque gagne
+   10/32 sans base contre 12/32 avec, puis 3/32 contre 3/32) : la base change les pertes et la durée, pas le vainqueur ; les combats rejoués (8f) cherchent toujours une graine qui donne le même vainqueur.
    localStorage rk-base=0 coupe le module. */
 const BD={on:localStorage.getItem('rk-base')!=='0',actif:true,tir:1.8,portee:5.2,coup:.6,pv:14,pvQG:30,abat:.12,distTir:4.5};
 const bdBat=B=>B?B.tours.concat(B.qg?[B.qg]:[]):[];
@@ -19,11 +20,8 @@ const bdRase=B=>bdBat(B).every(q=>q.abat);
 function bdPlan(t,M){
   const lvl=t.city?Math.min(3,Math.max(1,t.city.lvl|0)):0,ville=!!(t.city||t.capital);
   if(!ville&&t.owner<0)return null;
-  const T=M.T,W=M.W,H=M.H,mid=Math.floor(H/2);
-  /* même cœur que rtNew */
-  let O=null;for(let i=2;i<7&&!O;i++)for(const dj of [0,1,-1,2,-2,3,-3]){const c=T[i][mid+dj];if(c&&c.k==='libre'){O=c;break;}}
-  if(!O){let bd=1e9;for(const r of T)for(const c of r){if(!(c.k==='libre'||c.k==='couvert'))continue;const d=(c.i-3)**2+(c.j-(H-1)/2)**2;if(d<bd){bd=d;O=c;}}}   /* comme M.near de rtNew */
-  if(!O)return null;
+  const T=M.T,W=M.W,H=M.H;
+  const O=rtObjCase(M);if(!O)return null;   /* même cœur que rtNew */
   const pass=c=>c&&(c.k==='libre'||c.k==='couvert');
   const plan={O,murs:[],tours:[]};
   /* le cœur reste joignable depuis le côté de l'attaque, et chaque case praticable voisine du cœur aussi (pas de couloir bouché) */
@@ -75,6 +73,7 @@ if(BD.on){
     const s=bdEtoiles(R,w);R.etoiles=s;if(B&&w===0&&!/^Base rasée/.test(why))why='Base rasée. '+why;return e0.call(this,R,w,s?s.txt+' · '+why:why);};
   const f0=rtFin;rtFin=function(R){const r=f0.apply(this,arguments);const B=R.M&&R.M.base;
     if(B&&!R.end&&R.bdAttente&&bdRase(B))return rtEnd(R,0,'Base rasée : défenseurs vaincus et bâtiments détruits.');
+    if(B&&!R.end&&R.t>=RT.TMAX)return rtEnd(R,1,'Temps écoulé : la base tient.');   /* une fin refusée plus haut (cercle tenu) sautait le test du temps */
     if(B&&!R.end&&bdRase(B)&&!R.G.some(g=>g.sd===1&&!g.hero&&rtAlive(g)&&g.state!=='deroute'))return rtEnd(R,0,'Base rasée : défenseurs vaincus et bâtiments détruits.');
     return r;};
   /* IA d'attaque : raser les bâtiments */
@@ -137,6 +136,7 @@ BD.trace=function(nom,sd){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]],c
   const B=R.M.base||{},map=R.M.T.map(r=>r.map(c=>c===B.O?'O':c.k==='mur'?'#':c.k==='tour'?'T':c.k==='libre'?'.':c.k==='couvert'?',':c.k==='eau'?'~':'X').join('')).join('\n');
   let q=0;while(!R.end&&q++<1200){rtStep(R);if(q%100===0)L.push(R.t.toFixed(0)+' '+R.G.map(g=>(g.sd?'D':'A')+g.kind.slice(0,3)+':'+g.n.toFixed(0)+':'+g.state.slice(0,4)+':m'+g.m.toFixed(0)+':'+(g.q[0]?g.q[0].k.slice(0,4):'-')+'@'+R.M.ij(g.cx,g.cy).map(v=>v.toFixed(0)).join(',')).join(' '));}
   return {map,L,end:R.end&&R.end.why};};
-BD.voir=function(nom){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]];t.city=t.city||{lvl:2,b:[]};   /* essai visuel : même combat que BD.essai, joué à l'écran */
+BD.voir=function(nom){const t=terrs.find(q=>q.name===nom),f=terrs[t.nb[0]],c0=t.city;t.city=t.city||{lvl:2,b:[]};
+  let vu=false,n=0;const rend=setInterval(()=>{if(RT.run){vu=true;return;}if(!vu&&++n<60)return;if(!c0)t.city=c0;clearInterval(rend);},1000);   /* la ville d'essai est retirée à la fin du combat */   /* essai visuel : même combat que BD.essai, joué à l'écran */
   rtStart({spec:{demo:true,t,f,stance:0,camps:[{pid:0,fac:'pirate',name:'A',u:{guerrier:36,archer:12,elite:6},heroes:[]},{pid:1,fac:'marine',name:'D',u:{guerrier:40,lancier:8,archer:12},heroes:[]}]},side:0});};
 window.__BD=BD;

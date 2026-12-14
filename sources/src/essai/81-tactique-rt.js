@@ -100,6 +100,9 @@ function rtGridProc(t){const m=typeof W3!=='undefined'&&W3.models?W3.models.get(
   for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++){const k=j*n+i;if(!g[k])continue;const sx=(z[k+1]-z[k-1])/(2*cs),sy=(z[k+n]-z[k-n])/(2*cs);if(sx*sx+sy*sy>.7)g[k]=0;}
   G={m,n,cs,ext,z,g,Hs,proc:true};RT.gridP.set(t.id,G);return G;}
 const rtGrid=t=>trpGrid(t)||rtGridProc(t);
+/* objectif : la case libre la plus intérieure au centre (la plage est du côté des i grands) ; partagé avec la base défendue (8o) */
+function rtObjCase(M){for(let i=2;i<7;i++)for(const dj of [0,1,-1,2,-2,3,-3]){const c=M.T[i][Math.floor(M.H/2)+dj];if(c&&c.k==='libre')return c;}
+  return M.near(...M.xy(3,(M.H-1)/2));}
 function rtMap(t,f){
   const G=rtGrid(t);if(!G)return null;const m=W3.models.get(t.id);
   let dx=f.x-t.x,dy=f.y-t.y;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const ang0=Math.atan2(dy,dx);
@@ -185,6 +188,7 @@ const rtFront=(g,N)=>g.form==='colonne'?Math.min(N,2):g.form==='carre'?Math.ceil
 
 /* ---------- bataille ---------- */
 const rtAlive=g=>g&&!g.out&&(g.hero?g.hp>0:g.n>.05);
+const rtQof=g=>g.tq||RT_H[g.hero].q;   /* technique du héros : celle du combat (entraînement), sinon celle d'origine */
 const rtUnit=g=>g.hero?{n:g.hero,ic:'★',atk:g.atk,def:g.def,rng:0,spd:g.spd,mor:100,cd:RT_H[g.hero].cd}:RT_U[g.kind];
 const rtD=(a,b)=>Math.hypot(a.cx-b.cx,a.cy-b.cy);
 const rtCampN=sd=>RT.cur&&RT.cur.names?RT.cur.names[sd]:(sd===0?'Marine':'Pirates');
@@ -202,8 +206,7 @@ function rtNew(opt){
   R.aiOn=opt.ai||[true,true];
   let rs=R.seed>>>0;R.rnd=()=>{rs=(rs*1664525+1013904223)>>>0;return rs/4294967296;};
   /* objectif : la case libre la plus intérieure au centre (la plage est du côté des i grands) */
-  let ob=null;for(let i=2;i<7&&!ob;i++)for(const dj of [0,1,-1,2,-2,3,-3]){const c=M.T[i][Math.floor(M.H/2)+dj];if(c&&c.k==='libre'){ob=c;break;}}
-  R.obj=ob||M.near(...M.xy(3,(M.H-1)/2));
+  R.obj=rtObjCase(M);
   /* échelle : une figurine pour kf soldats (au plus une centaine de figurines en tout), 12 figurines au plus par groupe */
   const tot=sp.camps.reduce((a,c)=>a+UK.reduce((q,k)=>q+(c.u[k]||0),0),0),kf=Math.max(1,Math.ceil(tot/90));R.kf=kf;
   const add=(g)=>{g.id=R.G.length;g.q=[];g.path=null;g.cd=.5;g.att=new Map();g.lastCombat=-99;g.state='ferme';g.form=g.form||'ligne';g.causes=[];g.rally=0;g.near=new Set();g.stun=0;
@@ -221,7 +224,7 @@ function rtNew(opt){
     for(let q=0;q<front.length;q+=6)rows.push(front.slice(q,q+6));for(let q=0;q<back.length;q+=6)rows.push(back.slice(q,q+6));
     rows.forEach((row,ri)=>row.forEach((x,k)=>{const [ax,ay]=rowPos(sd,ri,k,row.length);add({sd,kind:x.kind,n:x.n,n0:x.n,kf,asset:rtAsset(C.fac,x.kind),ax,ay,m:RT_U[x.kind].mor});}));
     C.heroes.forEach((h,k)=>{const H=RT_H[h.name];if(!H)return;const lv=1+.1*((h.lv||1)-1),hc=sd===0?M.near(...M.xy(M.W-1.8,(M.H-1)/2+(k-(C.heroes.length-1)/2)*2)):M.near(...M.xy(R.obj.i+.5,(M.H-1)/2+(k-(C.heroes.length-1)/2)*2));
-      add({sd,kind:'hero',hero:h.name,key:h.key,c:h.c,n:1,n0:1,kf:1,hp:H.hp*lv,hp0:H.hp*lv,atk:H.atk*lv,def:H.def,spd:H.spd,asset:H.asset,ax:hc.x,ay:hc.y,m:100,qcd:0});});}
+      add({sd,kind:'hero',hero:h.name,key:h.key,c:h.c,tq:h.q||H.q,n:1,n0:1,kf:1,hp:H.hp*lv,hp0:H.hp*lv,atk:H.atk*lv,def:H.def,spd:H.spd,asset:H.asset,ax:hc.x,ay:hc.y,m:100,qcd:0});});}
   return R;
 }
 function rtCentre(g){let x=0,y=0,n=0;for(const s of g.sol)if(!s.dead){x+=s.x;y+=s.y;n++;}if(n){g.cx=x/n;g.cy=y/n;}else{g.cx=g.ax;g.cy=g.ay;}
@@ -438,7 +441,7 @@ function rtMoral(R,g,dt){
 
 /* ---------- compétences des commandants (une active et la passive dans ce prototype) ---------- */
 function rtSkillOk(R,h){return h&&h.hero&&rtAlive(h)&&h.qcd<=0&&!h.cast;}
-function rtCast(R,h,x,y){if(!rtSkillOk(R,h))return false;const Q=RT_H[h.hero].q,K=RT.K,M=R.M;
+function rtCast(R,h,x,y){if(!rtSkillOk(R,h))return false;const Q=rtQof(h),K=RT.K,M=R.M;
   if(Q.k==='hdr'){x=h.cx;y=h.cy;}const d=Math.hypot(x-h.cx,y-h.cy);
   if(Q.rng&&d>Q.rng){const k=Q.rng/d;x=h.cx+(x-h.cx)*k;y=h.cy+(y-h.cy)*k;}
   h.qcd=Q.cd;h.cast={x,y,t:R.t};const s=h.sol[0],face=Q.k==='hdr'?h.face:Math.atan2(y-h.cy,x-h.cx);s.an='preparation';s.at=R.t;s.face=face;h.face=h.dface=face;
@@ -477,7 +480,7 @@ function rtZone(R,h,inZ,pts,hpts){for(const e of R.G){if(e.sd===h.sd||!rtAlive(e
   if(e.hero){if(inZ(e.cx,e.cy))rtHurt(R,e,hpts*e.def,h,'zone','front',0);continue;}
   const c=rtSolV(e).filter(s=>inZ(s.x,s.y)).length;if(!c)continue;let P=pts*c*e.kf*RT_U[e.kind].def*(e.form==='disperse'?RT.K.disp:1);rtHurt(R,e,P,h,'zone','front',0);e.m-=5;rtCause(R,e,'compétence −5');}}
 /* meilleure cible d'une compétence pour l'IA : le plus de figurines ennemies dans la zone (les commandants comptent pour 4) */
-function rtSkillBest(R,h){const Q=RT_H[h.hero].q,foes=R.G.filter(e=>e.sd!==h.sd&&rtAlive(e)),pts=[];for(const e of foes)for(const s of rtSolV(e))pts.push([s,e.hero?4:1,e]);
+function rtSkillBest(R,h){const Q=rtQof(h),foes=R.G.filter(e=>e.sd!==h.sd&&rtAlive(e)),pts=[];for(const e of foes)for(const s of rtSolV(e))pts.push([s,e.hero?4:1,e]);
   if(Q.k==='hdr'){let v=0;for(const [p,w,e] of pts)if((Q.dmg||!e.hero&&!RT_U[e.kind].hdr)&&Math.hypot(p.x-h.cx,p.y-h.cy)<=Q.r)v+=w;return {v:v*.8,x:h.cx,y:h.cy};}
   let best=null;for(const [p,,e0] of pts){const d=Math.hypot(p.x-h.cx,p.y-h.cy);if(d>Q.rng+(Q.k==='pistol'?1:0)||d<.3)continue;let v=0;
     if(Q.k==='boulets'||Q.k==='eclair'){for(const [q,w] of pts)if(Math.hypot(q.x-p.x,q.y-p.y)<=Q.r+.5)v+=w;}
@@ -640,14 +643,14 @@ function rtTiles(R){
     g.q.forEach((o,k)=>{if(o.k==='attaque'){const e=R.G[o.id];if(rtAlive(e)){ring(e.cx,e.cy,e.rad+.2,C.eux,.9,.15);if(k>0)dots(e.cx,e.cy);}}else if(o.x!==undefined){if(k>0||!g.path)dots(o.x,o.y);T(o.x,o.y,M.z(o.x,o.y),2,o.k==='avancer'?C.eux:C.moi,.9,.5);}});
     const U=rtUnit(g);if(U.rng)ring(g.cx,g.cy,U.rng,C.moi,.45,.1);}
   /* compétence en visée : portée, puis zone sous le pointeur */
-  if(R.mode==='q'&&R.mouse){const h=rtMyHero(R);if(h){const Q=RT_H[h.hero].q;if(Q.rng)ring(h.cx,h.cy,Q.rng,C.obj,.6,.12);
+  if(R.mode==='q'&&R.mouse){const h=rtMyHero(R);if(h){const Q=rtQof(h);if(Q.rng)ring(h.cx,h.cy,Q.rng,C.obj,.6,.12);
     let [x,y]=R.mouse;const d=Math.hypot(x-h.cx,y-h.cy);if(Q.rng&&d>Q.rng){x=h.cx+(x-h.cx)*Q.rng/d;y=h.cy+(y-h.cy)*Q.rng/d;}
     if(Q.k==='boulets'||Q.k==='eclair'){ring(x,y,Q.r,C.feu,.9,.2);}
     else if(Q.k==='pistol'){T(x,y,M.z(x,y),2,C.feu,.9,1.2);}
     else if(Q.k==='lave'){const fa=Math.atan2(y-h.cy,x-h.cx);for(let k=1;k<=8;k++)for(const o of [-.5,-.25,0,.25,.5]){const r=Q.rng*k/8,qx=h.cx+Math.cos(fa+o*.6)*r,qy=h.cy+Math.sin(fa+o*.6)*r;T(qx,qy,M.z(qx,qy),1,C.feu,.7,.18);}}
     else if(Q.k==='hiken'){const ux=(x-h.cx)/(d||1),uy=(y-h.cy)/(d||1);for(let k=1;k<=Math.round(Q.rng/.6);k++){const qx=h.cx+ux*k*.6,qy=h.cy+uy*k*.6;T(qx,qy,M.z(qx,qy),0,C.feu,.3,.55);}}}}
   /* ciblage d'une compétence lancée : la zone clignote jusqu'à l'impact */
-  for(const g of R.G)if(g.cast&&rT-g.cast.t<1.1){const Q=RT_H[g.hero].q,a=.25+.2*Math.sin(rT*18);if(Q.k==='boulets'||Q.k==='eclair')ring(g.cast.x,g.cast.y,Q.r,C.feu,a+.3,.2);else if(Q.k==='hdr')ring(g.cx,g.cy,Q.r,[.7,.1,.2],a+.3,.2);}
+  for(const g of R.G)if(g.cast&&rT-g.cast.t<1.1){const Q=rtQof(g),a=.25+.2*Math.sin(rT*18);if(Q.k==='boulets'||Q.k==='eclair')ring(g.cast.x,g.cast.y,Q.r,C.feu,a+.3,.2);else if(Q.k==='hdr')ring(g.cx,g.cy,Q.r,[.7,.1,.2],a+.3,.2);}
   TRP.tiles=L;
 }
 function rtFx(R){
@@ -819,7 +822,7 @@ function rtUI(R){
   put('rt-cards',h);
   /* commandant : médaillon, vie, compétence avec recharge circulaire */
   const HL=R.G.filter(g=>g.hero&&g.sd===R.side),hc=rtMyHero(R)||HL[0];let c='';
-  if(hc){const Hh=RT_H[hc.hero],a=rtAlive(hc),cd=Math.max(0,hc.qcd||0),u=a?1-Math.min(1,cd/Hh.q.cd):0,ok=a&&cd<=0&&!hc.cast,img=rtPor(hc.asset,'garde',.5,84);
+  if(hc){const Hh=RT_H[hc.hero],a=rtAlive(hc),cd=Math.max(0,hc.qcd||0),u=a?1-Math.min(1,cd/rtQof(hc).cd):0,ok=a&&cd<=0&&!hc.cast,img=rtPor(hc.asset,'garde',.5,84);
     c='<div class="rt-por'+(a?'':' off')+'" style="--f:'+F.c+'">'+(img?'<img src="'+img+'" alt="">':'')+'</div>'
       +'<div class="rt-cmb"><div class="rt-cnm">'+(HL.length>1?HL.map(q=>'<button data-rt="hq:'+q.id+'"'+(q===hc?' class="on"':'')+(rtAlive(q)?'':' disabled')+'>'+esc(q.hero)+'</button>').join(''):'<b>'+esc(hc.hero)+'</b>')+'<small>'+esc(Hh.camp)+(a?'':' · '+(hc.blesse?'blessé':'retiré'))+'</small></div>'
       +'<i class="rt-hp big"><b style="width:'+Math.round(100*Math.max(0,hc.hp)/hc.hp0)+'%"></b></i><small class="rt-pas" title="'+esc(Hh.pas)+'">'+esc(Hh.pas)+'</small>'
@@ -855,7 +858,7 @@ function rtOrder(R,k,shift){const S=rtSelG(R);if(!S.length)return;
   if(k==='avancer'){R.mode=R.mode==='A'?null:'A';R.uiDirty=true;return;}
   for(const g of S){if(k==='tenir'||k==='retraite')rtGive(R,g,{k},shift&&k==='tenir');}R.mode=null;R.uiDirty=true;}
 function rtForm(R,f){for(const g of rtSelG(R))rtGive(R,g,{k:'formation',f});R.uiDirty=true;}
-function rtQ(R){let h=rtMyHero(R);if(h&&!rtSkillOk(R,h))h=R.G.find(g=>g.hero&&g.sd===R.side&&rtSkillOk(R,g))||h;if(!h||!rtSkillOk(R,h))return;R.qh=h.id;if(RT_H[h.hero].q.k==='hdr'){rtCast(R,h,h.cx,h.cy);R.mode=null;R.uiDirty=true;return;}if(!R.sel.includes(h.id))R.sel=[h.id];R.mode=R.mode==='q'?null:'q';R.uiDirty=true;}
+function rtQ(R){let h=rtMyHero(R);if(h&&!rtSkillOk(R,h))h=R.G.find(g=>g.hero&&g.sd===R.side&&rtSkillOk(R,g))||h;if(!h||!rtSkillOk(R,h))return;R.qh=h.id;if(rtQof(h).k==='hdr'){rtCast(R,h,h.cx,h.cy);R.mode=null;R.uiDirty=true;return;}if(!R.sel.includes(h.id))R.sel=[h.id];R.mode=R.mode==='q'?null:'q';R.uiDirty=true;}
 function rtUIClick(e){const b=e.target.closest('button[data-rt]');if(!b||b.disabled)return;e.stopPropagation();e.preventDefault();const R=RT.run,a=b.dataset.rt;if(!R)return;
   if(a==='appliquer')return rtApply(R);if(a.startsWith('hq:')){R.qh=+a.slice(3);R.uiDirty=true;return;}
   if(a==='quitter'){if(R.spec&&!R.spec.demo&&!R.end){rtRetGen(R);return;}return rtStop();}if(a==='rejouer')return rtStart({side:R.side});if(a==='camp')return rtStart({side:1-R.side});
@@ -1018,7 +1021,13 @@ function rtQualif(a){
 {const m0=brMake;brMake=function(){const F=RT.force,args=[...arguments];if(F&&args[1]&&args[1].id===F.t){args[3]=F.A0;args[4]=F.D0;args[5]=F.Pa;args[6]=F.Pd;args[7]=F.au0;args[8]=F.du0;}
   const r=m0.apply(null,args);if(r&&F&&args[1]&&args[1].id===F.t)r.rt={dur:Math.round(F.dur),k:'commandée'};return r;};}
 /* arrivée : interception (la file garde l'armée dans la liste des armées, arrivée, tant que la bataille n'est pas résolue) */
-{const ra=resolveArrival;RT.raOrig=ra;resolveArrival=function(a){
+/* effets après une prise d'île : ARR.apres reçoit (a, île, ancien propriétaire) après la résolution, que la bataille soit
+   résolue tout de suite ou plus tard (bataille commandée, file d'attente) ; les modules suivants s'y inscrivent au lieu
+   d'emballer resolveArrival par-dessus l'interception (sinon ils sont sautés par RT.raOrig) */
+const ARR={apres:[]};
+{const ra0=resolveArrival,ra=function(a){const t=terrs[a.to],prev=t?t.owner:-1;const r=ra0.apply(this,arguments);
+  for(const f of ARR.apres){try{f(a,t,prev);}catch(e){console.warn('après la prise :',e);}}return r;};
+RT.raOrig=ra;resolveArrival=function(a){
   if(a&&a.rtW&&RT.wait.includes(a)){if(!armies.includes(a))armies.push(a);rtHoldWorld();return;}
   if(a&&a.rtW)delete a.rtW;   /* reprise d'une sauvegarde faite pendant l'attente : nouvelle arrivée */
   let ok=false;try{ok=rtQualif(a);}catch(e){console.warn('bataille commandée :',e);ok=false;}
@@ -1086,7 +1095,8 @@ function rtCommit(a,K,res){
 {const a=agTick;agTick=function(dt){if(RT.run||RT.ask||RT.wait.length)return;return a(dt);};}
 {const a=svCanSave;svCanSave=function(){return RT.run||RT.force?'Sauvegarde impossible pendant une bataille.':a();};}
 /* si la vitesse est relancée pendant l'attente, l'arrivée reste en attente (voir l'interception) */
-RT.start=rtStart;RT.stop=rtStop;RT.step=rtStep;RT.cast=rtCast;RT.give=rtGive;RT.pause=(p)=>RT.run&&rtPauseSet(RT.run,p);
+/* raccourcis à liaison tardive : ils suivent les versions emballées par les modules suivants */
+RT.start=o=>rtStart(o);RT.stop=()=>rtStop();RT.step=R=>rtStep(R);RT.cast=(...x)=>rtCast(...x);RT.give=(...x)=>rtGive(...x);RT.pause=(p)=>RT.run&&rtPauseSet(RT.run,p);
 {const st=document.createElement('style');st.id='rt-css';st.textContent=
   /* thème One Piece : or du chapeau de paille, rouge de Luffy, bleu de la mer et de la Marine, parchemin des avis de recherche, bois des navires */
   ':root{--op-or:#f5c518;--op-or2:#e09b0b;--op-rouge:#d62828;--op-mer:#121215;--op-mer2:#1d1d22;--op-ciel:#3a8dde;--op-par:#f6e7c4;--op-par2:#e7cf9c;--op-encre:#2a1a0c;--op-bois:#5a361a;--op-marine:#2f74c8;--op-pirate:#d62828;--op-titre:"OPBangers",Impact,"Arial Black",system-ui,sans-serif}'

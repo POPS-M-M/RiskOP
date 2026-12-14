@@ -102,10 +102,9 @@ setInterval(()=>{if(ENT.open&&players[ME]){const g=Math.floor(players[ME].gold);
 function entIdx(h,pid){if(h.c&&h.c.k==='c')return h.c.i;const n=h.hero||h.name;const i=LEGENDS.findIndex(L=>L.s===n);return i>=0&&CH[i]&&CH[i].own===pid?i:-1;}
 {const n0=rtNew;rtNew=function(opt){
   const sp=opt&&opt.spec;
-  try{for(const n in RT_H){const q0=entQ0(n);if(q0)RT_H[n].q=q0;}   /* chaque combat repart des techniques d'origine */
-    if(sp&&sp.camps)for(const C of sp.camps){const p=C.pid>=0?players[C.pid]:null;if(!p)continue;const E=entX(p);if(!E)continue;
+  try{if(sp&&sp.camps)for(const C of sp.camps){const p=C.pid>=0?players[C.pid]:null;if(!p)continue;const E=entX(p);if(!E)continue;
       for(const h of C.heroes||[]){const i=entIdx(h,C.pid);if(i<0)continue;if(!h.c&&(h.lv||1)===1&&CH[i].lv>1)h.lv=CH[i].lv;   /* combat rejoué : le niveau du commandant se voit aussi */
-        const st=E.ch[i];if(!st||!st.q)continue;const A=entAttaques(i),a=A[st.q];if(a&&CH[i].lv>=a[0])RT_H[h.name].q=a[1];}}}catch(e){console.warn('entraînement (attaques) :',e);}
+        const st=E.ch[i];if(!st||!st.q)continue;const A=entAttaques(i),a=A[st.q];if(a&&CH[i].lv>=a[0])h.q=a[1];   /* sur le héros du combat, pas dans la table commune */}}}catch(e){console.warn('entraînement (attaques) :',e);}
   const R=n0(opt);
   try{if(R&&R.spec&&R.spec.camps)R.spec.camps.forEach((C,sd)=>{const p=C.pid>=0?players[C.pid]:null;if(!p)return;const E=entX(p);if(!E)return;
     for(const g of R.G){if(g.sd!==sd)continue;if(g.hero){const i=entIdx(g,C.pid);if(i>=0&&E.ch[i])g.tac=E.ch[i].tac||'soutien';}else if(E.form&&E.form!=='ligne')g.form=E.form;}});}catch(e){console.warn('entraînement (tactique) :',e);}

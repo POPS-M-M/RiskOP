@@ -36,7 +36,7 @@ function rtDuelTick(R){const D=R.duel;if(!D)return;const {a,b}=D;
   if(g.fight&&g.fight.duel&&g.fight.duel!==g&&!g.hero){const alt=rtContacts(R,g).find(e=>!e.duel);
     if(alt){g.fight=alt;g.wantFace=Math.atan2(alt.cy-g.cy,alt.cx-g.cx);}
     else{const n=rtEnemies(R,g).filter(e=>!e.duel&&rtD(g,e)<=g.rad+e.rad+4).sort((x,y)=>rtD(g,x)-rtD(g,y))[0];if(n&&!rtUnit(g).rng){g.fight=null;rtGoTo(R,g,n.cx,n.cy);g.goal=null;}}}};}
-{const s0=rtStep;rtStep=function(R){s0(R);if(!R.end){rtDuelTick(R);rtDuelScan(R);}else if(R.duel)rtDuelEnd(R,null,'fin de la bataille');};RT.step=rtStep;}
+{const s0=rtStep;rtStep=function(R){s0(R);if(!R.end){rtDuelTick(R);rtDuelScan(R);}else if(R.duel)rtDuelEnd(R,null,'fin de la bataille');};}
 {const h0=rtHurt;rtHurt=function(R,e,P,src,ty,cote,delay){if(e&&src&&e.duel&&e.duel===src){P*=RT_DUEL.X*(.45+1.1*R.rnd());if(src.sd===0)P/=RT.K.assaut*(R.spec&&!R.spec.demo?STANCE[R.spec.stance|0].a:1);}return h0(R,e,P,src,ty,cote,delay);};}
 /* l'IA ne donne pas d'ordre à un duelliste ; seul un ordre du joueur à son commandant rompt le duel */
 {const a0=rtAI;rtAI=function(R,sd){RT._ai=true;try{return a0(R,sd);}finally{RT._ai=false;}};}
@@ -97,7 +97,7 @@ function rtSndScan(){const R=RT.run;if(!R||R.paused)return;for(const f of R.fx){
 RT.demoIsle='Alabasta';try{const v=localStorage.getItem('rk-rt-ile');if(v)RT.demoIsle=v;}catch(_){}
 {const d0=rtDemoSpec;rtDemoSpec=function(){const s=d0();if(!s||!RT.demoIsle||RT.demoIsle==='Alabasta')return s;const t=terrs.find(q=>q.name===RT.demoIsle);if(!t||!rtIsle(t))return s;
   const f=terrs[(t.nb||[]).find(n=>terrs[n].boss===undefined)]||terrs[(t.nb||[])[0]];if(!f)return s;s.t=t;s.f=f;return s;};}
-{const st0=rtStart;rtStart=function(opt){opt=opt||{};if(!opt.spec&&RT.demoIsle&&RT.demoIsle!=='Alabasta'){const sp=rtDemoSpec();if(sp)opt=Object.assign({},opt,{spec:sp});}return st0(opt);};RT.start=rtStart;}
+{const st0=rtStart;rtStart=function(opt){opt=opt||{};if(!opt.spec&&RT.demoIsle&&RT.demoIsle!=='Alabasta'){const sp=rtDemoSpec();if(sp)opt=Object.assign({},opt,{spec:sp});}return st0(opt);};}
 function rtIsleSel(){let s=document.getElementById('rt-isle');const go=document.getElementById('rt-go');if(!go||!terrs.length)return;
   const L=terrs.filter(t=>rtIsle(t)).map(t=>t.name).sort((a,b)=>a.localeCompare(b,'fr'));if(!L.length)return;
   if(!s){s=document.createElement('select');s.id='rt-isle';s.title='Île de la bataille de démonstration';s.addEventListener('change',()=>{RT.demoIsle=s.value;try{localStorage.setItem('rk-rt-ile',s.value);}catch(_){}});

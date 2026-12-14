@@ -2,7 +2,9 @@
    1) les anciennes versions des fonctions redéfinies plus bas (seule la dernière déclaration est gardée),
    2) les fonctions qui ne sont plus appelées nulle part (itératif).
    Analyse syntaxique réelle (acorn) : aucune découpe « à la main ». */
-const acorn=require('/tmp/claude-0/-home-claude/e9fea69d-d6d1-5bce-8c4e-46780dac9b28/scratchpad/lint/node_modules/acorn');
+/* acorn : module installé (npm i acorn, ou ACORN=<chemin>), sinon l'ancien chemin de l'atelier */
+const acorn=(()=>{for(const m of [process.env.ACORN,'acorn','/tmp/claude-0/-home-claude/e9fea69d-d6d1-5bce-8c4e-46780dac9b28/scratchpad/lint/node_modules/acorn'])
+  {if(!m)continue;try{return require(m);}catch(_){}}throw new Error('acorn introuvable : npm i acorn, ou ACORN=<chemin du module>');})();
 module.exports=function shake(html,log){
   const m=/<script>([\s\S]*?)<\/script>/.exec(html);if(!m)throw new Error('script principal introuvable');
   const start=m.index+8;let code=m[1];const removed=[];
