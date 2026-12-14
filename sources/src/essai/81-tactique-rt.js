@@ -927,7 +927,8 @@ function rtUp(e){const R=RT.run;if(!R||!R.drag||e.button!==0)return;const d=R.dr
   const cv=W3.cv,rc=cv.getBoundingClientRect(),k=cv.width/rc.width,x0=(Math.min(d.x,d.x0)-rc.left)*k,x1=(Math.max(d.x,d.x0)-rc.left)*k,y0=(Math.min(d.y,d.y0)-rc.top)*k,y1=(Math.max(d.y,d.y0)-rc.top)*k;
   const L=rtMine(R).filter(g=>rtAlive(g)&&g.state!=='deroute').filter(g=>{const p=w3Proj(g.cx,g.cy,R.M.z(g.cx,g.cy)+.5,R.cam);return p&&p.sx>=x0&&p.sx<=x1&&p.sy>=y0&&p.sy<=y1;}).map(g=>g.id);
   R.sel=d.shift?[...new Set(R.sel.concat(L))]:L;R.mode=null;R.uiDirty=true;}
-function rtKey(e){const R=RT.run;if(!R)return;if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key;let used=true;
+function rtKey(e){const R=RT.run;if(!R||RT.libreTouches)return;   /* combat au tour par tour (8r) : il lit lui-même Espace et E */
+if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key;let used=true;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown'].includes(k))RT.keys.add(k);
   else if(k===' '){if(R.end)rtStop();else rtPauseSet(R,R.deploy?false:!R.paused);}
   else if(k==='Escape'){if(R.mode)R.mode=null;else R.sel=[];R.uiDirty=true;}

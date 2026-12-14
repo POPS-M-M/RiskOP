@@ -38,7 +38,7 @@ function expStart(){
   rtStart({side:0,spec:sp,prep:R=>{rest();expPrep(R);},fail:rest});}
 function expPrep(R){
   EXP.run=R;R.aiOn=[false,false];R.toutAuto=false;R.why='';R.log=[];rtLog(R,'Jaya : explorez. Clic sur le sol : déplacer · clic sur un portrait : choisir qui part.');
-  const M=R.M;EXP.poi=EXP_POI.map(p=>{const c=M.near(...M.xy(p.fi*(M.W-1),p.fj*(M.H-1)));return Object.assign({},p,{x:c.x,y:c.y,z:c.z,fait:false});});
+  const M=R.M;EXP.poi=EXP_POI.map(p=>{const c=M.near(...M.xy(p.fi*(M.W-1),p.fj*(M.H-1)));return Object.assign({},p,{x:c.x,y:c.y,z:c.z,fait:false,msg:null,act:p.act.map(q=>Object.assign({},q))});});
   const cap=expG(R,'Luffy');if(cap){R.sel=[cap.id];const C=R.camP;C.tD=C.D=13;C.tx=C.cx=cap.cx;C.ty=C.cy=cap.cy;}
   document.body.classList.add('rtexplo');expHud();requestAnimationFrame(expLoop);}
 function expStop(){const R=EXP.run;EXP.run=null;document.body.classList.remove('rtexplo');for(const id of ['exp-hud','exp-lab','exp-pan'])document.getElementById(id)?.remove();if(R&&RT.run===R)rtStop();}
@@ -50,7 +50,7 @@ function expHud(){
     h.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;e.stopPropagation();const v=b.dataset.exp;
       if(v==='quit')return expStop();EXP.sel=v;const g=EXP.run&&expG(EXP.run,v);if(g){EXP.run.sel=[g.id];rtFocus(EXP.run,g);}expHud();});
     p.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;e.stopPropagation();const P=EXP.open;if(!P)return;
-      const a=P.act[+b.dataset.act];const msg=a.f();P.fait=true;P.msg=msg;rtLog(EXP.run,P.t+' : '+msg);expPan(P);expHud();});}
+      const a=P.act[+b.dataset.act];const msg=a.f();a.fait=true;P.fait=P.act.every(x=>x.fait);P.msg=msg;rtLog(EXP.run,P.t+' : '+msg);expPan(P);expHud();});}
   const R=EXP.run;let por='';
   for(const [n,cap] of EXP_EQ){const H=RT_H[n];let im='';try{im=H?rtPor(H.asset,'garde',1,96):'';}catch(_){}
     por+='<button data-exp="'+n+'" class="'+(EXP.sel===n?'on':'')+'">'+(im?'<img src="'+im+'" alt="">':'')+'<b>'+n+'</b><small>'+cap+'</small></button>';}
@@ -58,8 +58,8 @@ function expHud(){
     +'<button data-exp="quit">Quitter</button></div><div class="exp-eq">'+por+'</div>'
     +'<div class="exp-aide">Clic sur le sol : <b>'+EXP.sel+'</b> y va'+(EXP.sel==='Luffy'?', l\'équipage suit':'')+' · clic sur un ennemi tout proche : embuscade · glisser : déplacer la vue</div>';}
 function expPan(P){const p=document.getElementById('exp-pan');if(!p)return;EXP.open=P;if(!P){p.hidden=true;p._h='';return;}const R=EXP.run;
-  let a='';P.act.forEach((x,k)=>{const g=x.qui&&expG(R,x.qui),pres=!x.qui||(g&&expD(g,P.x,P.y)<3.4),ok=!P.fait&&pres&&(!x.ok||x.ok());
-    a+='<button data-act="'+k+'"'+(ok?'':' disabled')+'>'+x.n+(x.qui&&!pres&&!P.fait?'<small>'+x.qui+' doit être sur place</small>':'')+'</button>';});
+  let a='';P.act.forEach((x,k)=>{const g=x.qui&&expG(R,x.qui),pres=!x.qui||(g&&expD(g,P.x,P.y)<3.4),ok=!x.fait&&pres&&(!x.ok||x.ok());
+    a+='<button data-act="'+k+'"'+(ok?'':' disabled')+'>'+x.n+(x.qui&&!pres&&!x.fait?'<small>'+x.qui+' doit être sur place</small>':'')+'</button>';});
   p.hidden=false;const h='<h3>'+P.ic+' '+P.t+'</h3><p>'+(P.msg||P.txt)+'</p>'+'<div>'+a+'</div>';if(p._h!==h){p._h=h;p.innerHTML=h;}}
 /* ---------- boucle : suivi du capitaine, caméra, marqueurs, rencontres ---------- */
 function expLoop(){const R=EXP.run;if(!R||RT.run!==R){if(EXP.run)expStop();return;}requestAnimationFrame(expLoop);

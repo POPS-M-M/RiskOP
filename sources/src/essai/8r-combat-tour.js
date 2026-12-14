@@ -41,12 +41,13 @@ function tbDeg(S,a,c,p,el){let m=1,txt='';
   tbFx(c,'-'+d+(txt?' '+txt:''),txt==='FAIBLESSE'||txt==='CRITIQUE'?'fort':'');return {d,encore};}
 /* ---------- affichage ---------- */
 function tbEl(){let el=document.getElementById('tb');if(el)return el;el=document.createElement('div');el.id='tb';document.body.appendChild(el);
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-tb]');if(!b||b.disabled||!TB.choix)return;e.stopPropagation();const f=TB.choix;TB.choix=null;f(b.dataset.tb);});return el;}
+  el.addEventListener('click',e=>{const u=e.target.closest('.tb-u.eux');if(u&&TB.choix&&TB.ciblage&&!u.classList.contains('ko')){e.stopPropagation();const f=TB.choix;TB.choix=null;f(u.dataset.u.slice(1));return;}
+    const b=e.target.closest('[data-tb]');if(!b||b.disabled||!TB.choix)return;e.stopPropagation();const f=TB.choix;TB.choix=null;f(b.dataset.tb);});return el;}
 function tbDraw(){const S=TB.st,el=tbEl();if(!S)return;
   for(const u of S.eq)if(!u.img)u.img=tbPor(RT_H[u.nom]&&RT_H[u.nom].asset,150);for(const u of S.en)if(!u.img)u.img=tbPor(rtAsset('pirate',u.k),170);   /* planches chargées après coup */
   const carte=u=>'<div class="tb-u'+(u.moi?' moi':' eux')+(u.pv<=0?' ko':'')+(u.aterre?' terre':'')+(TB.actif===u?' actif':'')+(TB.cible===u?' cible':'')+'" data-u="'+(u.moi?'m':'e')+(u.moi?S.eq:S.en).indexOf(u)+'">'
     +(u.img?'<img src="'+u.img+'" alt="">':'<i class="tb-ph"></i>')+'<b>'+u.nom+'</b>'
-    +'<span class="tb-bar pv"><i style="width:'+Math.round(100*u.pv/u.hp)+'%"></i></span>'+(u.moi?'<span class="tb-bar ps"><i style="width:'+Math.round(100*u.ps/u.sp)+'%"></i></span><small>'+u.pv+' PV · '+u.ps+' PS</small>':'<small>'+(u.aterre?'À TERRE':u.pv+' PV')+'</small>')
+    +'<span class="tb-bar pv"><i style="width:'+Math.round(100*u.pv/u.hp)+'%"></i></span>'+(u.moi?'<span class="tb-bar ps"><i style="width:'+Math.round(100*u.ps/u.sp)+'%"></i></span><small>'+u.pv+' PV · '+u.ps+' PS</small>':'<small>'+(u.pv<=0?'K.O.':u.aterre?'À TERRE':u.pv+' PV')+'</small>')
     +'<em class="tb-fx"></em></div>';
   el.innerHTML='<div class="tb-fond"></div><div class="tb-en">'+S.en.map(carte).join('')+'</div><div class="tb-eq">'+S.eq.map(carte).join('')+'</div>'
     +'<div class="tb-log">'+S.log+'</div><div class="tb-menu"></div><div class="tb-qte" hidden><i></i><b></b><span></span></div><div class="tb-gros"></div>';}
@@ -81,8 +82,8 @@ async function tbJoueur(u){const S=TB.st;TB.actif=u;let encore=true,n=0;
     const k=ch==='atk'?{n:'Attaque',el:u.nom==='Zoro'?'TRANCHANT':u.nom==='Law'?'TRANCHANT':'CONTONDANT',sp:0,p:1,c:'un'}:u.sk[+ch.slice(2)];
     if(k.c==='soin'){u.ps-=k.sp;const v=S.eq.filter(q=>q.pv>0).sort((a,b)=>a.pv/a.hp-b.pv/b.hp)[0];const s=Math.round(v.hp*.35);v.pv=Math.min(v.hp,v.pv+s);tbDraw();tbFx(v,'+'+s,'soin');tbLog(u.nom+' soigne '+v.nom+'.');await tbWait(800);break;}
     if(k.c==='mirage'){u.ps-=k.sp;S.mirage=1;tbLog('Mirage : la prochaine attaque ennemie se perd dans les reflets.');await tbWait(800);break;}
-    let cib=null;if(k.c==='un'){TB.cible=null;const c=await tbAsk('<b class="tb-qui">Cible ?</b>'+tous.map(e=>'<button data-tb="'+S.en.indexOf(e)+'">'+e.nom+(e.aterre?' (à terre)':'')+'</button>').join('')+'<button data-tb="x">Retour</button>');
-      if(c==='x'){encore=true;n--;continue;}cib=S.en[+c];TB.cible=cib;tbDraw();}
+    let cib=null;if(k.c==='un'){TB.cible=null;TB.ciblage=true;const c=await tbAsk('<b class="tb-qui">Cible ? (ou cliquez sur l\'ennemi)</b>'+tous.map(e=>'<button data-tb="'+S.en.indexOf(e)+'">'+e.nom+(e.aterre?' (à terre)':'')+'</button>').join('')+'<button data-tb="x">Retour</button>');
+      TB.ciblage=false;if(c==='x'){encore=true;n--;continue;}cib=S.en[+c];TB.cible=cib;tbDraw();}
     u.ps-=k.sp;let bonus=1;
     if(k.sp){const r=await tbQte(k.n+' : Espace dans la zone dorée',900,[{k:'esp',a:560,b:720,v:'parfait',cl:'or'}]);if(r==='parfait'){bonus=1.25;await tbGros('PARFAIT !',500);}}
     tbLog(u.nom+' : '+k.n+'.');
@@ -108,9 +109,9 @@ async function tbBoucle(){const S=TB.st;tbDraw();
     S.tour++;const ordre=[...tbVivants(S.eq),...tbVivants(S.en)].sort((a,b)=>b.vit-a.vit);
     for(const u of ordre){if(u.pv<=0)continue;if(!tbVivants(S.en).length||!tbVivants(S.eq).length)break;if(u.moi)await tbJoueur(u);else await tbEnnemi(u);}}
   await tbGros(S.fini==='victoire'?'VICTOIRE !':'DÉFAITE…',1400);return S.fini;}
-async function tbLance(emb){if(TB.on)return null;TB.on=true;TB.st=tbNew(emb);document.body.classList.add('tbrun');
+async function tbLance(emb){if(TB.on)return null;TB.on=true;RT.libreTouches=true;TB.st=tbNew(emb);document.body.classList.add('tbrun');
   let r=null;try{r=await tbBoucle();}catch(e){console.warn('combat au tour par tour :',e);}
-  document.body.classList.remove('tbrun');document.getElementById('tb')?.remove();TB.on=false;return r;}
+  document.body.classList.remove('tbrun');document.getElementById('tb')?.remove();TB.on=false;RT.libreTouches=false;return r;}
 /* rencontre en exploration : pause du terrain, combat au tour par tour, puis retour (ennemis retirés si victoire) */
 expRencontre=function(R,e,emb){if(EXP.combat||TB.on)return;EXP.combat={e};R.paused=true;
   tbLance(!!emb).then(r=>{EXP.combat=r==='victoire'?'gagne':null;R.paused=false;
@@ -128,7 +129,7 @@ expRencontre=function(R,e,emb){if(EXP.combat||TB.on)return;EXP.combat={e};R.paus
   +'#tb .tb-u.eux{width:170px;background:#1b0b0b}#tb .tb-u img{display:block;height:150px;margin:0 auto;transform:skewX(6deg)}#tb .tb-u.eux img{height:170px;filter:saturate(.75) hue-rotate(-12deg)}'
   +'#tb .tb-u b{display:block;font:400 18px/1.1 var(--op-titre,Impact);letter-spacing:.5px;transform:skewX(6deg)}#tb .tb-u small{display:block;font-size:11px;opacity:.85}'
   +'#tb .tb-u.actif{transform:skewX(-6deg) translateY(-12px) scale(1.05);border-color:#f5c518;box-shadow:6px 6px 0 #f5c518}#tb .tb-u.cible{border-color:#ff3b3b;box-shadow:0 0 0 4px #ff3b3b}'
-  +'#tb .tb-u.ko{opacity:.3;filter:grayscale(1)}#tb .tb-u.terre img{transform:skewX(6deg) rotate(-80deg) translateY(30px);transition:transform .3s}'
+  +'#tb .tb-u.eux{cursor:pointer}#tb .tb-u.ko{opacity:.3;filter:grayscale(1)}#tb .tb-u.terre img{transform:skewX(6deg) rotate(-80deg) translateY(30px);transition:transform .3s}'
   +'#tb .tb-u.choc{animation:tbChoc .35s}@keyframes tbChoc{25%{margin-left:-10px}75%{margin-left:10px}}'
   +'#tb .tb-bar{display:block;height:7px;background:#333;margin:3px 0;transform:skewX(6deg)}#tb .tb-bar i{display:block;height:100%;background:#3ddc6b}#tb .tb-bar.ps i{background:#3aa0ff}#tb .tb-u.eux .tb-bar i{background:#ff3b3b}'
   +'#tb .tb-fx{position:absolute;left:50%;top:30%;transform:translate(-50%,0) skewX(6deg);font:400 26px/1 var(--op-titre,Impact);color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke fill;opacity:0;white-space:nowrap;pointer-events:none}'
