@@ -13,6 +13,7 @@ Format 1 (--format1) : ancienne copie à noms fixes, conservée pour les tests d
 
 Usage : python3 art/scripts/pack_for_game.py [dossier_cible] [--b64] [--format1] [--nettoyer] [--hauteurs-incluses]
   dossier_cible : défaut dist/ ; --b64 : glTF publiés en base64 (.glb.txt) pour les hébergeurs sans type glTF (artefact de test) ;
+  --sans-meshopt : .glb publiés sans compression meshoptimizer (par défaut ils sont compressés, voir tools/meshopt_glb.mjs) ;
   --nettoyer : retire du dossier de chaque île les fichiers que le nouveau manifeste ne cite plus.
   --hauteurs-incluses : garde les cartes de hauteurs en base64 dans le manifeste (paquet d'avant le socle technique, pour comparaison).
 Les sorties Blender (art/out/<île>/) ne sont jamais modifiées ; les PNG maîtres n'y sont pas copiés.
@@ -22,6 +23,21 @@ import os, sys, json, shutil, hashlib, base64, copy
 ART = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 B64, FORMAT1, NETTOYER, INLINE_H = '--b64' in sys.argv, '--format1' in sys.argv, '--nettoyer' in sys.argv, '--hauteurs-incluses' in sys.argv
+MESHOPT = '--sans-meshopt' not in sys.argv   # format 2 : .glb compressés par meshoptimizer (tools/meshopt_glb.mjs, décodés par src/essai/73b-meshopt.js)
+OUTIL_MO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'meshopt_glb.mjs')
+
+
+def meshopt(chemin):
+    """octets du .glb compressé ; en cas d'échec (pas de Node…), le .glb d'origine avec un avertissement"""
+    import subprocess, tempfile
+    fd, tmp = tempfile.mkstemp(suffix='.glb'); os.close(fd)
+    try:
+        subprocess.run(['node', OUTIL_MO, chemin, tmp], check=True, capture_output=True)
+        return open(tmp, 'rb').read()
+    except Exception as e:
+        print('meshopt indisponible pour %s : %s' % (chemin, e)); return open(chemin, 'rb').read()
+    finally:
+        os.remove(tmp)
 dest = os.path.abspath(args[0] if args else os.path.join(ART, '..', 'dist'))
 NAMES = {'zou': 'Zou', 'whole_cake': 'Whole Cake Island', 'water_7': 'Water 7', 'loguetown': 'Loguetown', 'wano': 'Pays des Wa', 'alabasta': 'Alabasta', 'syrup': 'Archipel des Gecko', 'cocoyasi': 'Archipel des Konomi', 'laugh_tale': 'Laugh Tale', 'mary_geoise': 'Mary Geoise', 'elbaph': 'Elbaph', 'egghead': 'Egghead', 'la_ruche': 'La Ruche', 'hommes_poissons': 'Île des Hommes-Poissons', 'marineford': 'Marineford', 'ohara': 'Ohara', 'god_valley': 'God Valley', 'sabaody': 'Archipel des Sabaody', 'kamabakka': 'Royaume de Kamabakka', 'nouveau_marineford': 'Nouveau Marineford', 'enies_lobby': 'Enies Lobby', 'dressrosa': 'Dressrosa', 'skypiea': 'Skypiea', 'impel_down': 'Impel Down', 'lodestar': 'Lodestar', 'ile_de_dawn': 'Île de Dawn', 'onigashima': 'Onigashima', 'punk_hazard': 'Punk Hazard', 'karai_bari': 'Karai Bari', 'royaume_de_sorbet': 'Royaume de Sorbet', 'lulusia': 'Lulusia', 'amazon_lily': 'Amazon Lily', 'ile_de_winner': 'Île de Winner', 'thriller_bark': 'Thriller Bark', 'ile_de_sphinx': 'Île de Sphinx', 'ile_de_drum': 'Île de Drum', 'royaume_de_germa': 'Royaume de Germa', 'ile_de_kuraigana': 'Île de Kuraigana', 'jaya': 'Jaya', 'little_garden': 'Little Garden', 'flevance': 'Flevance', 'weatheria': 'Weatheria', 'ile_de_karakuri': 'Île de Karakuri', 'baratie': 'Baratie', 'cap_des_jumeaux': 'Cap des Jumeaux', 'tequila_wolf': 'Tequila Wolf', 'rusukaina': 'Rusukaina', 'archipel_des_boin': 'Archipel des Boin', 'whisky_peak': 'Whisky Peak', 'green_bit': 'Green Bit', 'long_ring_long_land': 'Long Ring Long Land', 'shells_town': 'Shells Town', 'baterilla': 'Baterilla'}   # îles produites par la chaîne (prototypes, Water 7, puis île par île)
 
@@ -52,7 +68,9 @@ def pack_v2(name, slug, src, d):
 
     def publie(ref):
         nonlocal tot
-        orig = ref['fichier']; raw = open(os.path.join(src, orig), 'rb').read(); h = sha(raw)
+        orig = ref['fichier']
+        raw = meshopt(os.path.join(src, orig)) if (MESHOPT and orig.endswith('.glb')) else open(os.path.join(src, orig), 'rb').read()
+        h = sha(raw)
         stem, ext = os.path.splitext(orig); nom = '%s.%s%s' % (stem, h[:8], ext)
         enc = 'binaire'
         if ext == '.glb' and B64:
